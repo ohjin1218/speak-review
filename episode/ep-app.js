@@ -12,6 +12,7 @@
   let view = 'list', cur = null, filter = '전체', showAllKo = false, openKo = new Set();
   let pending = null;   // 가져오기 검증 결과
   let impText = '';     // 붙여 넣은 글 (화면을 다시 그려도 남게)
+  let pack = null;      // 앱과 함께 온 새 에피소드·보강안 (data/episodes_pack.json)
   let set = { pause: 3, repeat: 2, full: true, rate: 1, voiceCmd: false, minutes: 15, list: 'review', group: '' };
   let inited = false;
 
@@ -26,6 +27,31 @@
     eps = await EpStore.all();
     await refreshSentences();
     if (!eps.length && !(await EpStore.get('seeded', false))) await loadSeed();
+    await checkPack();
+  }
+  async function checkPack() {
+    try {
+      const res = await fetch('data/episodes_pack.json');
+      if (!res.ok) return;
+      const text = await res.text(), j = JSON.parse(text);
+      if (!j.rev || j.rev === await EpStore.get('packSeen', '')) return;
+      pack = { rev: j.rev, text, n: (j.episodes || []).length, note: j.note || '' };
+    } catch (e) { /* 오프라인 등: 다음에 다시 */ }
+  }
+  async function openPack() {
+    const p = pack; pack = null;
+    await EpStore.set('packSeen', p.rev);
+    view = 'import'; impText = '';
+    await checkImport(p.text);
+    impText = ''; render();   // 붙여 넣기 칸은 비워 둔다
+    window.scrollTo(0, 0);
+  }
+  async function approveAll() {
+    for (let k = 0; k < pending.items.length; k++) {
+      const p = pending.items[k];
+      if (!p.done && p.v.ok) await approve(k, true);
+    }
+    render();
   }
   async function refreshSentences() {
     sentences = await Store.allSentences();
@@ -93,7 +119,9 @@
     let list = eps.filter(e => match(e, filter));
     const order = g => { const i = T.GROUPS.indexOf(g); return i < 0 ? 99 : i; };
     list.sort((a, b) => order(a.group) - order(b.group));
-    return `<div class="chips">${chips.map(c => `<button data-filter="${esc(c)}" aria-pressed="${c === filter}">${esc(c)}<span class="n">${count(c)}</span></button>`).join('')}</div>
+    const banner = pack ? `<div class="packnew"><div><b>새 에피소드·보강안 ${pack.n}개가 왔어요</b><div class="small muted">${esc(pack.note)}</div></div>
+        <div class="actions"><button class="btn primary" data-act="openpack">확인하기</button><button class="link" data-act="hidepack">다음에</button></div></div>` : '';
+    return `${banner}<div class="chips">${chips.map(c => `<button data-filter="${esc(c)}" aria-pressed="${c === filter}">${esc(c)}<span class="n">${count(c)}</span></button>`).join('')}</div>
       <div class="eplist">
       ${list.map(e => `<button class="epitem" data-open="${esc(e.id)}">
         <div class="eph"><b>${esc(e.topic)}</b><span class="tag">${esc(kindTag(e))}</span>${e.review ? '<span class="star">★</span>' : ''}</div>
@@ -160,7 +188,9 @@
     let res = '';
     if (pending) {
       const fix = E.fixRequest(pending.items.map(p => p.v));
+      const okLeft = pending.items.filter(p => !p.done && p.v.ok).length;
       res = `<div class="msec"><h3>받은 에피소드 ${pending.items.length}개</h3>
+        ${okLeft > 1 ? `<div class="actions" style="margin-bottom:10px"><button class="btn primary" data-act="approveall">검증 통과한 ${okLeft}개 모두 승인</button></div>` : ''}
         ${fix ? `<div class="actions" style="margin-bottom:10px"><button class="btn" data-act="copyfix">고쳐 달라는 글 복사</button><span class="small muted">채팅에 붙여 넣으세요</span></div>` : ''}
         ${pending.items.map((p, k) => proposalHtml(p, k)).join('')}
         <div class="actions"><button class="btn ghost" data-act="clearimp">다 지우기</button></div></div>`;
@@ -217,14 +247,14 @@
       render();
     } catch (err) { if (msg) { msg.className = 'msg bad'; msg.textContent = '읽지 못했어요: ' + err.message; } }
   }
-  async function approve(k) {
+  async function approve(k, quiet) {
     const p = pending.items[k];
     const rec = makeRecord(p.v, p.old);
     await EpStore.put(rec);
     const i = eps.findIndex(e => e.id === rec.id);
     if (i >= 0) eps[i] = rec; else eps.push(rec);
     p.done = '저장했어요';
-    render();
+    if (!quiet) render();
   }
 
   // ── 운전 준비 ──
@@ -309,6 +339,9 @@
         if (!delAsk) { delAsk = true; render(); break; }
         await EpStore.remove(e.id); eps = eps.filter(x => x.id !== e.id); view = 'list'; delAsk = false; render(); break;
       case 'check': checkImport($('#impText').value); break;
+      case 'openpack': await openPack(); break;
+      case 'hidepack': pack = null; render(); break;
+      case 'approveall': await approveAll(); break;
       case 'clearimp': pending = null; impText = ''; render(); break;
       case 'copyfix': copy(E.fixRequest(pending.items.map(p => p.v)), b); break;
       case 'copyall': copy(JSON.stringify(E.toExchange(eps, idx), null, 1), b); break;

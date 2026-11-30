@@ -69,19 +69,33 @@
 * 여러 에피소드를 한 번에 보내도 된다. 앱이 하나씩 승인받는다.
 * 지금 앱에 있는 상태가 필요하면 앱의 가져오기 → "지금 에피소드 전체 복사" 결과를 채팅에 붙여 넣는다.
 
-## 지금 있는 에피소드 id (2026-11-16)
+## 지금 있는 에피소드 id (2026-11-30)
 
 | id | 주제 |
 |---|---|
 | ep-intro | 자기소개 |
 | ep-home | 사는 곳 |
 | ep-day | 직장과 하루 일과 |
-| ep-problem | 프로젝트 경험 (문제 해결) |
+| ep-problem | 프로젝트 경험 |
 | ep-meeting | 회의 |
 | ep-gym | 운동(헬스, 골프) |
 | ep-trip | 여행(국내·해외) |
-| ep-rp-gym | 질문 3~4개 하기 (헬스장) |
-| ep-rp-dinner | 문제 설명하고 대안 제시 (저녁 약속) |
-| ep-rp-coworker | 질문 3~4개 하기 (오랜만에 만난 동료) |
+| ep-rp-gym | 질문 3~4개 하기 |
+| ep-rp-dinner | 문제 설명하고 대안 제시 |
+| ep-rp-coworker | 질문 3~4개 하기 |
 | ep-rp-news | 동료에게 소식 전하기 |
 | ep-anywhere | 어디에나 쓰는 문장 (`set`) |
+| ep-presentation | 발표 경험 |
+| ep-weather | 날씨와 계절 |
+| ep-holiday | 명절과 휴일 |
+| ep-commute | 교통과 출퇴근 |
+| ep-tech | 인터넷과 기술 |
+| ep-food | 음식점과 음식 |
+| ep-health | 건강과 병원 |
+| ep-rp-late | 경험 이야기하기 |
+| ep-past-now | 과거와 현재 비교 |
+| ep-kr-us | 한국과 미국 비교 |
+| ep-life-smalltalk | 동료와 스몰토크 (`life`) |
+| ep-life-meeting | 회의 시작과 마무리 (`life`) |
+| ep-life-schedule | 일정 잡기와 미루기 (`life`) |
+| ep-life-neighbor | 이웃과 인사 (`life`) |

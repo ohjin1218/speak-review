@@ -249,3 +249,6 @@ body.driving { overflow: hidden; }
 .dbtns .main small { color: #1a0d05; }
 .dsmall { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; color: #a39a91; font-size: 14px; }
 .dsmall button { border: 1px solid #3a3530; background: none; color: #f4efe9; border-radius: 12px; padding: 12px 20px; font-size: 17px; }
+
+.packnew { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 12px 14px; margin: 10px 0; border: 1px solid var(--accent); border-radius: 12px; background: var(--soft); }
+.packnew .actions { margin: 0; }
