@@ -141,6 +141,8 @@
     let pt = n ? `${Math.min(pos + 1, n)} / ${n}` : '';
     if (n && r.total && settings.tab !== 'today' && settings.len && settings.len < r.total) pt += ` · 전체 ${Math.min(r.base + pos + (pos < n ? 1 : 0), r.total)} / ${r.total}`;
     $('#progText').textContent = pt;
+    // 처음부터: 오늘 탭이 아니고, 이 범위에서 한 문장이라도 지나갔을 때만 보인다
+    $('#restart').hidden = settings.tab === 'today' || !n || (r.base + pos === 0);
 
     if (!n) renderEmpty();
     else if (pos >= n) renderDone(r);
@@ -423,6 +425,16 @@
     if (b.dataset.filter) settings.filter = b.dataset.filter;
     if (b.dataset.sub) settings.sub[settings.tab] = b.dataset.sub;
     card = null; saveSettings(); render();
+  });
+  // 지금 탭·분류의 진행만 처음으로 (맞힘·틀림 기록은 그대로)
+  $('#restart').addEventListener('click', () => {
+    const key = roundKey();
+    const label = settings.tab === 'review' ? '다시 볼 것' : `${settings.tab} · ${curSub()}`;
+    if (!confirm(`'${label}' 진행을 처음부터 다시 할까요?
+맞힌·틀린 기록은 그대로 남아요.`)) return;
+    delete rounds[key]; delete queues[key];
+    saveRounds(); saveQueues();
+    card = null; render();
   });
   $('#shuffle').addEventListener('change', e => {
     settings.shuffle = e.target.checked;
