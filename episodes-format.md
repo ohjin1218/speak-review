@@ -69,7 +69,7 @@
 * 여러 에피소드를 한 번에 보내도 된다. 앱이 하나씩 승인받는다.
 * 지금 앱에 있는 상태가 필요하면 앱의 가져오기 → "지금 에피소드 전체 복사" 결과를 채팅에 붙여 넣는다.
 
-## 지금 있는 에피소드 id (2026-12-08)
+## 지금 있는 에피소드 id (2026-12-10)
 
 | id | 주제 |
 |---|---|
@@ -102,3 +102,31 @@
 | ep-strengths | 나의 강점과 약점 |
 | ep-rp-interview | 질문 3~4개 하기 (면접 끝 질문) |
 | ep-life-hr | 인사팀에 문의 (`life`) |
+| ep-phone | 휴대폰 |
+| ep-bank | 은행 |
+| ep-recycle | 재활용 |
+| ep-furniture | 가구와 가전 |
+| ep-gathering | 약속과 모임 |
+| ep-shopping | 쇼핑 |
+| ep-neighbors | 이웃 |
+| ep-festival | 지역 축제 |
+| ep-fashion | 패션 |
+| ep-hotel | 호텔 |
+| ep-life-teacher | 아이 학교 선생님과 대화 (`life`) |
+| ep-life-clinic | 병원 예약 (`life`) |
+| ep-life-mechanic | 차량 정비소 (`life`) |
+| ep-life-return | 마트와 반품 (`life`) |
+| ep-life-repair | 관리 사무소에 수리 요청 (`life`) |
+| ep-day-routine | 직장과 하루 일과 |
+| ep-day-busy | 직장과 하루 일과 |
+| ep-meeting-prep | 회의 |
+| ep-meeting-online | 회의 |
+| ep-project-success | 프로젝트 경험 |
+| ep-project-conflict | 프로젝트 경험 |
+| ep-gym-routine | 운동(헬스, 골프) |
+| ep-trip-road | 여행(국내·해외) |
+| ep-presentation-prep | 발표 경험 |
+| ep-home-weekend | 사는 곳 |
+| ep-intro-career | 자기소개 |
+| ep-rp-office-news | 동료에게 소식 전하기 (`roleplay`) |
+| ep-rp-hotel | 문제 설명하고 대안 제시 (`roleplay`) |
