@@ -1,6 +1,6 @@
 {
  "format": "speak-episodes/1",
- "source": "오픽 답변 에피소드 (스픽 저장 문장 활용), 2026-12-10 기준 57개",
+ "source": "오픽 답변 에피소드 (스픽 저장 문장 활용), 2026-12-14 기준 68개",
  "episodes": [
   {
    "id": "ep-intro",
@@ -3126,6 +3126,604 @@
    "question": {
     "en": "You are on a business trip, and there is a problem with your hotel room. Call the front desk, explain the problem, and suggest two or three solutions.",
     "ko": "출장 중인데 호텔 방에 문제가 있습니다. 프런트에 전화해 문제를 설명하고 해결 방법 두세 가지를 제안하세요."
+   }
+  },
+  {
+   "id": "ep-health-sick",
+   "topic": "건강과 병원",
+   "kind": "opic",
+   "note": "새로 만듦 (12-14 새 문장: 건강·병원, 선택·비교)",
+   "lines": [
+    {
+     "en": "Last month, I got really sick.",
+     "ko": "지난달에 정말 심하게 아팠어요."
+    },
+    {
+     "en": "I might be coming down with something."
+    },
+    {
+     "en": "I have a really high fever."
+    },
+    {
+     "en": "I have a sore throat."
+    },
+    {
+     "en": "I have a really bad cough."
+    },
+    {
+     "en": "I'm not feeling well."
+    },
+    {
+     "en": "I'm feeling fatigued."
+    },
+    {
+     "en": "You don't sound too good."
+    },
+    {
+     "en": "You should see a doctor."
+    },
+    {
+     "en": "The doctor said it was the flu.",
+     "ko": "의사가 독감이라고 했어요."
+    },
+    {
+     "en": "Take this medicine twice a day."
+    },
+    {
+     "en": "Stay hydrated!"
+    },
+    {
+     "en": "Rest up!"
+    },
+    {
+     "en": "I'm slowly regaining my appetite."
+    },
+    {
+     "en": "I'm still not a hundred percent yet."
+    },
+    {
+     "en": "I'm slowly regaining my strength."
+    },
+    {
+     "en": "I'm finally back to normal again."
+    }
+   ],
+   "question": {
+    "en": "Tell me about the last time you got sick. What happened, and how did you get better?",
+    "ko": "마지막으로 아팠던 때에 대해 말해 주세요. 무슨 일이 있었고, 어떻게 나았나요?"
+   }
+  },
+  {
+   "id": "ep-health-injury",
+   "topic": "건강과 병원",
+   "kind": "opic",
+   "note": "새로 만듦 (12-14 새 문장: 건강·병원, 선택·비교)",
+   "lines": [
+    {
+     "en": "A few months ago, I hurt myself at the gym.",
+     "ko": "몇 달 전에 헬스장에서 다쳤어요."
+    },
+    {
+     "en": "I pulled something in my back."
+    },
+    {
+     "en": "I hurt my lower back."
+    },
+    {
+     "en": "You shouldn't push through the pain."
+    },
+    {
+     "en": "My trainer told me that.",
+     "ko": "트레이너가 저한테 그렇게 말했어요."
+    },
+    {
+     "en": "You should ice your lower back."
+    },
+    {
+     "en": "You shouldn't go to the gym."
+    },
+    {
+     "en": "You shouldn't push yourself so hard."
+    },
+    {
+     "en": "So I took a week off from exercise.",
+     "ko": "그래서 일주일 동안 운동을 쉬었어요."
+    },
+    {
+     "en": "I'm slowly on the mend."
+    },
+    {
+     "en": "I'm slowly getting back on my feet."
+    },
+    {
+     "en": "I'm finally up and running again."
+    },
+    {
+     "en": "If you wanna get in shape, then swimming is a good option."
+    },
+    {
+     "en": "Now I swim twice a week instead.",
+     "ko": "지금은 대신 일주일에 두 번 수영해요."
+    }
+   ],
+   "question": {
+    "en": "Have you ever been injured? Tell me what happened and how you recovered.",
+    "ko": "다친 적이 있나요? 무슨 일이 있었고 어떻게 회복했는지 말해 주세요."
+   }
+  },
+  {
+   "id": "ep-life-pharmacy",
+   "topic": "약국",
+   "kind": "life",
+   "note": "새로 만듦 (12-14 새 문장: 건강·병원, 선택·비교)",
+   "lines": [
+    {
+     "en": "I'm here to pick up my prescription."
+    },
+    {
+     "speaker": "other",
+     "en": "Sure. What's your name?",
+     "ko": "네. 성함이 어떻게 되세요?"
+    },
+    {
+     "en": "It's under Jinwoo Oh.",
+     "ko": "오진우 이름으로 돼 있어요."
+    },
+    {
+     "speaker": "other",
+     "en": "Here you go. You should take this every twelve hours.",
+     "ko": "여기 있어요. 12시간마다 드세요."
+    },
+    {
+     "en": "Will these make me feel drowsy?"
+    },
+    {
+     "speaker": "other",
+     "en": "A little. Take this medicine with food.",
+     "ko": "조금요. 음식과 함께 드세요."
+    },
+    {
+     "en": "Do you have anything for a runny nose?"
+    },
+    {
+     "speaker": "other",
+     "en": "Try this nasal spray.",
+     "ko": "이 코 스프레이를 써 보세요."
+    },
+    {
+     "en": "Can I get some hand sanitizer?"
+    },
+    {
+     "speaker": "other",
+     "en": "It's in aisle three.",
+     "ko": "3번 통로에 있어요."
+    },
+    {
+     "en": "Thanks for the heads up."
+    }
+   ],
+   "situation": "감기 기운이 있어 약국에서 처방약을 찾고 필요한 약을 더 산다."
+  },
+  {
+   "id": "ep-life-dentist",
+   "topic": "병원 예약",
+   "kind": "life",
+   "note": "새로 만듦 (12-14 새 문장: 건강·병원, 선택·비교)",
+   "lines": [
+    {
+     "speaker": "other",
+     "en": "Hello, Bala Dental. How can I help you?",
+     "ko": "안녕하세요, 발라 치과입니다. 무엇을 도와드릴까요?"
+    },
+    {
+     "en": "I'd like to make an appointment for a dental exam."
+    },
+    {
+     "en": "I have a severe toothache."
+    },
+    {
+     "speaker": "other",
+     "en": "Oh no. When did it start?",
+     "ko": "저런. 언제부터 그러셨어요?"
+    },
+    {
+     "en": "It started two days ago.",
+     "ko": "이틀 전부터요."
+    },
+    {
+     "speaker": "other",
+     "en": "The earliest opening is next Thursday.",
+     "ko": "가장 빠른 자리는 다음 주 목요일이에요."
+    },
+    {
+     "en": "Do you have anything available on Monday at one?"
+    },
+    {
+     "speaker": "other",
+     "en": "Sorry, Monday is fully booked.",
+     "ko": "죄송해요, 월요일은 다 찼어요."
+    },
+    {
+     "en": "I prefer mornings."
+    },
+    {
+     "speaker": "other",
+     "en": "How about Tuesday at nine?",
+     "ko": "화요일 9시는 어떠세요?"
+    },
+    {
+     "en": "Please pencil me in for Tuesday.",
+     "ko": "일단 저를 화요일로 잡아 두세요."
+    },
+    {
+     "speaker": "other",
+     "en": "Until then, take some pain relievers.",
+     "ko": "그때까지 진통제를 드세요."
+    },
+    {
+     "en": "Thanks for the heads up."
+    }
+   ],
+   "situation": "이가 아파서 치과에 전화해 검진 예약을 잡는다."
+  },
+  {
+   "id": "ep-life-sick-coworker",
+   "topic": "아픈 동료 챙기기",
+   "kind": "life",
+   "note": "새로 만듦 (12-14 새 문장: 건강·병원, 선택·비교)",
+   "lines": [
+    {
+     "en": "You don't look too good."
+    },
+    {
+     "speaker": "other",
+     "en": "I'm feeling under the weather.",
+     "ko": "몸이 좀 안 좋아요."
+    },
+    {
+     "en": "Are you feeling feverish at all?"
+    },
+    {
+     "speaker": "other",
+     "en": "A little. And I have a headache.",
+     "ko": "조금요. 머리도 아파요."
+    },
+    {
+     "en": "You look pale."
+    },
+    {
+     "en": "You shouldn't push yourself so hard."
+    },
+    {
+     "speaker": "other",
+     "en": "But I have a report due today.",
+     "ko": "그래도 오늘 마감인 보고서가 있어요."
+    },
+    {
+     "en": "I can take that off your plate."
+    },
+    {
+     "en": "Why don't you take the rest of the day off?",
+     "ko": "오늘은 그만 들어가 쉬는 게 어때요?"
+    },
+    {
+     "speaker": "other",
+     "en": "Thanks. I'll head home.",
+     "ko": "고마워요. 집에 갈게요."
+    },
+    {
+     "en": "Feel better soon!"
+    },
+    {
+     "en": "Stay hydrated!"
+    }
+   ],
+   "situation": "출근한 동료의 안색이 나빠 보여 상태를 묻고 일찍 들어가라고 권한다."
+  },
+  {
+   "id": "ep-rp-sick-call",
+   "topic": "문제 설명하고 대안 제시",
+   "kind": "roleplay",
+   "note": "새로 만듦 (12-14 새 문장: 건강·병원, 선택·비교)",
+   "lines": [
+    {
+     "en": "Hi, it's Jinwoo.",
+     "ko": "안녕하세요, 진우예요."
+    },
+    {
+     "en": "I'm sorry, but I'm not feeling well.",
+     "ko": "죄송하지만, 몸이 안 좋아요."
+    },
+    {
+     "en": "I might be coming down with the flu."
+    },
+    {
+     "en": "I have a mild fever."
+    },
+    {
+     "en": "So I'm taking the day off.",
+     "ko": "그래서 오늘 하루 쉬려고요."
+    },
+    {
+     "en": "I'm afraid I can't make it to the meeting.",
+     "ko": "회의에 못 갈 것 같아요."
+    },
+    {
+     "en": "Would you mind if we push the meeting to Monday?"
+    },
+    {
+     "en": "Or I could join the call from home.",
+     "ko": "아니면 집에서 통화로 참여할 수도 있어요."
+    },
+    {
+     "en": "I'll have my team get back to you."
+    },
+    {
+     "en": "I shared the file for your reference."
+    },
+    {
+     "en": "If you need me, just shoot me an email."
+    },
+    {
+     "en": "I'll touch base later today."
+    }
+   ],
+   "question": {
+    "en": "You are sick and cannot come to an important meeting today. Call your manager, explain the situation, and suggest two or three alternatives.",
+    "ko": "몸이 아파서 오늘 중요한 회의에 갈 수 없습니다. 상사에게 전화해 상황을 설명하고 대안을 두세 가지 제안하세요."
+   }
+  },
+  {
+   "id": "ep-car-choice",
+   "topic": "교통과 출퇴근",
+   "kind": "opic",
+   "note": "새로 만듦 (12-14 새 문장: 건강·병원, 선택·비교)",
+   "lines": [
+    {
+     "en": "When we moved here, we needed a car right away.",
+     "ko": "이사 와서 바로 차가 필요했어요."
+    },
+    {
+     "en": "I do need a new car, but Lexus is way too expensive."
+    },
+    {
+     "en": "Should I get a Toyota or a Lexus?"
+    },
+    {
+     "en": "Toyotas are cheaper than Audis."
+    },
+    {
+     "en": "Which car should I get? The EV or the hybrid?"
+    },
+    {
+     "en": "If you want good gas mileage, then a hybrid car is a good option."
+    },
+    {
+     "en": "I prefer hybrid over electric cars."
+    },
+    {
+     "en": "SUVs are more spacious than sedans."
+    },
+    {
+     "en": "The best thing about an SUV is the trunk space.",
+     "ko": "SUV의 제일 좋은 점은 트렁크 공간이에요."
+    },
+    {
+     "en": "With two kids, we need a lot of space.",
+     "ko": "아이가 둘이라 공간이 많이 필요해요."
+    },
+    {
+     "en": "In the end, we got a hybrid Toyota SUV.",
+     "ko": "결국 토요타 하이브리드 SUV를 샀어요."
+    }
+   ],
+   "question": {
+    "en": "Tell me about your car. How did you decide which car to buy?",
+    "ko": "당신의 차에 대해 말해 주세요. 어떤 차를 살지 어떻게 정했나요?"
+   }
+  },
+  {
+   "id": "ep-home-choice",
+   "topic": "사는 곳",
+   "kind": "opic",
+   "note": "새로 만듦 (12-14 새 문장: 건강·병원, 선택·비교)",
+   "lines": [
+    {
+     "en": "We had to choose a neighborhood before we moved here.",
+     "ko": "이사 오기 전에 동네를 골라야 했어요."
+    },
+    {
+     "en": "Which neighborhood are you leaning towards?"
+    },
+    {
+     "en": "The city is closer to the shipyard.",
+     "ko": "시내가 조선소에 더 가까워요."
+    },
+    {
+     "en": "On the other hand, the suburbs are safer."
+    },
+    {
+     "en": "If you wanna buy a bigger house, then the suburbs are a good option."
+    },
+    {
+     "en": "Do you prefer renting or owning a house?"
+    },
+    {
+     "en": "I prefer renting over owning a house."
+    },
+    {
+     "en": "Why don't you rent for a while?"
+    },
+    {
+     "en": "So we rented a house in Bala Cynwyd.",
+     "ko": "그래서 발라 킨위드에 집을 렌트했어요."
+    },
+    {
+     "en": "Are you thinking of investing in some real estate?"
+    },
+    {
+     "en": "I'll think about it."
+    },
+    {
+     "en": "That's not a bad idea."
+    }
+   ],
+   "question": {
+    "en": "How did you choose the place you live now? What did you compare?",
+    "ko": "지금 사는 곳은 어떻게 골랐나요? 무엇을 비교했나요?"
+   }
+  },
+  {
+   "id": "ep-cafe",
+   "topic": "음식점과 음식",
+   "kind": "opic",
+   "note": "새로 만듦 (12-14 새 문장: 건강·병원, 선택·비교)",
+   "lines": [
+    {
+     "en": "I go to a café near the office almost every morning.",
+     "ko": "거의 매일 아침 회사 근처 카페에 가요."
+    },
+    {
+     "en": "If you want good coffee, then Starbucks is a good option."
+    },
+    {
+     "en": "Should I get an americano or a latte?"
+    },
+    {
+     "en": "Coffee is stronger than tea."
+    },
+    {
+     "en": "I usually get an americano.",
+     "ko": "저는 보통 아메리카노를 시켜요."
+    },
+    {
+     "en": "If you want something sweet, then a vanilla latte is a good option."
+    },
+    {
+     "en": "Which drink should I get? The cappuccino or the latte?"
+    },
+    {
+     "en": "That's what my coworker always asks.",
+     "ko": "동료가 늘 그렇게 물어봐요."
+    },
+    {
+     "en": "This café has the softest cakes."
+    },
+    {
+     "en": "Do you prefer milk or dark chocolate?"
+    },
+    {
+     "en": "I'm making a quick afternoon coffee run."
+    },
+    {
+     "en": "Do you want anything?"
+    }
+   ],
+   "question": {
+    "en": "Do you often go to cafés? Tell me about the café you go to and what you usually order.",
+    "ko": "카페에 자주 가나요? 자주 가는 카페와 보통 주문하는 것을 말해 주세요."
+   }
+  },
+  {
+   "id": "ep-phone-new",
+   "topic": "휴대폰",
+   "kind": "opic",
+   "note": "새로 만듦 (12-14 새 문장: 건강·병원, 선택·비교)",
+   "lines": [
+    {
+     "en": "My phone is almost five years old.",
+     "ko": "제 폰은 거의 5년 됐어요."
+    },
+    {
+     "en": "I'm thinking of getting a new phone."
+    },
+    {
+     "en": "Should I get an iPhone or an Android?"
+    },
+    {
+     "en": "I do need a new phone, but an iPhone is way too expensive."
+    },
+    {
+     "en": "This phone model has the longest battery life."
+    },
+    {
+     "en": "Which size should I get? The small or the medium?"
+    },
+    {
+     "en": "I'll think about it."
+    },
+    {
+     "en": "The best thing about Amazon is the free shipping."
+    },
+    {
+     "en": "But I wanted it right away.",
+     "ko": "그런데 바로 갖고 싶었어요."
+    },
+    {
+     "en": "I'm here to pick up my order."
+    },
+    {
+     "en": "I prefer texting."
+    },
+    {
+     "en": "I'm getting the hang of it."
+    }
+   ],
+   "question": {
+    "en": "Have you bought a new phone recently? How did you choose it?",
+    "ko": "최근에 새 휴대폰을 샀나요? 어떻게 골랐나요?"
+   }
+  },
+  {
+   "id": "ep-rp-advice",
+   "topic": "친구에게 조언하기",
+   "kind": "roleplay",
+   "note": "새로 만듦 (12-14 새 문장: 건강·병원, 선택·비교)",
+   "lines": [
+    {
+     "en": "Congratulations on the new job!",
+     "ko": "새 직장 축하해요!"
+    },
+    {
+     "en": "Do you prefer buying or renting a car?"
+    },
+    {
+     "en": "Why don't you rent for a while?"
+    },
+    {
+     "en": "If you wanna live in the city, then renting is a good option."
+    },
+    {
+     "en": "Why don't you get a roommate?"
+    },
+    {
+     "en": "Rent is really expensive here.",
+     "ko": "여기 월세가 정말 비싸요."
+    },
+    {
+     "en": "If you want good gas mileage, then a hybrid car is a good option."
+    },
+    {
+     "en": "Toyotas are cheaper than Audis."
+    },
+    {
+     "en": "If you wanna learn English, then Speak is a good option."
+    },
+    {
+     "en": "That's what I use every day.",
+     "ko": "저는 그걸 매일 써요."
+    },
+    {
+     "en": "Let me know if you're ever in Philadelphia.",
+     "ko": "혹시 필라델피아에 올 일 있으면 저한테 알려 줘요."
+    },
+    {
+     "en": "Let's catch up soon!"
+    }
+   ],
+   "question": {
+    "en": "A friend from Korea is moving to the US for work. Give your friend some advice about housing and cars.",
+    "ko": "한국 친구가 일 때문에 미국으로 옵니다. 집과 차에 대해 조언해 주세요."
    }
   }
  ]

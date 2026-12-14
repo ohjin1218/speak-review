@@ -69,7 +69,7 @@
 * 여러 에피소드를 한 번에 보내도 된다. 앱이 하나씩 승인받는다.
 * 지금 앱에 있는 상태가 필요하면 앱의 가져오기 → "지금 에피소드 전체 복사" 결과를 채팅에 붙여 넣는다.
 
-## 지금 있는 에피소드 id (2026-12-10)
+## 지금 있는 에피소드 id (2026-12-14)
 
 | id | 주제 |
 |---|---|
@@ -130,3 +130,14 @@
 | ep-intro-career | 자기소개 |
 | ep-rp-office-news | 동료에게 소식 전하기 (`roleplay`) |
 | ep-rp-hotel | 문제 설명하고 대안 제시 (`roleplay`) |
+| ep-health-sick | 건강과 병원 |
+| ep-health-injury | 건강과 병원 |
+| ep-life-pharmacy | 약국 (`life`) |
+| ep-life-dentist | 병원 예약 (`life`) |
+| ep-life-sick-coworker | 아픈 동료 챙기기 (`life`) |
+| ep-rp-sick-call | 문제 설명하고 대안 제시 (`roleplay`) |
+| ep-car-choice | 교통과 출퇴근 |
+| ep-home-choice | 사는 곳 |
+| ep-cafe | 음식점과 음식 |
+| ep-phone-new | 휴대폰 |
+| ep-rp-advice | 친구에게 조언하기 (`roleplay`) |
