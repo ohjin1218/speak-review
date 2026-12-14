@@ -1304,30 +1304,30 @@ deck,en,ko
 업무 회화,What is the salary range for this role?,이 직무의 연봉 범위는 어떻게 되나요?
 업무 회화,What is the benefits package for this role?,이 직무의 복리후생은 어떻게 되나요?
 업무 회화,What are the opportunities for bonuses at this company?,이 회사에서는 보너스를 받을 기회가 어떤 게 있나요?
-업무 회화,You should take this every night.,이건 매일 밤 드셔야 해요.
-업무 회화,You should take this every twelve hours.,이건 12시간마다 드셔야 해요.
-업무 회화,You should take this every time you eat.,이건 식사하실 때마다 드셔야 해요.
-업무 회화,You should take this every morning.,이건 매일 아침 드셔야 해요.
-업무 회화,You should take this every six hours.,이건 6시간마다 드셔야 해요.
-업무 회화,You should take this after you wake up and before you sleep.,이건 일어나신 후와 주무시기 전에 드셔야 해요.
-업무 회화,You should take this before you sleep.,이건 주무시기 전에 드셔야 해요.
-업무 회화,You should take this after you wake up.,이건 일어나신 후에 드셔야 해요.
-업무 회화,You should take this before dinner.,이건 저녁 식사 전에 드셔야 해요.
-업무 회화,You should take this once in the evening.,이건 저녁에 한 번 드셔야 해요.
-업무 회화,You should take this once in the afternoon.,이건 오후에 한 번 드셔야 해요.
-업무 회화,You should take this twice a week.,이건 일주일에 두 번 드셔야 해요.
-업무 회화,You should take this four times a week.,이건 일주일에 네 번 드셔야 해요.
-업무 회화,Do you have anything for a rash?,발진에 쓰는 약 있나요?
-업무 회화,Will these make me feel dizzy?,이거 먹으면 제가 어지러워질까요?
-업무 회화,Will these make me feel nauseous?,이거 먹으면 제가 메스꺼워질까요?
-업무 회화,Will these make me feel drowsy?,이거 먹으면 제가 졸릴까요?
+업무 회화,You should take this every night.,○○님은 이걸 매일 밤 드셔야 해요.
+업무 회화,You should take this every twelve hours.,○○님은 이걸 12시간마다 드셔야 해요.
+업무 회화,You should take this every time you eat.,○○님은 이걸 식사하실 때마다 드셔야 해요.
+업무 회화,You should take this every morning.,○○님은 이걸 매일 아침 드셔야 해요.
+업무 회화,You should take this every six hours.,○○님은 이걸 6시간마다 드셔야 해요.
+업무 회화,You should take this after you wake up and before you sleep.,○○님은 이걸 일어나신 후와 주무시기 전에 드셔야 해요.
+업무 회화,You should take this before you sleep.,○○님은 이걸 주무시기 전에 드셔야 해요.
+업무 회화,You should take this after you wake up.,○○님은 이걸 일어나신 후에 드셔야 해요.
+업무 회화,You should take this before dinner.,○○님은 이걸 저녁 식사 전에 드셔야 해요.
+업무 회화,You should take this once in the evening.,○○님은 이걸 저녁에 한 번 드셔야 해요.
+업무 회화,You should take this once in the afternoon.,○○님은 이걸 오후에 한 번 드셔야 해요.
+업무 회화,You should take this twice a week.,○○님은 이걸 일주일에 두 번 드셔야 해요.
+업무 회화,You should take this four times a week.,○○님은 이걸 일주일에 네 번 드셔야 해요.
+업무 회화,Do you have anything for a rash?,혹시 발진에 쓸 만한 거 있으세요?
+업무 회화,Will these make me feel dizzy?,이 약들 먹으면 제가 어지러울까요?
+업무 회화,Will these make me feel nauseous?,이 약들 먹으면 제가 메스꺼울까요?
+업무 회화,Will these make me feel drowsy?,이 약들 먹으면 제가 졸릴까요?
 업무 회화,Can I get some eye drops?,제가 안약 좀 살 수 있을까요?
 업무 회화,Can I get some allergy pills?,제가 알레르기 약 좀 살 수 있을까요?
 업무 회화,Can I get some aspirin?,제가 아스피린 좀 살 수 있을까요?
 업무 회화,Can I get some hand sanitizer?,제가 손 소독제 좀 살 수 있을까요?
-업무 회화,Do you have anything for an upset stomach?,배탈에 쓰는 약 있나요?
-업무 회화,Do you have anything for heartburn?,속쓰림에 쓰는 약 있나요?
-업무 회화,Do you have anything for a runny nose?,콧물에 쓰는 약 있나요?
+업무 회화,Do you have anything for an upset stomach?,혹시 배탈에 쓸 만한 거 있으세요?
+업무 회화,Do you have anything for heartburn?,혹시 속쓰림에 쓸 만한 거 있으세요?
+업무 회화,Do you have anything for a runny nose?,혹시 콧물에 쓸 만한 거 있으세요?
 업무 회화,Take this medicine every eight hours.,이 약은 8시간마다 드세요.
 업무 회화,Make sure to completely avoid spicy food.,매운 음식은 꼭 완전히 피하세요.
 업무 회화,Make sure to completely avoid stress.,스트레스는 꼭 완전히 피하세요.
@@ -1366,34 +1366,34 @@ deck,en,ko
 업무 회화,I'd like to make an appointment for a flu shot.,저는 독감 예방 주사 예약을 하고 싶어요.
 업무 회화,I'd like to make an appointment for an eye exam.,저는 눈 검사 예약을 하고 싶어요.
 업무 회화,I'd like to make an appointment for a dental exam.,저는 치과 검진 예약을 하고 싶어요.
-업무 회화,Sending you some healing vibes.,빨리 낫길 바라는 마음 보내요.
-업무 회화,Sending you some relaxing vibes.,편안한 기운 보내요.
-업무 회화,Sending you some positive vibes.,긍정적인 기운 보내요.
-업무 회화,Sending you some peaceful vibes.,평온한 기운 보내요.
-업무 회화,You shouldn't push yourself so hard.,너무 무리하지 마세요.
-업무 회화,You shouldn't push through the pain.,아픈 걸 참고 버티지 마세요.
-업무 회화,You shouldn't go to the gym.,헬스장에 가지 마세요.
-업무 회화,You shouldn't irritate your ankle.,발목을 자극하지 마세요.
-업무 회화,You should see a doctor.,병원에 가 보세요.
-업무 회화,You should rest your knee.,무릎을 좀 쉬게 하세요.
-업무 회화,You should stay off your ankle.,발목을 디디지 마세요.
-업무 회화,You should ice your lower back.,허리에 얼음찜질을 하세요.
-업무 회화,I tore something in my shoulder.,저는 어깨 근육이 찢어졌어요.
-업무 회화,I pulled something in my calf.,저는 종아리 근육이 놀랐어요.
-업무 회화,I tore something in my thigh.,저는 허벅지 근육이 찢어졌어요.
-업무 회화,I pulled something in my back.,저는 등 근육이 놀랐어요.
-업무 회화,I pulled something in my neck.,저는 목 근육이 놀랐어요.
-업무 회화,My knees hurt.,저는 (양쪽) 무릎이 아파요.
+업무 회화,Sending you some healing vibes.,○○님께 빨리 나으라는 기운 보내요.
+업무 회화,Sending you some relaxing vibes.,○○님께 편안한 기운 보내요.
+업무 회화,Sending you some positive vibes.,○○님께 긍정적인 기운 보내요.
+업무 회화,Sending you some peaceful vibes.,○○님께 평온한 기운 보내요.
+업무 회화,You shouldn't push yourself so hard.,○○님은 너무 무리하시면 안 돼요.
+업무 회화,You shouldn't push through the pain.,○○님은 아픈 걸 참고 버티시면 안 돼요.
+업무 회화,You shouldn't go to the gym.,○○님은 헬스장에 가시면 안 돼요.
+업무 회화,You shouldn't irritate your ankle.,○○님은 발목을 자극하시면 안 돼요.
+업무 회화,You should see a doctor.,○○님은 병원에 가 보셔야 해요.
+업무 회화,You should rest your knee.,○○님은 무릎을 좀 쉬게 하셔야 해요.
+업무 회화,You should stay off your ankle.,○○님은 발목에 체중을 싣지 않으셔야 해요.
+업무 회화,You should ice your lower back.,○○님은 허리에 얼음찜질을 하셔야 해요.
+업무 회화,I tore something in my shoulder.,저는 어깨 쪽 어딘가가 찢어졌어요.
+업무 회화,I pulled something in my calf.,저는 종아리 쪽 어딘가를 삐끗했어요.
+업무 회화,I tore something in my thigh.,저는 허벅지 쪽 어딘가가 찢어졌어요.
+업무 회화,I pulled something in my back.,저는 등 쪽 어딘가를 삐끗했어요.
+업무 회화,I pulled something in my neck.,저는 목 쪽 어딘가를 삐끗했어요.
+업무 회화,My knees hurt.,저는 두 무릎이 다 아파요.
 업무 회화,My heart aches.,저는 마음이 아파요.
-업무 회화,My hip hurts.,저는 (한쪽) 골반이 아파요.
+업무 회화,My hip hurts.,저는 골반 한쪽이 아파요.
 업무 회화,My tooth aches.,저는 이 하나가 쑤셔요.
-업무 회화,My hips hurt.,저는 (양쪽) 골반이 아파요.
+업무 회화,My hips hurt.,저는 양쪽 골반이 다 아파요.
 업무 회화,I broke my wrist.,저는 손목이 부러졌어요.
 업무 회화,I hurt my lower back.,저는 허리를 다쳤어요.
 업무 회화,I broke my jaw.,저는 턱이 부러졌어요.
 업무 회화,I broke my ankle.,저는 발목이 부러졌어요.
 업무 회화,I'm slowly regaining my appetite.,저는 조금씩 입맛이 돌아오고 있어요.
-업무 회화,I'm finally up and running again.,저는 드디어 다시 멀쩡하게 움직여요.
+업무 회화,I'm finally up and running again.,저는 드디어 다시 쌩쌩하게 움직이고 있어요.
 업무 회화,I'm finally feeling like myself again.,저는 드디어 다시 원래 저로 돌아온 느낌이에요.
 업무 회화,I'm finally back to normal again.,저는 드디어 다시 정상으로 돌아왔어요.
 업무 회화,I'm finally feeling better again.,저는 드디어 다시 몸이 나아진 느낌이에요.
@@ -1405,33 +1405,33 @@ deck,en,ko
 업무 회화,I'm still not a hundred percent yet.,저는 아직 컨디션이 100%는 아니에요.
 업무 회화,I'm still getting over this stomach bug.,저는 아직 이번 장염에서 회복하는 중이에요.
 업무 회화,I'm still getting over this flu.,저는 아직 이번 독감에서 회복하는 중이에요.
-업무 회화,You look like you're about to faint.,곧 쓰러지실 것 같아 보여요.
-업무 회화,You look pale.,얼굴이 창백해 보여요.
-업무 회화,You don't sound too good.,목소리가 별로 안 좋게 들려요.
-업무 회화,You don't look like your usual self.,평소 같지 않아 보여요.
-업무 회화,You don't sound okay.,목소리가 괜찮지 않게 들려요.
-업무 회화,You don't look too good.,안색이 별로 안 좋아 보여요.
-업무 회화,You don't sound like your usual self.,목소리가 평소 같지 않아요.
-업무 회화,You sound like you're coming down with a cold.,목소리 들어 보니 감기 걸리시려나 봐요.
-업무 회화,You sound congested.,목소리 들어 보니 코가 막히신 것 같아요.
-업무 회화,You sound like you're coming down with the flu.,목소리 들어 보니 독감 걸리시려나 봐요.
-업무 회화,You sound upset.,목소리 들어 보니 속상하신 것 같아요.
-업무 회화,You look like you're about to crash.,곧 뻗으실 것 같아 보여요.
-업무 회화,You look flushed.,얼굴이 빨개 보여요.
-업무 회화,You look like you're about to die.,곧 죽을 것처럼 보여요.
+업무 회화,You look like you're about to faint.,○○님 곧 쓰러지실 것 같아 보여요.
+업무 회화,You look pale.,○○님 얼굴이 창백해 보여요.
+업무 회화,You don't sound too good.,○○님 목소리가 별로 안 좋게 들려요.
+업무 회화,You don't look like your usual self.,○○님 평소 같지 않아 보여요.
+업무 회화,You don't sound okay.,○○님 목소리가 괜찮지 않게 들려요.
+업무 회화,You don't look too good.,○○님 안색이 별로 안 좋아 보여요.
+업무 회화,You don't sound like your usual self.,○○님 목소리가 평소 같지 않게 들려요.
+업무 회화,You sound like you're coming down with a cold.,○○님 목소리 들어 보니 감기 걸리시려나 봐요.
+업무 회화,You sound congested.,○○님 목소리 들어 보니 코가 막히신 것 같아요.
+업무 회화,You sound like you're coming down with the flu.,○○님 목소리 들어 보니 독감 걸리시려나 봐요.
+업무 회화,You sound upset.,○○님 목소리 들어 보니 속상하신 것 같아요.
+업무 회화,You look like you're about to crash.,○○님 곧 뻗으실 것 같아 보여요.
+업무 회화,You look flushed.,○○님 얼굴이 빨개 보여요.
+업무 회화,You look like you're about to die.,○○님 곧 죽을 것처럼 보여요.
 업무 회화,Feel better soon!,얼른 나으세요!
 업무 회화,Take care of yourself!,몸조리 잘하세요!
 업무 회화,Stay hydrated!,물 많이 드세요!
 업무 회화,Rest up!,푹 쉬세요!
-업무 회화,Are you feeling feverish at all?,혹시 열 기운이 좀 있으세요?
-업무 회화,Are you feeling nauseous at all?,혹시 속이 좀 메스꺼우세요?
-업무 회화,Are you feeling better at all?,혹시 좀 나아지셨어요?
-업무 회화,How are you feeling?,몸은 좀 어떠세요?
-업무 회화,How are you holding up?,좀 견딜 만하세요?
-업무 회화,I might be coming down with a cold.,저 감기 걸리려나 봐요.
-업무 회화,I might be coming down with a bug.,저 바이러스에 걸리려나 봐요.
-업무 회화,I might be coming down with the flu.,저 독감 걸리려나 봐요.
-업무 회화,I might be coming down with something.,저 뭔가에 걸리려나 봐요.
+업무 회화,Are you feeling feverish at all?,○○님 혹시 열 기운이 좀 있으세요?
+업무 회화,Are you feeling nauseous at all?,○○님 혹시 속이 좀 메스꺼우세요?
+업무 회화,Are you feeling better at all?,○○님 혹시 좀 나아지셨어요?
+업무 회화,How are you feeling?,○○님 몸은 좀 어떠세요?
+업무 회화,How are you holding up?,○○님 좀 견딜 만하세요?
+업무 회화,I might be coming down with a cold.,저는 감기에 걸리려나 봐요.
+업무 회화,I might be coming down with a bug.,저는 바이러스에 걸리려나 봐요.
+업무 회화,I might be coming down with the flu.,저는 독감에 걸리려나 봐요.
+업무 회화,I might be coming down with something.,저는 뭔가에 걸리려나 봐요.
 업무 회화,I have a really high fever.,저는 열이 정말 많이 나요.
 업무 회화,I have a sore throat.,저는 목이 아파요.
 업무 회화,I have a really bad cough.,저는 기침이 정말 심해요.
@@ -1439,7 +1439,7 @@ deck,en,ko
 업무 회화,I'm feeling under the weather.,저는 몸이 좀 안 좋아요.
 업무 회화,I'm not feeling well.,저는 몸이 안 좋아요.
 업무 회화,I'm feeling out of it.,저는 정신이 좀 멍해요.
-업무 회화,I'm feeling fatigued.,저는 피곤해요.
+업무 회화,I'm feeling fatigued.,저는 피로해요.
 업무 회화,"On one hand, dorms are more convenient. On the other hand, living off-campus is more affordable.",한편으로는 기숙사가 더 편해요. 다른 한편으로는 캠퍼스 밖에서 사는 게 더 저렴해요.
 업무 회화,"On the other hand, living off-campus is more affordable.",다른 한편으로는 캠퍼스 밖에서 사는 게 더 저렴해요.
 업무 회화,"On the other hand, eating out is easier.",다른 한편으로는 외식하는 게 더 편해요.
@@ -1448,11 +1448,11 @@ deck,en,ko
 업무 회화,"On one hand, cooking at home is cheaper.",한편으로는 집에서 요리하는 게 더 싸요.
 업무 회화,"On one hand, state schools are more affordable.",한편으로는 주립 학교가 더 저렴해요.
 업무 회화,"On one hand, driving is faster.",한편으로는 운전하는 게 더 빨라요.
-업무 회화,Which neighborhood are you leaning towards?,어느 동네 쪽으로 마음이 기우세요?
-업무 회화,Which school are you leaning towards?,어느 학교 쪽으로 마음이 기우세요?
-업무 회화,Which car are you leaning towards?,어느 차 쪽으로 마음이 기우세요?
-업무 회화,Which drink are you leaning towards?,어느 음료 쪽으로 마음이 기우세요?
-업무 회화,Which apartment are you leaning towards?,어느 아파트 쪽으로 마음이 기우세요?
+업무 회화,Which neighborhood are you leaning towards?,○○님은 어느 동네 쪽으로 마음이 기우세요?
+업무 회화,Which school are you leaning towards?,○○님은 어느 학교 쪽으로 마음이 기우세요?
+업무 회화,Which car are you leaning towards?,○○님은 어느 차 쪽으로 마음이 기우세요?
+업무 회화,Which drink are you leaning towards?,○○님은 어느 음료 쪽으로 마음이 기우세요?
+업무 회화,Which apartment are you leaning towards?,○○님은 어느 아파트 쪽으로 마음이 기우세요?
 업무 회화,I prefer meeting face-to-face.,저는 직접 만나는 게 좋아요.
 업무 회화,I prefer texting.,저는 문자 하는 게 좋아요.
 업무 회화,I prefer renting.,저는 렌트하는 게 좋아요.
@@ -1461,26 +1461,26 @@ deck,en,ko
 업무 회화,I prefer glamping over camping.,저는 캠핑보다 글램핑이 좋아요.
 업무 회화,I prefer hybrid over electric cars.,저는 전기차보다 하이브리드 차가 좋아요.
 업무 회화,I prefer renting over owning a house.,저는 집을 사는 것보다 렌트하는 게 좋아요.
-업무 회화,Do you prefer renting or owning a house?,"집은 렌트하는 게 좋으세요, 사는 게 좋으세요?"
-업무 회화,Do you prefer milk or dark chocolate?,"밀크 초콜릿이 좋으세요, 다크 초콜릿이 좋으세요?"
-업무 회화,Do you prefer hybrid or electric cars?,"하이브리드 차가 좋으세요, 전기차가 좋으세요?"
-업무 회화,Do you prefer buying or renting a car?,"차는 사는 게 좋으세요, 렌트하는 게 좋으세요?"
+업무 회화,Do you prefer renting or owning a house?,"○○님은 집을 렌트하는 게 좋으세요, 사는 게 좋으세요?"
+업무 회화,Do you prefer milk or dark chocolate?,"○○님은 밀크 초콜릿이 좋으세요, 다크 초콜릿이 좋으세요?"
+업무 회화,Do you prefer hybrid or electric cars?,"○○님은 하이브리드 차가 좋으세요, 전기차가 좋으세요?"
+업무 회화,Do you prefer buying or renting a car?,"○○님은 차를 사는 게 좋으세요, 렌트하는 게 좋으세요?"
 업무 회화,I'll think about it.,제가 생각해 볼게요.
 업무 회화,That's not a bad idea.,그거 나쁘지 않은 생각이네요.
-업무 회화,Why don't you get a roommate?,룸메이트를 구해 보는 건 어때요?
-업무 회화,Why don't you rent for a while?,당분간 렌트해 보는 건 어때요?
-업무 회화,Why don't you buy an electric car?,전기차를 사 보는 건 어때요?
-업무 회화,Why don't you try indoor cycling?,실내 사이클을 해 보는 건 어때요?
-업무 회화,"If you wanna live in the city, then renting is a good option.",도시에 살고 싶으시면 렌트하는 게 좋은 선택이에요.
-업무 회화,"If you wanna learn English, then Speak is a good option.",영어를 배우고 싶으시면 스픽이 좋은 선택이에요.
-업무 회화,"If you wanna buy a bigger house, then the suburbs are a good option.",더 큰 집을 사고 싶으시면 교외가 좋은 선택이에요.
-업무 회화,"If you wanna get in shape, then swimming is a good option.",몸을 만들고 싶으시면 수영이 좋은 선택이에요.
-업무 회화,"If you wanna eat a healthier snack, then a salad is a good option.",더 건강한 간식을 드시고 싶으면 샐러드가 좋은 선택이에요.
-업무 회화,"If you want good service, then tipping is a good option.",좋은 서비스를 원하시면 팁을 주는 게 좋은 선택이에요.
-업무 회화,"If you want something sweet, then a vanilla latte is a good option.",단 게 드시고 싶으면 바닐라 라테가 좋은 선택이에요.
-업무 회화,"If you want good gas mileage, then a hybrid car is a good option.",연비가 좋은 걸 원하시면 하이브리드 차가 좋은 선택이에요.
-업무 회화,"If you want something spicy, then Chinese food is a good option.",매운 게 드시고 싶으면 중식이 좋은 선택이에요.
-업무 회화,"If you want good coffee, then Starbucks is a good option.",맛있는 커피를 원하시면 스타벅스가 좋은 선택이에요.
+업무 회화,Why don't you get a roommate?,○○님 룸메이트를 구해 보는 건 어때요?
+업무 회화,Why don't you rent for a while?,○○님 당분간 렌트해 보는 건 어때요?
+업무 회화,Why don't you buy an electric car?,○○님 전기차를 사 보는 건 어때요?
+업무 회화,Why don't you try indoor cycling?,○○님 실내 사이클을 해 보는 건 어때요?
+업무 회화,"If you wanna live in the city, then renting is a good option.",○○님이 도시에 살고 싶으시면 렌트하는 게 좋은 선택이에요.
+업무 회화,"If you wanna learn English, then Speak is a good option.",○○님이 영어를 배우고 싶으시면 스픽이 좋은 선택이에요.
+업무 회화,"If you wanna buy a bigger house, then the suburbs are a good option.",○○님이 더 큰 집을 사고 싶으시면 교외가 좋은 선택이에요.
+업무 회화,"If you wanna get in shape, then swimming is a good option.",○○님이 몸을 만들고 싶으시면 수영이 좋은 선택이에요.
+업무 회화,"If you wanna eat a healthier snack, then a salad is a good option.",○○님이 더 건강한 간식을 드시고 싶으면 샐러드가 좋은 선택이에요.
+업무 회화,"If you want good service, then tipping is a good option.",○○님이 좋은 서비스를 원하시면 팁을 주는 게 좋은 선택이에요.
+업무 회화,"If you want something sweet, then a vanilla latte is a good option.",○○님이 단 게 드시고 싶으면 바닐라 라테가 좋은 선택이에요.
+업무 회화,"If you want good gas mileage, then a hybrid car is a good option.",○○님이 연비 좋은 걸 원하시면 하이브리드 차가 좋은 선택이에요.
+업무 회화,"If you want something spicy, then Chinese food is a good option.",○○님이 매운 게 드시고 싶으면 중식이 좋은 선택이에요.
+업무 회화,"If you want good coffee, then Starbucks is a good option.",○○님이 맛있는 커피를 원하시면 스타벅스가 좋은 선택이에요.
 업무 회화,This TV has the biggest screen.,이 TV가 화면이 제일 커요.
 업무 회화,This restaurant has the highest rating.,이 식당이 평점이 제일 높아요.
 업무 회화,This phone model has the longest battery life.,이 폰 모델이 배터리가 제일 오래가요.
@@ -1495,7 +1495,7 @@ deck,en,ko
 업무 회화,Nike is more popular than Adidas.,나이키가 아디다스보다 더 인기 있어요.
 업무 회화,Toyotas are cheaper than Audis.,토요타가 아우디보다 더 싸요.
 업무 회화,Cats are better than dogs.,고양이가 강아지보다 더 좋아요.
-업무 회화,Coffee is stronger than tea.,커피가 차보다 카페인이 더 세요.
+업무 회화,Coffee is stronger than tea.,커피가 차보다 더 진해요.
 업무 회화,Dogs are better than cats.,강아지가 고양이보다 더 좋아요.
 업무 회화,Summer is warmer than winter.,여름이 겨울보다 더 따뜻해요.
 업무 회화,"I do need a new phone, but an iPhone is way too expensive.","저는 새 폰이 필요하긴 한데, 아이폰은 너무 비싸요."
@@ -1510,12 +1510,12 @@ deck,en,ko
 업무 회화,Should I get a house or a condo?,"제가 주택을 살까요, 콘도를 살까요?"
 업무 회화,Should I get a Toyota or a Lexus?,"제가 토요타를 살까요, 렉서스를 살까요?"
 업무 회화,I'm thinking of getting engaged.,저는 약혼할까 생각 중이에요.
-업무 회화,Are you thinking of moving out of the country?,외국으로 이사 갈까 생각 중이세요?
-업무 회화,Are you thinking of moving in with your parents?,부모님이랑 같이 살까 생각 중이세요?
+업무 회화,Are you thinking of moving out of the country?,○○님은 외국으로 이사 갈까 생각 중이세요?
+업무 회화,Are you thinking of moving in with your parents?,○○님은 부모님이랑 같이 살까 생각 중이세요?
 업무 회화,I'm thinking of getting married.,저는 결혼할까 생각 중이에요.
-업무 회화,Are you thinking of moving out of your parents' house?,부모님 집에서 나갈까 생각 중이세요?
-업무 회화,Are you thinking of investing in some real estate?,부동산에 좀 투자할까 생각 중이세요?
-업무 회화,Are you thinking of getting a new phone?,새 폰 살까 생각 중이세요?
-업무 회화,Are you thinking of renting a car?,차를 렌트할까 생각 중이세요?
+업무 회화,Are you thinking of moving out of your parents' house?,○○님은 부모님 집에서 나갈까 생각 중이세요?
+업무 회화,Are you thinking of investing in some real estate?,○○님은 부동산에 좀 투자할까 생각 중이세요?
+업무 회화,Are you thinking of getting a new phone?,○○님은 새 폰 살까 생각 중이세요?
+업무 회화,Are you thinking of renting a car?,○○님은 차를 렌트할까 생각 중이세요?
 업무 회화,I'm thinking of getting a new phone.,저는 새 폰 살까 생각 중이에요.
 업무 회화,I'm thinking of investing in some real estate.,저는 부동산에 좀 투자할까 생각 중이에요.
