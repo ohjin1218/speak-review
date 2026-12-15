@@ -69,7 +69,7 @@
 * 여러 에피소드를 한 번에 보내도 된다. 앱이 하나씩 승인받는다.
 * 지금 앱에 있는 상태가 필요하면 앱의 가져오기 → "지금 에피소드 전체 복사" 결과를 채팅에 붙여 넣는다.
 
-## 지금 있는 에피소드 id (2026-12-14)
+## 지금 있는 에피소드 id (2026-12-15)
 
 | id | 주제 |
 |---|---|
@@ -141,3 +141,13 @@
 | ep-cafe | 음식점과 음식 |
 | ep-phone-new | 휴대폰 |
 | ep-rp-advice | 친구에게 조언하기 (`roleplay`) |
+| ep-movie | 영화 |
+| ep-chores | 집안일 |
+| ep-cooking | 요리 |
+| ep-used-to | 과거와 현재 비교 |
+| ep-trip-again | 여행(국내·해외) |
+| ep-rp-flight | 문제 설명하고 대안 제시 (`roleplay`) |
+| ep-life-errands | 심부름 부탁 (`life`) |
+| ep-life-good-news | 반가운 소식 반응하기 (`life`) |
+| ep-life-it | 회사 IT 지원 요청 (`life`) |
+| ep-rp-catchup | 질문 3~4개 하기 (`roleplay`) |
