@@ -299,7 +299,34 @@
     return out;
   }
 
-  const API = { norm, words, key, sid, diff, markTokens, buildIndex, lookup, findBest, parseIncoming, normalizeEpisode,
+  // ── 카드로 외우기 ── 내 문장 하나가 카드 한 장. 단계가 오를수록 힌트가 줄어든다
+  //  1단계: 한국어 뜻 + 첫 단어   2단계: 한국어 뜻만   3단계: 칸 이름·앞 문장만 보고 이어 말하기
+  const SECTION_ASK = { '묘사': '어떤 곳·어떤 일인지 그려 주세요', '습관': '평소에는 어떻게 하나요?',
+    '경험': '무슨 일이 있었죠?', '지금': '지금은 어떤가요? 어떻게 마무리하나요?',
+    '강점': '잘하는 점은 무엇인가요?', '약점': '부족한 점은? 어떻게 고치고 있나요?' };
+  function learnCards(ep, level) {
+    level = Math.min(3, Math.max(1, level || 1));
+    const cards = [];
+    let tag = '';
+    ep.lines.forEach((l, i) => {
+      if (l.tag) tag = l.tag;
+      if (l.speaker === 'other') return;
+      const prev = ep.lines[i - 1];
+      const w = String(l.en).split(/\s+/);
+      const hint = level === 1 ? w.slice(0, w.length > 4 ? 2 : 1).join(' ') + ' …' : '';
+      cards.push({ i, en: l.en, ko: level < 3 ? (l.ko || '') : '', hint, tag,
+        ask: tag ? (SECTION_ASK[tag] || '') : '',
+        cue: prev && prev.speaker === 'other' ? prev.en : '' });
+    });
+    return cards;
+  }
+  // 넘긴 결과로 다음 순서를 정한다: '다시'는 맨 뒤로
+  function learnNext(queue, ok) {
+    const [head, ...rest] = queue;
+    return ok ? rest : rest.concat([head]);
+  }
+
+  const API = { norm, words, key, sid, learnCards, learnNext, diff, markTokens, buildIndex, lookup, findBest, parseIncoming, normalizeEpisode,
     validate, stats, swapMarks, fixRequest, toExchange, matchExisting, driveSteps, estimateSec, fitPlaylist, RULES };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else root.EpCore = API;

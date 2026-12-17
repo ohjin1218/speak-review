@@ -261,3 +261,29 @@ body.driving { overflow: hidden; }
 .alsoq:first-of-type { border-top: 0; }
 .alsoko { font-size: 12px; color: var(--muted); }
 .also-tag { margin-left: 4px; }
+
+/* 카드로 외우기 */
+.lvl button { font-size: 13px; padding: 4px 10px; }
+.lvlhelp { margin: 0 2px 8px; }
+.story { margin: 10px 0; padding: 8px 10px; border-left: 3px solid var(--line); }
+.story .sl { font-size: 15px; line-height: 1.5; padding: 2px 0; }
+.story .sl.other { font-style: italic; color: var(--muted); }
+.story .sl.gap { color: var(--muted); }
+.lprog { margin: 10px 2px 6px; }
+.lcard { min-height: 170px; display: flex; flex-direction: column; justify-content: center; gap: 8px; cursor: pointer; text-align: center; padding: 18px 16px; }
+.lcard.flip { cursor: default; }
+.lsec { font-size: 13px; color: var(--accent); }
+.lcue { font-size: 14px; font-style: italic; color: var(--muted); }
+.lko2 { font-size: 19px; line-height: 1.45; }
+.lhint { font-size: 15px; color: var(--muted); letter-spacing: .3px; }
+.len2 { font-size: 19px; font-weight: 600; line-height: 1.45; border-top: 1px dashed var(--line); padding-top: 10px; }
+.ltap { margin-top: 6px; }
+.lgrade { justify-content: center; }
+.lgrade .btn { min-width: 120px; }
+.lend { padding: 16px; }
+.lendh { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+.lmiss { font-size: 15px; padding: 3px 0; }
+.lintro { margin: 8px 2px 4px; line-height: 1.5; }
+.lgh { font-size: 15px; margin: 16px 2px 8px; }
+.lvlb { margin-left: auto; font-size: 12px; padding: 1px 8px; border-radius: 10px; background: var(--bg); color: var(--muted); }
+.lvlb.on { background: var(--soft); color: var(--accent); }

@@ -15,6 +15,7 @@
   let pack = null;      // 앱과 함께 온 새 에피소드·보강안 (data/episodes_pack.json)
   let set = { pause: 3, repeat: 2, full: true, rate: 1, voiceCmd: false, minutes: 15, list: 'review', group: '' };
   let inited = false;
+  let learn = null;     // 카드로 외우기 진행 상태
 
   // ── 준비 ──
   async function init() {
@@ -85,14 +86,16 @@
   // ── 그리기 ──
   function render() {
     if (!root) return;
-    const nav = ['list:목록', 'import:가져오기', 'drive:운전', 'settings:설정'].map(s => {
+    const nav = ['list:목록', 'learnlist:외우기', 'import:가져오기', 'drive:운전', 'settings:설정'].map(s => {
       const [k, l] = s.split(':');
-      const on = view === k || (k === 'list' && view === 'read');
+      const on = view === k || (k === 'list' && view === 'read') || (k === 'learnlist' && view === 'learn');
       return `<button data-nav="${k}" aria-pressed="${on}">${l}</button>`;
     }).join('');
     let body = '';
     if (view === 'list') body = renderList();
     else if (view === 'read') body = renderRead();
+    else if (view === 'learn') body = renderLearn();
+    else if (view === 'learnlist') body = renderLearnList();
     else if (view === 'import') body = renderImport();
     else if (view === 'drive') body = renderDrive();
     else if (view === 'settings') body = renderSettings();
@@ -177,6 +180,7 @@
           <button class="btn" data-act="allko">${showAllKo ? '해석 숨기기' : '해석 모두 보기'}</button>
           <button class="btn" data-act="sayall">🔊 전체 듣기</button>
           <button class="btn primary" data-act="drive1">운전 모드로 듣기</button>
+          <button class="btn" data-act="learn">🃏 카드로 외우기</button>
         </div>
         <div class="epmeta">만든 날 ${esc(e.created || '')}${e.updated && e.updated !== e.created ? ` · 고친 날 ${esc(e.updated)}` : ''} · 고친 기록 ${(e.history || []).length}개
           ${e.right || e.wrong ? ` · 맞힘 ${e.right} · 틀림 ${e.wrong}` : ''}
@@ -184,6 +188,95 @@
       </div>`;
   }
   let delAsk = false;
+
+  // ── 카드로 외우기 ── 한 장씩 뒤집고 넘기면 위에 이야기가 쌓인다
+  // 외우기 목록: 만능 에피소드 먼저, 그다음 묶음별. 단계·마지막 날짜를 보여 준다
+  function renderLearnList() {
+    const T2 = T.GROUPS;
+    const uni = eps.filter(e => e.alsoAsk && e.alsoAsk.length);
+    const rest = eps.filter(e => !(e.alsoAsk && e.alsoAsk.length));
+    const item = e => `<button class="epitem" data-learnopen="${esc(e.id)}">
+        <div class="eph"><b>${esc(e.topic)}</b><span class="tag">${esc(kindTag(e))}</span>${e.alsoAsk && e.alsoAsk.length ? '<span class="tag also-tag">만능</span>' : ''}
+          <span class="lvlb ${e.learnLevel ? 'on' : ''}">${e.learnLevel ? `${e.learnLevel}단계${e.learnLevel === 3 && e.right ? ' ✓' : ''}` : '처음'}</span></div>
+        <div class="epq">${esc(e.question ? e.question.en : e.situation || '')}</div>
+        <div class="eps">카드 ${e.lines.filter(l => l.speaker !== 'other').length}장${e.learned ? ` · 마지막 ${esc(e.learned.slice(5).replace('-', '/'))}` : ''}${e.right || e.wrong ? ` · 다 맞힘 ${e.right || 0}번` : ''}</div>
+      </button>`;
+    const byGroup = T2.map(g => {
+      const list = rest.filter(e => (e.group || '기타') === g);
+      return list.length ? `<h3 class="lgh">${esc(g)}</h3><div class="eplist">${list.map(item).join('')}</div>` : '';
+    }).join('');
+    return `<div class="lintro small muted">한국어 뜻을 보고 영어를 말한 뒤 카드를 뒤집어 확인해요. 넘길수록 위에 이야기가 쌓여요.
+        1단계는 첫 단어 힌트, 2단계는 뜻만, 3단계는 흐름만 보고 말해요.</div>
+      ${uni.length ? `<h3 class="lgh">만능 에피소드 <span class="small muted">— 주제마다 이것 하나면 어떤 질문에도 답해요</span></h3><div class="eplist">${uni.map(item).join('')}</div>` : ''}
+      ${byGroup}`;
+  }
+  let learnFrom = 'learnlist';
+  function startLearn(e, level) {
+    const cards = E.learnCards(e, level || e.learnLevel || 1);
+    learn = { id: e.id, level: level || e.learnLevel || 1, cards, queue: cards.map((c, k) => k),
+      done: new Set(), missed: new Set(), flipped: false, finished: false };
+    view = 'learn'; render(); window.scrollTo(0, 0);
+  }
+  function renderLearn() {
+    const e = eps.find(x => x.id === learn.id);
+    if (!e) { view = 'list'; return renderList(); }
+    const L = learn, total = L.cards.length;
+    const lv = [1, 2, 3].map(n => `<button data-lvl="${n}" aria-pressed="${n === L.level}">${n}단계</button>`).join('');
+    const head = `<div class="rhead"><button class="btn ghost" data-act="learnquit">‹ ${learnFrom === 'read' ? '에피소드' : '외우기 목록'}</button>
+        <div class="chips lvl">${lv}</div></div>
+      <div class="lvlhelp small muted">${['', '한국어 뜻과 첫 단어를 보고 말해요', '한국어 뜻만 보고 말해요', '흐름만 보고 이어서 말해요'][L.level]}</div>
+      ${e.question && e.question.en ? `<div class="qbox"><div class="qen">${esc(e.question.en)}</div></div>` : ''}
+      ${e.situation ? `<div class="qbox"><div class="sit">${esc(e.situation)}</div></div>` : ''}`;
+    // 쌓인 이야기: 지금 카드보다 앞 줄까지. 아직 못 맞힌 줄은 …… 로
+    const curCard = L.finished ? null : L.cards[L.queue[0]];
+    const frontier = L.finished ? e.lines.length : Math.max(curCard.i, ...[...L.done].map(k => L.cards[k].i + 1), 0);
+    const doneIdx = new Set([...L.done].map(k => L.cards[k].i));
+    const story = e.lines.slice(0, frontier).map((l, i) => {
+      const tag = l.tag ? `<span class="ltag">${esc(l.tag)}</span>` : '';
+      if (l.speaker === 'other') return `<div class="sl other">${tag}<span class="ltag">상대</span>${esc(l.en)}</div>`;
+      return doneIdx.has(i) ? `<div class="sl">${tag}${esc(l.en)}</div>` : `<div class="sl gap">${tag}……</div>`;
+    }).join('');
+    const storyBox = story ? `<div class="story">${story}</div>` : '';
+    if (L.finished) {
+      const miss = [...L.missed].map(k => L.cards[k]);
+      return `${head}${storyBox}<div class="card lend">
+        <div class="lendh">${miss.length ? `${total}장 중 ${total - miss.length}장을 한 번에 맞혔어요` : `${total}장 모두 한 번에 맞혔어요 👏`}</div>
+        ${miss.length ? `<div class="small muted">다시 본 문장</div>${miss.map(c => `<div class="lmiss">${esc(c.en)}</div>`).join('')}` : ''}
+        <div class="actions">
+          <button class="btn" data-act="sayall">🔊 전체 듣기</button>
+          <button class="btn" data-act="learnagain">처음부터 다시</button>
+          ${L.level < 3 ? `<button class="btn primary" data-lvl="${L.level + 1}">${L.level + 1}단계로</button>` : ''}
+        </div></div>`;
+    }
+    const c = curCard;
+    const front = `${c.tag ? `<div class="lsec"><b>${esc(c.tag)}</b>${c.ask ? ` — ${esc(c.ask)}` : ''}</div>` : ''}
+        ${c.cue ? `<div class="lcue"><span class="ltag">상대</span>${esc(c.cue)}</div>` : ''}
+        ${c.ko ? `<div class="lko2">${esc(c.ko)}</div>` : `<div class="lko2 muted">다음 문장을 말해 보세요</div>`}
+        ${c.hint ? `<div class="lhint">${esc(c.hint)}</div>` : ''}`;
+    const ln = e.lines[c.i] || {};
+    const back = L.flipped ? `<div class="len2">${esc(c.en)} <button class="spk" data-act="learnsay" aria-label="듣기">🔊</button></div>
+        ${!c.ko && ln.ko ? `<div class="lko">${esc(ln.ko)}</div>` : ''}
+        ${ln.type === '교체' && ln.srcEn ? `<div class="srcen">저장 문장: ${esc(ln.srcEn)}</div>` : ''}` : '<div class="ltap small muted">말해 본 뒤 눌러서 확인</div>';
+    return `${head}${storyBox}
+      <div class="lprog small muted">${L.done.size + 1} / ${total}${L.missed.size ? ` · 다시 ${L.missed.size}` : ''}</div>
+      <div class="card lcard ${L.flipped ? 'flip' : ''}" data-act="learnflip">${front}${back}</div>
+      ${L.flipped ? `<div class="actions lgrade"><button class="btn" data-act="learnno">다시</button><button class="btn primary" data-act="learnok">맞았어요</button></div>` : ''}`;
+  }
+  async function learnGrade(ok) {
+    const L = learn, k = L.queue[0];
+    if (ok) L.done.add(k); else L.missed.add(k);
+    L.queue = E.learnNext(L.queue, ok); L.flipped = false;
+    if (!L.queue.length) {
+      L.finished = true;
+      const e = eps.find(x => x.id === L.id);
+      if (e) {
+        if (L.missed.size) e.wrong = (e.wrong || 0) + 1; else e.right = (e.right || 0) + 1;
+        e.learnLevel = L.level; e.learned = today();
+        await EpStore.put(e);
+      }
+    }
+    render();
+  }
 
   // ── 가져오기 ──
   function renderImport() {
@@ -316,7 +409,7 @@
 
   // ── 동작 ──
   async function onClick(ev) {
-    const b = ev.target.closest('button, [data-line], [data-act="qko"]');
+    const b = ev.target.closest('button, [data-line], [data-act="qko"], [data-act="learnflip"]');
     if (!b || !root.contains(b)) return;
     const d = b.dataset;
     if (d.nav) { view = d.nav; delAsk = false; if (d.nav === 'drive') preview = null; render(); window.scrollTo(0, 0); return; }
@@ -329,6 +422,8 @@
     if (d.approve != null) return approve(+d.approve);
     if (d.force != null) return approve(+d.force);
     if (d.skip != null) { pending.items[+d.skip].done = '건너뜀'; render(); return; }
+    if (d.learnopen) { learnFrom = 'learnlist'; startLearn(eps.find(x => x.id === d.learnopen)); return; }
+    if (d.lvl != null && learn) { const e = eps.find(x => x.id === learn.id); startLearn(e, +d.lvl); return; }
     if (d.deltopic) { topics = topics.filter(t => t.name !== d.deltopic); await EpStore.set('topics', topics); render(); return; }
     const e = eps.find(x => x.id === cur);
     switch (d.act) {
@@ -337,6 +432,15 @@
       case 'allko': showAllKo = !showAllKo; render(); break;
       case 'sayall': Speech.say(e.lines.map(l => ({ lang: 'en', text: l.en })), set.rate); break;
       case 'drive1': Drive.start([e], set); break;
+      case 'learn': learnFrom = 'read'; startLearn(e); break;
+      case 'learnquit': view = learnFrom; if (learnFrom === 'read') cur = learn.id; learn = null; render(); window.scrollTo(0, 0); break;
+      case 'learnagain': startLearn(eps.find(x => x.id === learn.id), learn.level); break;
+      case 'learnflip':
+        if (!learn.flipped) { learn.flipped = true; render(); const c = learn.cards[learn.queue[0]]; Speech.say([{ lang: 'en', text: c.en }], set.rate); }
+        break;
+      case 'learnsay': { const c = learn.cards[learn.queue[0]]; Speech.say([{ lang: 'en', text: c.en }], set.rate); break; }
+      case 'learnok': await learnGrade(true); break;
+      case 'learnno': await learnGrade(false); break;
       case 'del':
         if (!delAsk) { delAsk = true; render(); break; }
         await EpStore.remove(e.id); eps = eps.filter(x => x.id !== e.id); view = 'list'; delAsk = false; render(); break;

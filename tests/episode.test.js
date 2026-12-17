@@ -85,3 +85,20 @@ test('만능 에피소드: alsoAsk 예상 질문을 읽고 내보낼 때도 남�
   assert.deepEqual(plain.alsoAsk, []);
   assert.equal(E.toExchange([plain], idx).episodes[0].alsoAsk, undefined);
 });
+
+test('카드로 외우기: 내 문장만 순서대로 카드가 되고, 단계마다 힌트가 줄고, 다시는 맨 뒤로', () => {
+  const [ep] = E.parseIncoming('{"topic":"사는 곳","question":"q","lines":[{"en":"I live in a small house now.","ko":"작은 집","tag":"묘사"},{"en":"Where?","speaker":"other"},{"en":"I have a lot on my plate.","ko":"할 일이 많아요.","tag":"습관"}]}');
+  const v = E.validate(ep, idx).ep;
+  assert.equal(v.lines[0].tag, '묘사');
+  const c1 = E.learnCards(v, 1);
+  assert.equal(c1.length, 2);
+  assert.equal(c1[0].hint, 'I live …');
+  assert.equal(c1[1].cue, 'Where?');
+  assert.equal(c1[1].tag, '습관');
+  const c3 = E.learnCards(v, 3);
+  assert.equal(c3[0].ko, '');
+  assert.equal(c3[0].hint, '');
+  assert.ok(c3[0].ask);
+  assert.deepEqual(E.learnNext([0, 1, 2], false), [1, 2, 0]);
+  assert.deepEqual(E.learnNext([0, 1, 2], true), [1, 2]);
+});
