@@ -77,7 +77,7 @@
         before: { question: old.question, situation: old.situation, lines: old.lines } }]).slice(-5);
     } else rec.history = [{ date: today(), note: note || e.note || '새로 만듦' }];
     Object.assign(rec, { topic: e.topic, group: e.group || groupOf(e.topic), kind: e.kind, question: e.question,
-      situation: e.situation || '', lines: e.lines, updated: today(), issues: v.errors.map(x => x.msg), stats: v.stats });
+      situation: e.situation || '', alsoAsk: e.alsoAsk || [], lines: e.lines, updated: today(), issues: v.errors.map(x => x.msg), stats: v.stats });
     return rec;
   }
   const saveSet = () => EpStore.set('settings', set);
@@ -124,7 +124,7 @@
     return `${banner}<div class="chips">${chips.map(c => `<button data-filter="${esc(c)}" aria-pressed="${c === filter}">${esc(c)}<span class="n">${count(c)}</span></button>`).join('')}</div>
       <div class="eplist">
       ${list.map(e => `<button class="epitem" data-open="${esc(e.id)}">
-        <div class="eph"><b>${esc(e.topic)}</b><span class="tag">${esc(kindTag(e))}</span>${e.review ? '<span class="star">★</span>' : ''}</div>
+        <div class="eph"><b>${esc(e.topic)}</b><span class="tag">${esc(kindTag(e))}</span>${e.alsoAsk && e.alsoAsk.length ? '<span class="tag also-tag">만능</span>' : ''}${e.review ? '<span class="star">★</span>' : ''}</div>
         <div class="epq">${esc(e.question ? e.question.en : e.situation || '')}</div>
         ${ratioBar(e.stats)}
         <div class="eps">${statLine(e.stats, e.kind)}</div>
@@ -167,6 +167,8 @@
         ${q && q.en ? `<div class="qbox" data-act="qko"><div class="qen">${esc(q.en)} <button class="spk" data-say="q" aria-label="질문 듣기">🔊</button></div>
           ${showAllKo || openKo.has('q') ? `<div class="lko">${esc(q.ko || '')}</div>` : ''}</div>` : ''}
         ${e.situation ? `<div class="qbox"><div class="sit">${esc(e.situation)}</div></div>` : ''}
+        ${e.alsoAsk && e.alsoAsk.length ? `<div class="also"><div class="alsoh">이 질문에도 이 이야기로 답하세요</div>
+          ${e.alsoAsk.map(x => `<div class="alsoq">${esc(x.en)}${x.ko ? `<div class="alsoko">${esc(x.ko)}</div>` : ''}</div>`).join('')}</div>` : ''}
         <div class="legend"><span class="orig">원문</span><span class="swap"><mark>교체</mark></span><span class="conn">연결</span><span class="hint2">문장을 누르면 해석</span></div>
         <div class="lines">${e.lines.map((l, i) => lineHtml(l, i, { allKo: showAllKo })).join('')}</div>
         ${ratioBar(e.stats)}

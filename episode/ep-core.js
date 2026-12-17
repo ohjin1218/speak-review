@@ -131,7 +131,8 @@
     }).filter(l => l.en);
     return { id: e.id ? String(e.id) : '', topic: String(e.topic || '').trim(), group: e.group || '',
       kind: ['opic', 'roleplay', 'life', 'set'].includes(e.kind) ? e.kind : (e.situation ? 'life' : 'opic'),
-      question, situation: e.situation || '', lines, note: e.note || '' };
+      question, situation: e.situation || '', lines, note: e.note || '',
+      alsoAsk: (Array.isArray(e.alsoAsk) ? e.alsoAsk : []).map(x => typeof x === 'string' ? { en: x, ko: '' } : { en: String(x.en || '').trim(), ko: String(x.ko || '').trim() }).filter(x => x.en) };
   }
 
   // ── 검증 ── 줄마다 유형을 다시 판정하고, 규칙 위반을 errors 로 돌려준다
@@ -236,6 +237,7 @@
     return { format: 'speak-episodes/1', exported: new Date().toISOString().slice(0, 10),
       episodes: eps.map(e => ({ id: e.id, topic: e.topic, kind: e.kind, question: e.question || undefined,
         situation: e.situation || undefined,
+        alsoAsk: e.alsoAsk && e.alsoAsk.length ? e.alsoAsk : undefined,
         lines: e.lines.map(l => {
           const o = { en: l.en, ko: l.ko, type: l.type === '상대' ? '연결' : l.type };
           if (l.speaker === 'other') o.speaker = 'other';

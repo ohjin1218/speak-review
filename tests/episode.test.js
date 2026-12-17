@@ -75,3 +75,13 @@ test('운전 모드 순서: 한국어 → 멈춤 → 영어 × 반복 → 전체
   assert.deepEqual(s.map(x => x.role), ['q', 'ko', 'try', 'en', 'en', 'full']);
   assert.ok(E.estimateSec(s) > 3);
 });
+
+test('만능 에피소드: alsoAsk 예상 질문을 읽고 내보낼 때도 남긴다', () => {
+  const [ep] = E.parseIncoming('{"episodes":[{"id":"u1","topic":"사는 곳","question":"Where do you live?","alsoAsk":["Describe your home.",{"en":"Tell me about your neighborhood.","ko":"동네"},{"en":""}],"lines":[{"en":"I have a lot on my plate."}]}]}');
+  assert.deepEqual(ep.alsoAsk, [{ en: 'Describe your home.', ko: '' }, { en: 'Tell me about your neighborhood.', ko: '동네' }]);
+  const out = E.toExchange([ep], idx);
+  assert.equal(out.episodes[0].alsoAsk.length, 2);
+  const [plain] = E.parseIncoming('{"topic":"x","question":"q","lines":[{"en":"Hi."}]}');
+  assert.deepEqual(plain.alsoAsk, []);
+  assert.equal(E.toExchange([plain], idx).episodes[0].alsoAsk, undefined);
+});

@@ -1,13 +1,13 @@
 {
  "format": "speak-episodes/1",
- "rev": "2026-12-17b",
- "note": "직장 하루 일과를 내 업무에 맞게 다시 쓰고, 전체 검토로 12개 보강",
+ "rev": "2026-12-17d",
+ "note": "만능 에피소드 7개 새로(어떤 질문에도 쓰는 이야기) + 직장 하루 일과를 내 업무에 맞게 + 전체 검토 보강",
  "episodes": [
   {
    "id": "ep-day",
    "topic": "직장과 하루 일과",
    "kind": "opic",
-   "note": "내 업무(계약 검토·협의·전략, 메일 바로 처리)에 맞게 다시 씀 (12-17)",
+   "note": "만능 에피소드: 예상 질문 추가 (12-17)",
    "lines": [
     {
      "en": "I mainly manage overseas contracts."
@@ -68,7 +68,29 @@
    "question": {
     "en": "Describe a typical day at work. What do you usually do?",
     "ko": "평소 회사에서의 하루를 설명해 주세요. 보통 무엇을 하나요?"
-   }
+   },
+   "alsoAsk": [
+    {
+     "en": "Tell me about your job. What do you do at work?",
+     "ko": "하는 일에 대해 말해 주세요. 직장에서 무엇을 하나요?"
+    },
+    {
+     "en": "What do you usually do first when you get to work?",
+     "ko": "출근하면 보통 무엇부터 하나요?"
+    },
+    {
+     "en": "Tell me about a really busy day at work.",
+     "ko": "직장에서 정말 바빴던 하루를 말해 주세요."
+    },
+    {
+     "en": "Tell me about a negotiation you had with a contractor.",
+     "ko": "계약업체와 했던 협상을 말해 주세요."
+    },
+    {
+     "en": "How is your work now different from when you started?",
+     "ko": "지금 하는 일은 처음 시작했을 때와 어떻게 다른가요?"
+    }
+   ]
   },
   {
    "id": "ep-day-routine",
@@ -785,6 +807,689 @@
     },
     {
      "en": "Hope you have a relaxing weekend with your family."
+    }
+   ]
+  },
+  {
+   "id": "ep-strengths",
+   "topic": "나의 강점과 약점",
+   "kind": "opic",
+   "question": {
+    "en": "What are your strengths and weaknesses at work? Give me some examples.",
+    "ko": "직장에서 당신의 강점과 약점은 무엇인가요? 예를 들어 말해 주세요."
+   },
+   "note": "만능 에피소드: 예상 질문 추가 (12-17)",
+   "lines": [
+    {
+     "en": "I've been with Hanwha Ocean for about three years."
+    },
+    {
+     "en": "I have lots of experience under my belt."
+    },
+    {
+     "en": "One of my greatest strengths is building solid relationships with my coworkers."
+    },
+    {
+     "en": "On this project, I work with people from Korea and the US.",
+     "ko": "이 프로젝트에서 저는 한국과 미국 사람들과 함께 일해요."
+    },
+    {
+     "en": "One of my greatest strengths is building solid relationships with my clients."
+    },
+    {
+     "en": "That really helps when we negotiate contracts.",
+     "ko": "그게 계약을 협상할 때 정말 도움이 돼요."
+    },
+    {
+     "en": "One of my challenges is shying away from delegation."
+    },
+    {
+     "en": "I tend to do everything myself.",
+     "ko": "저는 모든 걸 혼자 하려는 편이에요."
+    },
+    {
+     "en": "I've been working overtime for the new project."
+    },
+    {
+     "en": "I'm slowly getting the hang of managing the team."
+    },
+    {
+     "en": "One of my challenges is shying away from public speaking."
+    },
+    {
+     "en": "I get nervous when I present in English.",
+     "ko": "영어로 발표할 때 긴장돼요."
+    },
+    {
+     "en": "Can I run something by you for feedback?"
+    },
+    {
+     "en": "That's all from my end."
+    }
+   ],
+   "alsoAsk": [
+    {
+     "en": "What are you good at? Tell me about your skills.",
+     "ko": "무엇을 잘하나요? 본인의 능력을 말해 주세요."
+    },
+    {
+     "en": "What is something you want to improve at work?",
+     "ko": "직장에서 고치고 싶은 점은 무엇인가요?"
+    },
+    {
+     "en": "Tell me about a time you worked well with a client.",
+     "ko": "고객과 잘 협력했던 경험을 말해 주세요."
+    },
+    {
+     "en": "How do you get along with your coworkers?",
+     "ko": "동료들과 어떻게 지내나요?"
+    },
+    {
+     "en": "What makes you a good employee?",
+     "ko": "무엇이 당신을 좋은 직원으로 만드나요?"
+    }
+   ]
+  },
+  {
+   "id": "ep-u-intro",
+   "topic": "자기소개",
+   "kind": "opic",
+   "note": "만능 에피소드: 이 주제의 어떤 질문에도 쓰는 이야기 (12-17)",
+   "lines": [
+    {
+     "en": "Hi, my name is Jinwoo Oh.",
+     "ko": "안녕하세요, 제 이름은 오진우예요."
+    },
+    {
+     "en": "I've been with Hanwha Ocean for about three years."
+    },
+    {
+     "en": "I mainly manage overseas contracts."
+    },
+    {
+     "en": "Currently, we plan to expand our yard."
+    },
+    {
+     "en": "I recently took on a new project."
+    },
+    {
+     "en": "I moved to Philadelphia in May with my family.",
+     "ko": "5월에 가족과 함께 필라델피아로 왔어요."
+    },
+    {
+     "en": "I have a lot on my plate."
+    },
+    {
+     "en": "Reviewing contracts makes up most of my day.",
+     "ko": "계약서 검토가 제 하루의 대부분을 차지해요."
+    },
+    {
+     "en": "I check my emails as soon as they come in.",
+     "ko": "저는 메일이 오는 즉시 확인해요."
+    },
+    {
+     "en": "One of my greatest strengths is building solid relationships with my clients."
+    },
+    {
+     "en": "I took my kids on a long walk."
+    },
+    {
+     "en": "I started working out a year ago."
+    },
+    {
+     "en": "I used to be a night owl, but now I'm an early bird."
+    },
+    {
+     "en": "I'm working on my English these days."
+    },
+    {
+     "en": "I'm slowly getting the hang of it."
+    },
+    {
+     "en": "That's all from my end."
+    }
+   ],
+   "question": {
+    "en": "Please introduce yourself. Tell me about your work, your family, and your daily life.",
+    "ko": "자기소개를 해 주세요. 하는 일, 가족, 일상에 대해 말해 주세요."
+   },
+   "alsoAsk": [
+    {
+     "en": "Tell me about your job. What do you do?",
+     "ko": "하는 일에 대해 말해 주세요."
+    },
+    {
+     "en": "Tell me about your family.",
+     "ko": "가족에 대해 말해 주세요."
+    },
+    {
+     "en": "How has your life changed since you moved to the US?",
+     "ko": "미국에 온 뒤로 생활이 어떻게 달라졌나요?"
+    },
+    {
+     "en": "What do you usually do in your free time?",
+     "ko": "여가 시간에 보통 무엇을 하나요?"
+    },
+    {
+     "en": "What are you working on these days?",
+     "ko": "요즘 무엇에 힘쓰고 있나요?"
+    }
+   ]
+  },
+  {
+   "id": "ep-u-home",
+   "topic": "사는 곳",
+   "kind": "opic",
+   "note": "만능 에피소드: 이 주제의 어떤 질문에도 쓰는 이야기 (12-17)",
+   "lines": [
+    {
+     "en": "I live in a house in Bala Cynwyd, a quiet town right outside Philadelphia.",
+     "ko": "저는 필라델피아 바로 외곽의 조용한 동네, 발라 킨위드의 주택에 살아요."
+    },
+    {
+     "en": "I prefer renting over owning a house."
+    },
+    {
+     "en": "If you wanna buy a bigger house, then the suburbs are a good option."
+    },
+    {
+     "en": "On the other hand, the suburbs are safer."
+    },
+    {
+     "en": "I still can't get over this view."
+    },
+    {
+     "en": "The fridge takes up a lot of space in the kitchen."
+    },
+    {
+     "en": "On weekends, we do chores together as a family.",
+     "ko": "주말에는 온 가족이 같이 집안일을 해요."
+    },
+    {
+     "en": "We have to mow the lawn."
+    },
+    {
+     "en": "We have to water the plants."
+    },
+    {
+     "en": "Last month, our heater stopped working.",
+     "ko": "지난달에 히터가 고장 났어요."
+    },
+    {
+     "en": "My heater keeps making funny noises."
+    },
+    {
+     "en": "How long will it take you to fix the problem?"
+    },
+    {
+     "en": "The problem got fixed."
+    },
+    {
+     "en": "Commuting to work takes up a lot of time in the morning."
+    },
+    {
+     "en": "But coming home to this place always feels great.",
+     "ko": "하지만 이 집에 돌아오면 늘 기분이 좋아요."
+    },
+    {
+     "en": "Let me know if you're ever in the area."
+    }
+   ],
+   "question": {
+    "en": "Describe your home and your neighborhood. What is it like to live there?",
+    "ko": "집과 동네를 묘사해 주세요. 그곳에 사는 건 어떤가요?"
+   },
+   "alsoAsk": [
+    {
+     "en": "What do you usually do at home?",
+     "ko": "집에서 보통 무엇을 하나요?"
+    },
+    {
+     "en": "Tell me about your neighborhood.",
+     "ko": "사는 동네에 대해 말해 주세요."
+    },
+    {
+     "en": "Has anything broken at home recently? What did you do?",
+     "ko": "최근 집에 고장 난 것이 있었나요? 어떻게 했나요?"
+    },
+    {
+     "en": "How is your home now different from your home in Korea?",
+     "ko": "지금 집은 한국 집과 어떻게 다른가요?"
+    },
+    {
+     "en": "How did you choose the place you live now?",
+     "ko": "지금 사는 곳은 어떻게 골랐나요?"
+    }
+   ]
+  },
+  {
+   "id": "ep-u-meeting",
+   "topic": "회의",
+   "kind": "opic",
+   "note": "만능 에피소드: 이 주제의 어떤 질문에도 쓰는 이야기 (12-17)",
+   "lines": [
+    {
+     "en": "I have meetings almost every day.",
+     "ko": "저는 거의 매일 회의가 있어요."
+    },
+    {
+     "en": "Most of them are with our contractors.",
+     "ko": "대부분은 계약업체들과 하는 회의예요."
+    },
+    {
+     "en": "What's on the agenda for this meeting?"
+    },
+    {
+     "en": "Could you review the doc ahead of time?"
+    },
+    {
+     "en": "Since everyone is here, let's get started."
+    },
+    {
+     "en": "I'd like to start off with a quick overview of our numbers."
+    },
+    {
+     "en": "Last month, we had a tough meeting about the payment terms.",
+     "ko": "지난달에 지급 조건을 두고 힘든 회의가 있었어요."
+    },
+    {
+     "en": "We're not quite aligned on the new deal yet."
+    },
+    {
+     "en": "Don't you think the deadline is too tight?"
+    },
+    {
+     "en": "That's a valid concern, but I'm certain it can be completed on time."
+    },
+    {
+     "en": "We are getting a bit sidetracked here."
+    },
+    {
+     "en": "Let's focus on the issues at hand."
+    },
+    {
+     "en": "So we've agreed to meet in the middle."
+    },
+    {
+     "en": "Before we wrap up, what are the next steps?"
+    },
+    {
+     "en": "We'll follow up with a written summary by Friday."
+    },
+    {
+     "en": "I'm slowly getting the hang of it."
+    }
+   ],
+   "question": {
+    "en": "Tell me about the meetings you have at work.",
+    "ko": "직장에서 하는 회의에 대해 말해 주세요."
+   },
+   "alsoAsk": [
+    {
+     "en": "How do you usually prepare for a meeting?",
+     "ko": "회의를 보통 어떻게 준비하나요?"
+    },
+    {
+     "en": "Tell me about a memorable meeting you had recently.",
+     "ko": "최근 기억에 남는 회의를 말해 주세요."
+    },
+    {
+     "en": "Have you ever had a problem during a meeting? How did you handle it?",
+     "ko": "회의 중에 문제가 있었던 적이 있나요? 어떻게 처리했나요?"
+    },
+    {
+     "en": "How are meetings in the US different from meetings in Korea?",
+     "ko": "미국 회의는 한국 회의와 어떻게 다른가요?"
+    },
+    {
+     "en": "How have your meetings changed over the years?",
+     "ko": "회의 방식이 그동안 어떻게 바뀌었나요?"
+    }
+   ]
+  },
+  {
+   "id": "ep-u-project",
+   "topic": "프로젝트 경험",
+   "kind": "opic",
+   "note": "만능 에피소드: 이 주제의 어떤 질문에도 쓰는 이야기 (12-17)",
+   "lines": [
+    {
+     "en": "I recently took on a big assignment."
+    },
+    {
+     "en": "Currently, we plan to expand our yard."
+    },
+    {
+     "en": "I need to stay on top of the project schedule."
+    },
+    {
+     "en": "We ran into some issues with the vendor."
+    },
+    {
+     "en": "Their equipment deliveries kept coming in late.",
+     "ko": "장비 납품이 계속 늦게 들어왔어요."
+    },
+    {
+     "en": "The project is at risk."
+    },
+    {
+     "en": "I'll look into the issue to identify the root cause."
+    },
+    {
+     "en": "What if we meet halfway?"
+    },
+    {
+     "en": "So we've agreed to split the shipment."
+    },
+    {
+     "en": "Otherwise, we can't deliver on time."
+    },
+    {
+     "en": "I ran the plan by my boss."
+    },
+    {
+     "en": "But we're back on track."
+    },
+    {
+     "en": "We're on track to meet our deadline."
+    },
+    {
+     "en": "We made a ton of progress."
+    },
+    {
+     "en": "There were some takeaways along the way."
+    },
+    {
+     "en": "Moving forward, we flag problems sooner.",
+     "ko": "앞으로는 문제를 더 빨리 알려요."
+    }
+   ],
+   "question": {
+    "en": "Tell me about a project you have worked on.",
+    "ko": "참여했던 프로젝트에 대해 말해 주세요."
+   },
+   "alsoAsk": [
+    {
+     "en": "Tell me about a problem you had at work and how you solved it.",
+     "ko": "직장에서 겪은 문제와 해결 방법을 말해 주세요."
+    },
+    {
+     "en": "Tell me about a project that went really well.",
+     "ko": "아주 잘 된 프로젝트에 대해 말해 주세요."
+    },
+    {
+     "en": "Have you ever had a disagreement at work? How did you resolve it?",
+     "ko": "직장에서 의견 충돌이 있었던 적이 있나요? 어떻게 해결했나요?"
+    },
+    {
+     "en": "What did you learn from your last project?",
+     "ko": "지난 프로젝트에서 무엇을 배웠나요?"
+    },
+    {
+     "en": "What project are you working on these days?",
+     "ko": "요즘 어떤 프로젝트를 하고 있나요?"
+    }
+   ]
+  },
+  {
+   "id": "ep-u-gym",
+   "topic": "운동(헬스, 골프)",
+   "kind": "opic",
+   "note": "만능 에피소드: 이 주제의 어떤 질문에도 쓰는 이야기 (12-17)",
+   "lines": [
+    {
+     "en": "I started working out a year ago."
+    },
+    {
+     "en": "I go to a gym near my house.",
+     "ko": "집 근처 헬스장에 다녀요."
+    },
+    {
+     "en": "I go three times a week, before work.",
+     "ko": "일주일에 세 번, 출근 전에 가요."
+    },
+    {
+     "en": "I used to be a night owl, but now I'm an early bird."
+    },
+    {
+     "en": "I blocked out some time for the gym.",
+     "ko": "운동할 시간을 따로 빼 뒀어요."
+    },
+    {
+     "en": "How do you handle stress?"
+    },
+    {
+     "en": "Working out really helps.",
+     "ko": "운동이 정말 도움이 돼요."
+    },
+    {
+     "en": "A few months ago, I hurt myself at the gym.",
+     "ko": "몇 달 전에 헬스장에서 다쳤어요."
+    },
+    {
+     "en": "I pulled something in my back."
+    },
+    {
+     "en": "You shouldn't push yourself so hard."
+    },
+    {
+     "en": "I'm slowly on the mend."
+    },
+    {
+     "en": "If you wanna get in shape, then swimming is a good option."
+    },
+    {
+     "en": "I decided to take up golf."
+    },
+    {
+     "en": "I don't know much about golf, but I can get by.",
+     "ko": "골프는 잘 모르지만 그럭저럭 해요."
+    },
+    {
+     "en": "I get along with my co-workers."
+    },
+    {
+     "en": "Let's get together for golf this week.",
+     "ko": "이번 주에 같이 골프 쳐요."
+    },
+    {
+     "en": "I'm slowly getting the hang of it."
+    }
+   ],
+   "question": {
+    "en": "Tell me about the exercise you do. How often do you work out?",
+    "ko": "하는 운동에 대해 말해 주세요. 얼마나 자주 운동하나요?"
+   },
+   "alsoAsk": [
+    {
+     "en": "Why do you exercise? How does it help you?",
+     "ko": "왜 운동하나요? 어떤 도움이 되나요?"
+    },
+    {
+     "en": "Have you ever been injured while exercising?",
+     "ko": "운동하다 다친 적이 있나요?"
+    },
+    {
+     "en": "When did you start working out? How has your routine changed?",
+     "ko": "언제 운동을 시작했나요? 루틴이 어떻게 바뀌었나요?"
+    },
+    {
+     "en": "Tell me about golf. How did you start playing?",
+     "ko": "골프에 대해 말해 주세요. 어떻게 시작했나요?"
+    },
+    {
+     "en": "Tell me about a memorable experience at the gym.",
+     "ko": "헬스장에서 기억에 남는 경험을 말해 주세요."
+    }
+   ]
+  },
+  {
+   "id": "ep-u-trip",
+   "topic": "여행(국내·해외)",
+   "kind": "opic",
+   "note": "만능 에피소드: 이 주제의 어떤 질문에도 쓰는 이야기 (12-17)",
+   "lines": [
+    {
+     "en": "Since we moved here, we've traveled a lot.",
+     "ko": "여기 이사 온 뒤로 여행을 많이 다녔어요."
+    },
+    {
+     "en": "I've been to Paris once.",
+     "ko": "저는 파리에 한 번 가 봤어요."
+    },
+    {
+     "en": "I'd go back to New York because there's so much to see."
+    },
+    {
+     "en": "I definitely wouldn't go back to SF because it's overpriced."
+    },
+    {
+     "en": "This summer, I got a week off to go on a trip.",
+     "ko": "이번 여름에 일주일 휴가를 받아서 여행을 갔어요."
+    },
+    {
+     "en": "It took me some time to take in the sights at the Grand Canyon."
+    },
+    {
+     "en": "I've never seen anything like it."
+    },
+    {
+     "en": "On the way back, our car broke down.",
+     "ko": "돌아오는 길에 차가 고장 났어요."
+    },
+    {
+     "en": "My car won't start."
+    },
+    {
+     "en": "Everything will work out."
+    },
+    {
+     "en": "We'll get through this together."
+    },
+    {
+     "en": "A mechanic fixed it the next morning.",
+     "ko": "정비사가 다음 날 아침에 고쳐 줬어요."
+    },
+    {
+     "en": "I can't get over how fast time flies."
+    },
+    {
+     "en": "I want to take a week off next month."
+    },
+    {
+     "en": "You should go at least once!"
+    }
+   ],
+   "question": {
+    "en": "Tell me about traveling. Where have you been, and what do you like about it?",
+    "ko": "여행에 대해 말해 주세요. 어디에 가 봤고, 무엇이 좋은가요?"
+   },
+   "alsoAsk": [
+    {
+     "en": "Tell me about a trip you took recently.",
+     "ko": "최근에 다녀온 여행을 말해 주세요."
+    },
+    {
+     "en": "Did anything unexpected happen during a trip?",
+     "ko": "여행 중에 뜻밖의 일이 있었나요?"
+    },
+    {
+     "en": "Which place would you like to visit again? Why?",
+     "ko": "다시 가고 싶은 곳은 어디인가요? 왜요?"
+    },
+    {
+     "en": "How do you prepare for a trip?",
+     "ko": "여행 준비는 어떻게 하나요?"
+    },
+    {
+     "en": "How has the way you travel changed?",
+     "ko": "여행하는 방식이 어떻게 바뀌었나요?"
+    }
+   ]
+  },
+  {
+   "id": "ep-u-presentation",
+   "topic": "발표 경험",
+   "kind": "opic",
+   "note": "만능 에피소드: 이 주제의 어떤 질문에도 쓰는 이야기 (12-17)",
+   "lines": [
+    {
+     "en": "I give presentations about once a month.",
+     "ko": "저는 한 달에 한 번쯤 발표를 해요."
+    },
+    {
+     "en": "One of my challenges is shying away from public speaking."
+    },
+    {
+     "en": "I wrote up this doc for the presentation."
+    },
+    {
+     "en": "I ran the ideas by my boss."
+    },
+    {
+     "en": "Can we do a final run through of the presentation?"
+    },
+    {
+     "en": "The goal of this presentation is to discuss project costs."
+    },
+    {
+     "en": "I'd like to start off with a quick overview of our budget."
+    },
+    {
+     "en": "Last month, I couldn't get the screen to connect.",
+     "ko": "지난달에 화면이 연결되지 않았어요."
+    },
+    {
+     "en": "We're experiencing some technical difficulties."
+    },
+    {
+     "en": "Please bear with us for a brief moment."
+    },
+    {
+     "en": "Despite the tight budget, the results were better than expected."
+    },
+    {
+     "en": "To wrap up, I'd like to open the floor for any questions."
+    },
+    {
+     "en": "My boss gave it the thumbs up.",
+     "ko": "상사가 좋다고 했어요."
+    },
+    {
+     "en": "We really nailed that presentation."
+    },
+    {
+     "en": "Now I check the room early.",
+     "ko": "지금은 미리 회의실을 확인해요."
+    },
+    {
+     "en": "I'm slowly getting the hang of it."
+    }
+   ],
+   "question": {
+    "en": "Tell me about the presentations you give at work.",
+    "ko": "직장에서 하는 발표에 대해 말해 주세요."
+   },
+   "alsoAsk": [
+    {
+     "en": "How do you prepare for a presentation?",
+     "ko": "발표 준비는 어떻게 하나요?"
+    },
+    {
+     "en": "Tell me about a memorable presentation you gave.",
+     "ko": "기억에 남는 발표를 말해 주세요."
+    },
+    {
+     "en": "Did you ever have a problem during a presentation?",
+     "ko": "발표 중에 문제가 생긴 적이 있나요?"
+    },
+    {
+     "en": "How have your presentation skills changed?",
+     "ko": "발표 실력이 어떻게 달라졌나요?"
+    },
+    {
+     "en": "Do you get nervous when you give a presentation?",
+     "ko": "발표할 때 긴장하나요?"
     }
    ]
   }
