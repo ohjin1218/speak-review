@@ -1,13 +1,298 @@
 {
  "format": "speak-episodes/1",
- "rev": "2026-12-17f",
- "note": "에피소드 흐름 다시 짬(만능·직장 일과 등 33개) + 만능 에피소드·칸 이름",
+ "rev": "2026-12-21a",
+ "note": "새 문장(12-20) 반영: 만능 에피소드 2개(쇼핑·음식) 새로, 9개 보강",
  "episodes": [
+  {
+   "id": "ep-u-shopping",
+   "topic": "쇼핑",
+   "kind": "opic",
+   "note": "만능 에피소드 새로 (12-21)",
+   "lines": [
+    {
+     "en": "I spend a lot of my money on rent.",
+     "tag": "묘사"
+    },
+    {
+     "en": "I spend too much money on groceries."
+    },
+    {
+     "en": "I spend too much money on gas."
+    },
+    {
+     "en": "But I don't spend that much on clothes.",
+     "ko": "그래도 옷에는 그렇게 많이 쓰진 않아요."
+    },
+    {
+     "en": "We've been saving for a vacation.",
+     "tag": "습관"
+    },
+    {
+     "en": "I can't afford to waste money.",
+     "ko": "저는 돈을 낭비할 여유가 없어요."
+    },
+    {
+     "en": "Still, I sometimes treat myself to a fancy dinner.",
+     "ko": "그래도 가끔은 저 자신에게 근사한 저녁을 선물해요."
+    },
+    {
+     "en": "Last Black Friday, we bought a big TV.",
+     "tag": "경험",
+     "ko": "지난 블랙 프라이데이에 큰 TV를 샀어요."
+    },
+    {
+     "en": "I was taken in by the flashy ad."
+    },
+    {
+     "en": "When we got home, the screen had a crack.",
+     "ko": "집에 와 보니 화면에 금이 가 있었어요."
+    },
+    {
+     "en": "Is there any chance I can get a refund?"
+    },
+    {
+     "en": "In the end, the store gave us a new TV.",
+     "ko": "결국 가게에서 새 TV로 바꿔 줬어요."
+    },
+    {
+     "en": "I've been saving, so I can afford a vacation.",
+     "tag": "지금"
+    },
+    {
+     "en": "I want to take a week off next month."
+    }
+   ],
+   "question": {
+    "en": "Tell me about your shopping and spending habits. What do you usually spend money on?",
+    "ko": "쇼핑과 소비 습관에 대해 말해 주세요. 주로 어디에 돈을 쓰나요?"
+   },
+   "alsoAsk": [
+    {
+     "en": "Where do you usually go shopping?",
+     "ko": "주로 어디서 쇼핑하나요?"
+    },
+    {
+     "en": "Tell me about a memorable shopping experience.",
+     "ko": "기억에 남는 쇼핑 경험을 말해 주세요."
+    },
+    {
+     "en": "Have you ever had a problem with something you bought?",
+     "ko": "산 물건에 문제가 있었던 적이 있나요?"
+    },
+    {
+     "en": "How do you save money?",
+     "ko": "돈은 어떻게 아끼나요?"
+    },
+    {
+     "en": "How have your shopping habits changed?",
+     "ko": "쇼핑 습관이 어떻게 바뀌었나요?"
+    }
+   ]
+  },
+  {
+   "id": "ep-u-food",
+   "topic": "음식점과 음식",
+   "kind": "opic",
+   "note": "만능 에피소드 새로 (12-21)",
+   "lines": [
+    {
+     "en": "There's a Korean restaurant near the shipyard that my team loves.",
+     "tag": "묘사",
+     "ko": "조선소 근처에 저희 팀이 좋아하는 한국 식당이 있어요."
+    },
+    {
+     "en": "I don't spend that much on eating out."
+    },
+    {
+     "en": "At home, I don't know much about cooking, but I can get by.",
+     "tag": "습관",
+     "ko": "집에서는요, 제가 요리는 잘 모르지만 그럭저럭 해요."
+    },
+    {
+     "en": "I sometimes treat myself to a fancy dinner."
+    },
+    {
+     "en": "Last Friday, I took my team out for some Korean food.",
+     "tag": "경험",
+     "ko": "지난 금요일에 팀원들을 데리고 한국 음식을 먹으러 갔어요."
+    },
+    {
+     "en": "It's been a really long week.",
+     "ko": "정말 긴 한 주였어요."
+    },
+    {
+     "en": "We deserve a little treat."
+    },
+    {
+     "en": "We ordered fried chicken, bulgogi, and some beer.",
+     "ko": "치킨, 불고기, 맥주를 시켰어요."
+    },
+    {
+     "en": "My American coworkers loved the chicken.",
+     "ko": "미국인 동료들이 치킨을 정말 좋아했어요."
+    },
+    {
+     "en": "The next morning, Eric treated me to some coffee.",
+     "ko": "다음 날 아침에 Eric이 저한테 커피를 사 줬어요."
+    },
+    {
+     "en": "I spend too much money on coffee.",
+     "tag": "지금"
+    },
+    {
+     "en": "Let me know if you're ever in the area."
+    }
+   ],
+   "question": {
+    "en": "Tell me about the food you like. Where do you eat, and what do you usually have?",
+    "ko": "좋아하는 음식에 대해 말해 주세요. 어디서 먹고, 주로 무엇을 먹나요?"
+   },
+   "alsoAsk": [
+    {
+     "en": "Tell me about a restaurant you like to go to.",
+     "ko": "자주 가는 음식점에 대해 말해 주세요."
+    },
+    {
+     "en": "What do you usually eat at home?",
+     "ko": "집에서는 주로 무엇을 먹나요?"
+    },
+    {
+     "en": "Tell me about a memorable meal.",
+     "ko": "기억에 남는 식사를 말해 주세요."
+    },
+    {
+     "en": "How is food in the US different from food in Korea?",
+     "ko": "미국 음식은 한국 음식과 어떻게 다른가요?"
+    },
+    {
+     "en": "Do you like to cook?",
+     "ko": "요리하는 걸 좋아하나요?"
+    }
+   ]
+  },
+  {
+   "id": "ep-life-smalltalk",
+   "topic": "동료와 스몰토크",
+   "kind": "life",
+   "situation": "월요일 아침, 사무실 휴게실에서 동료 Mike를 만났다.",
+   "note": "새 문장으로 보강 (12-21)",
+   "lines": [
+    {
+     "speaker": "other",
+     "en": "Morning, Jinwoo! How was your weekend?",
+     "ko": "좋은 아침이에요, 진우 씨! 주말 어땠어요?"
+    },
+    {
+     "en": "It was great.",
+     "ko": "좋았어요."
+    },
+    {
+     "en": "I took my kids on a long walk."
+    },
+    {
+     "en": "Yeah, what's new with you?"
+    },
+    {
+     "speaker": "other",
+     "en": "Not much. Just busy with the budget. How about you?",
+     "ko": "별일 없어요. 예산 때문에 바빠요. 진우 씨는요?"
+    },
+    {
+     "en": "We've been hustling lately."
+    },
+    {
+     "en": "I've been preparing for a business trip.",
+     "ko": "저는 출장 준비를 하고 있어요."
+    },
+    {
+     "speaker": "other",
+     "en": "Oh, back to Korea?",
+     "ko": "아, 한국에 가요?"
+    },
+    {
+     "en": "Have you ever been to Seoul?"
+    },
+    {
+     "speaker": "other",
+     "en": "No, but I'd love to go someday.",
+     "ko": "아뇨, 언젠가 꼭 가 보고 싶어요."
+    },
+    {
+     "en": "You should go at least once!"
+    },
+    {
+     "en": "I'm making a quick morning coffee run. Do you want anything?"
+    },
+    {
+     "speaker": "other",
+     "en": "Oh, a latte would be great. Thanks!",
+     "ko": "아, 라테 좋죠. 고마워요!"
+    },
+    {
+     "en": "Let's catch up over lunch."
+    }
+   ]
+  },
+  {
+   "id": "ep-rp-catchup",
+   "topic": "질문 3~4개 하기",
+   "kind": "roleplay",
+   "note": "새 문장으로 보강 (12-21)",
+   "lines": [
+    {
+     "en": "No way! It's been years!",
+     "ko": "말도 안 돼! 이게 몇 년 만이야!"
+    },
+    {
+     "en": "Do you still live in San Francisco?"
+    },
+    {
+     "en": "Do you still work in tech?"
+    },
+    {
+     "en": "How long have you been working in tech?"
+    },
+    {
+     "en": "I heard you're married now!"
+    },
+    {
+     "en": "I'm so thrilled for you!"
+    },
+    {
+     "en": "Yeah, what's new with you?"
+    },
+    {
+     "en": "As for me, I moved to Philadelphia in May.",
+     "ko": "나는 5월에 필라델피아로 이사했어."
+    },
+    {
+     "en": "I've been working in shipbuilding for three years.",
+     "ko": "저는 3년 동안 조선 분야에서 일해 왔어요."
+    },
+    {
+     "en": "Before that, I was in grad school."
+    },
+    {
+     "en": "We've been hustling lately."
+    },
+    {
+     "en": "Let me know if you're ever in Philadelphia.",
+     "ko": "혹시 필라델피아에 올 일 있으면 저한테 알려 줘요."
+    },
+    {
+     "en": "I'd love to stay in touch. Here's my number."
+    }
+   ],
+   "question": {
+    "en": "You run into a friend you have not seen for years. Ask three or four questions to catch up.",
+    "ko": "몇 년 동안 못 본 친구를 우연히 만났습니다. 근황을 묻는 질문을 서너 개 하세요."
+   }
+  },
   {
    "id": "ep-day",
    "topic": "직장과 하루 일과",
    "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
+   "note": "새 문장으로 보강 (12-21)",
    "lines": [
     {
      "en": "I mainly manage overseas contracts.",
@@ -32,6 +317,9 @@
     },
     {
      "en": "I'm concerned it's a bit risky."
+    },
+    {
+     "en": "I can't afford to take chances."
     },
     {
      "en": "In the afternoon, I usually meet with our contractors.",
@@ -106,7 +394,7 @@
    "id": "ep-day-routine",
    "topic": "직장과 하루 일과",
    "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
+   "note": "새 문장으로 보강 (12-21)",
    "lines": [
     {
      "en": "When I get to work, I check my emails first.",
@@ -118,6 +406,9 @@
     },
     {
      "en": "What's on the schedule for this week?"
+    },
+    {
+     "en": "I can't afford to waste time."
     },
     {
      "en": "Let's focus on the most urgent priorities."
@@ -161,832 +452,59 @@
    }
   },
   {
-   "id": "ep-home",
-   "topic": "사는 곳",
+   "id": "ep-commute",
+   "topic": "교통과 출퇴근",
    "kind": "opic",
    "question": {
-    "en": "Tell me about the place where you live. What does your home look like?",
-    "ko": "사는 곳에 대해 말해 주세요. 집은 어떻게 생겼나요?"
+    "en": "How do you usually get to work? Tell me about your commute.",
+    "ko": "보통 어떻게 출근하나요? 출퇴근에 대해 말해 주세요."
    },
-   "note": "전체 검토(12-17): 외운 문장 그대로 쓰기·설정 맞추기",
+   "note": "새 문장으로 보강 (12-21)",
    "lines": [
     {
-     "en": "I live in a house in Bala Cynwyd, a quiet town right outside Philadelphia.",
-     "ko": "저는 필라델피아 바로 외곽의 조용한 동네, 발라 킨위드의 주택에 살아요."
+     "en": "I drive to work every day.",
+     "ko": "저는 매일 차로 출근해요."
     },
     {
-     "en": "We moved in this May, so it still feels pretty new.",
-     "ko": "올해 5월에 이사해서 아직도 꽤 새집 같아요."
+     "en": "The shipyard is about forty minutes from my place.",
+     "ko": "조선소는 집에서 40분 정도 걸려요."
     },
     {
-     "en": "There are lots of trees, and in the fall the colors are amazing.",
-     "ko": "나무가 많아서 가을이면 색깔이 정말 멋져요."
-    },
-    {
-     "en": "I still can't get over this view."
-    },
-    {
-     "en": "The new desk takes up too much space in the room."
-    },
-    {
-     "en": "The fridge takes up a lot of space in the kitchen."
-    },
-    {
-     "en": "We need to get rid of some furniture."
-    },
-    {
-     "en": "We should get rid of the broken chair."
-    },
-    {
-     "en": "Taking care of my children makes up most of my weekend.",
-     "ko": "아이들을 돌보는 게 주말의 대부분을 차지해요."
+     "en": "I spend too much money on gas."
     },
     {
      "en": "Commuting to work takes up a lot of time in the morning."
     },
     {
+     "en": "I'm slowly getting the hang of driving."
+    },
+    {
+     "en": "Last month, my car suddenly broke down.",
+     "ko": "지난달에 차가 갑자기 고장 났어요."
+    },
+    {
+     "en": "I'm running late."
+    },
+    {
+     "en": "I called, but I couldn't get through."
+    },
+    {
+     "en": "I could either call a taxi or take the bus.",
+     "ko": "택시를 부르거나 버스를 탈 수 있었어요."
+    },
+    {
+     "en": "Thanks for taking the time to give me a ride to the office.",
+     "ko": "시간 내서 사무실까지 태워다 줘서 고마워요."
+    },
+    {
+     "en": "I got in trouble for being late to work."
+    },
+    {
      "en": "I normally get off work around 7."
     },
     {
-     "en": "It's been a long day."
-    },
-    {
-     "en": "But coming home to this place always feels great.",
-     "ko": "하지만 이 집에 돌아오면 늘 기분이 좋아요."
-    },
-    {
-     "en": "Let me know if you're ever in the area."
-    }
-   ]
-  },
-  {
-   "id": "ep-gym",
-   "topic": "운동(헬스, 골프)",
-   "kind": "opic",
-   "question": {
-    "en": "You indicated that you go to the gym. Tell me about your workout routine.",
-    "ko": "헬스장에 다닌다고 하셨는데요. 운동 루틴에 대해 말해 주세요."
-   },
-   "note": "흐름 다시 짬 (12-17)",
-   "lines": [
-    {
-     "en": "I started working out a year ago."
-    },
-    {
-     "en": "I go to a gym near my house.",
-     "ko": "집 근처 헬스장에 다녀요."
-    },
-    {
-     "en": "I like working out alone, because I can take it slow.",
-     "ko": "혼자 운동하는 걸 좋아하는데, 천천히 제 페이스대로 할 수 있기 때문입니다."
-    },
-    {
-     "en": "I have a lot on my plate."
-    },
-    {
-     "en": "I blocked out some time for the gym.",
-     "ko": "운동할 시간을 따로 빼 뒀어요."
-    },
-    {
-     "en": "But I can squeeze that in today.",
-     "ko": "그래도 오늘은 짬을 낼 수 있어요."
-    },
-    {
-     "en": "It's been a stressful day."
-    },
-    {
-     "en": "Working out really helps.",
-     "ko": "운동이 정말 도움이 돼요."
-    },
-    {
-     "en": "Recently, I decided to take up golf.",
-     "ko": "최근에 골프를 시작하기로 했어요."
-    },
-    {
-     "en": "I don't know much about golf, but I can get by.",
-     "ko": "골프는 잘 모르지만 그럭저럭 해요."
-    },
-    {
-     "en": "I'm slowly getting the hang of it."
-    },
-    {
-     "en": "I get along with my co-workers."
-    },
-    {
-     "en": "Golf is popular among my coworkers.",
-     "ko": "골프는 동료들 사이에서 인기가 많아요."
-    },
-    {
-     "en": "Let's get together for golf this week.",
-     "ko": "이번 주에 같이 골프 쳐요."
-    }
-   ]
-  },
-  {
-   "id": "ep-recycle",
-   "topic": "재활용",
-   "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
-   "lines": [
-    {
-     "en": "In Korea, we sort our trash very carefully.",
-     "ko": "한국에서는 쓰레기를 아주 꼼꼼하게 분리해요."
-    },
-    {
-     "en": "Here, it's much simpler. We use one blue bin.",
-     "ko": "여기는 훨씬 간단해요. 파란 통 하나를 써요."
-    },
-    {
-     "en": "We have to take out the trash."
-    },
-    {
-     "en": "Can you take out the cardboard boxes?"
-    },
-    {
-     "en": "Can you take out the empty pizza boxes?"
-    },
-    {
-     "en": "I ask my son that every week.",
-     "ko": "저는 매주 아들한테 그렇게 물어봐요."
-    },
-    {
-     "en": "I need to get rid of my old clothes."
-    },
-    {
-     "en": "We should get rid of the broken chair."
-    },
-    {
-     "en": "We need to get rid of some old desks.",
-     "ko": "우리는 낡은 책상도 좀 버려야 해요."
-    },
-    {
-     "en": "Let's clean up together."
-    },
-    {
-     "en": "I'm getting the hang of this recycling thing.",
-     "ko": "저는 재활용이란 걸 점점 감 잡아 가고 있어요."
-    }
-   ],
-   "question": {
-    "en": "How do people recycle in your country? Tell me about how your family recycles at home.",
-    "ko": "당신 나라 사람들은 재활용을 어떻게 하나요? 집에서 가족이 어떻게 재활용하는지 말해 주세요."
-   }
-  },
-  {
-   "id": "ep-furniture",
-   "topic": "가구와 가전",
-   "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
-   "lines": [
-    {
-     "en": "Our house came with some old appliances.",
-     "ko": "저희 집에는 오래된 가전제품이 딸려 있었어요."
-    },
-    {
-     "en": "The fridge takes up a lot of space in the kitchen."
-    },
-    {
-     "en": "Last week, the microwave stopped working.",
-     "ko": "지난주에 전자레인지가 작동을 멈췄어요."
-    },
-    {
-     "en": "My dad took the microwave apart."
-    },
-    {
-     "en": "I don't know much about appliances, but I can get by.",
-     "ko": "저는 가전제품은 잘 모르지만, 그럭저럭 해요."
-    },
-    {
-     "en": "It could be because of a calibration issue."
-    },
-    {
-     "en": "We could either repair it or order a new one."
-    },
-    {
-     "en": "Have you made up your mind about what to do?"
-    },
-    {
-     "en": "We need to get rid of the old microwave.",
-     "ko": "우리 오래된 전자레인지를 처분해야 해요."
-    },
-    {
-     "en": "I haven't gotten around to it yet."
-    }
-   ],
-   "question": {
-    "en": "Describe the furniture or home appliances you have. Has anything broken recently?",
-    "ko": "집에 있는 가구나 가전제품을 설명해 주세요. 최근에 고장 난 것이 있나요?"
-   }
-  },
-  {
-   "id": "ep-phone",
-   "topic": "휴대폰",
-   "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
-   "lines": [
-    {
-     "en": "I use my phone for almost everything.",
-     "ko": "저는 거의 모든 일에 휴대폰을 써요."
-    },
-    {
-     "en": "Checking emails takes up a lot of time at work."
-    },
-    {
-     "en": "When I'm busy, I'll be heads down for a couple of hours.",
-     "ko": "바쁠 때는 두어 시간 동안 일에 집중하고 있어요."
-    },
-    {
-     "en": "If you need me, just call me."
-    },
-    {
-     "en": "If you need me, just shoot me an email."
-    },
-    {
-     "en": "But the call keeps breaking up.",
-     "ko": "그런데 통화가 계속 끊겨요."
-    },
-    {
-     "en": "I'm hearing some noise in the background."
-    },
-    {
-     "en": "After work, I put my phone away for my kids.",
-     "ko": "퇴근하면 아이들 때문에 휴대폰을 내려놔요."
-    },
-    {
-     "en": "Last night, I came across an old photo.",
-     "ko": "어젯밤에 오래된 사진을 우연히 발견했어요."
-    },
-    {
-     "en": "It was from our first week in Philadelphia.",
-     "ko": "필라델피아에서 보낸 첫 주에 찍은 사진이었어요."
-    },
-    {
-     "en": "I'm getting the hang of this work-life balance thing."
-    }
-   ],
-   "question": {
-    "en": "Tell me about your phone. How do you usually use it during the day?",
-    "ko": "당신의 휴대폰에 대해 말해 주세요. 하루 동안 보통 어떻게 사용하나요?"
-   }
-  },
-  {
-   "id": "ep-life-repair",
-   "topic": "관리 사무소에 수리 요청",
-   "kind": "life",
-   "note": "전체 검토(12-17): 외운 문장 그대로 쓰기·설정 맞추기",
-   "lines": [
-    {
-     "speaker": "other",
-     "en": "Property management, how can I help you?",
-     "ko": "관리 회사입니다, 무엇을 도와드릴까요?"
-    },
-    {
-     "en": "Hi, our heater stopped working last night.",
-     "ko": "안녕하세요, 어젯밤에 히터가 멈췄어요."
-    },
-    {
-     "speaker": "other",
-     "en": "I can send someone tomorrow morning.",
-     "ko": "내일 아침에 사람을 보내 드릴 수 있어요."
-    },
-    {
-     "en": "It's really cold, and I have two kids.",
-     "ko": "정말 춥고, 아이가 둘이에요."
-    },
-    {
-     "en": "Can we squeeze in a repair later today?",
-     "ko": "오늘 이따가 잠깐 수리할 시간을 낼 수 있을까요?"
-    },
-    {
-     "speaker": "other",
-     "en": "Let me check. He can come at four.",
-     "ko": "확인해 볼게요. 4시에 갈 수 있대요."
-    },
-    {
-     "en": "Just ping me when you get here."
-    },
-    {
-     "speaker": "other",
-     "en": "Will someone be home?",
-     "ko": "집에 누가 계실까요?"
-    },
-    {
-     "en": "I'm flexible."
-    },
-    {
-     "en": "If you need me, just call me."
-    },
-    {
-     "speaker": "other",
-     "en": "Got it. He'll call you first.",
-     "ko": "알겠습니다. 먼저 전화드릴 거예요."
-    },
-    {
-     "en": "Thanks for the heads up."
-    }
-   ],
-   "situation": "세 든 집의 히터가 고장 나서 관리 회사에 전화해 수리를 요청한다."
-  },
-  {
-   "id": "ep-intro",
-   "topic": "자기소개",
-   "kind": "opic",
-   "question": {
-    "en": "Let's start the interview now. Tell me something about yourself.",
-    "ko": "이제 인터뷰를 시작하겠습니다. 자신에 대해 말해 주세요."
-   },
-   "note": "전체 검토(12-17): 외운 문장 그대로 쓰기·설정 맞추기",
-   "lines": [
-    {
-     "en": "Hi, my name is Jinwoo Oh.",
-     "ko": "안녕하세요, 제 이름은 오진우입니다."
-    },
-    {
-     "en": "I work for Hanwha Ocean, and right now I'm based at our shipyard in Philadelphia.",
-     "ko": "저는 한화오션에서 일하고 있고, 지금은 필라델피아에 있는 저희 조선소에서 근무합니다."
-    },
-    {
-     "en": "I recently took on a new project."
-    },
-    {
-     "en": "Currently, we plan to expand our yard."
-    },
-    {
-     "en": "I mainly manage overseas contracts."
-    },
-    {
-     "en": "I have lots of experience under my belt."
-    },
-    {
-     "en": "I need to stay on top of the project schedule."
-    },
-    {
-     "en": "I have a lot on my plate."
-    },
-    {
-     "en": "I've been working overtime for the new project."
-    },
-    {
-     "en": "Everything is new, the people, the rules, even the way meetings run.",
-     "ko": "사람도, 규칙도, 회의하는 방식까지 다 새롭거든요."
-    },
-    {
-     "en": "I'm slowly getting the hang of it."
-    },
-    {
-     "en": "I've been living in Philadelphia for only six months.",
-     "ko": "필라델피아에 산 지는 6개월밖에 안 됐어요."
-    },
-    {
-     "en": "Last weekend, I took my kids on a long walk.",
-     "ko": "지난 주말에는 아이들을 데리고 오래 산책했어요."
-    },
-    {
-     "en": "That's all from my end."
-    }
-   ]
-  },
-  {
-   "id": "ep-problem",
-   "topic": "프로젝트 경험",
-   "kind": "opic",
-   "question": {
-    "en": "Tell me about a problem you had at work. What happened, and how did you solve it?",
-    "ko": "회사에서 겪었던 문제에 대해 말해 주세요. 무슨 일이 있었고, 어떻게 해결했나요?"
-   },
-   "note": "전체 검토(12-17): 외운 문장 그대로 쓰기·설정 맞추기",
-   "lines": [
-    {
-     "en": "We ran into some issues with the vendor."
-    },
-    {
-     "en": "Their equipment deliveries kept coming in late.",
-     "ko": "장비 납품이 계속 늦게 들어왔어요."
-    },
-    {
-     "en": "We were running a week behind schedule.",
-     "ko": "일정이 일주일 뒤처졌습니다."
-    },
-    {
-     "en": "My boss was not happy with the delay.",
-     "ko": "상사도 지연을 마음에 들어 하지 않았어요."
-    },
-    {
-     "en": "I looked into the issue to identify the root cause.",
-     "ko": "근본 원인을 찾기 위해 문제를 살펴봤습니다."
-    },
-    {
-     "en": "It turned out the vendor simply had too much on their plate.",
-     "ko": "알고 보니 그 업체가 맡은 일이 너무 많았던 거예요."
-    },
-    {
-     "en": "What if we meet halfway?"
-    },
-    {
-     "en": "So we've agreed to split the shipment."
-    },
-    {
-     "en": "Otherwise, we can't deliver on time."
-    },
-    {
-     "en": "We also agreed to touch base every week.",
-     "ko": "매주 확인차 연락하기로도 했습니다."
-    },
-    {
-     "en": "But we're back on track."
-    },
-    {
-     "en": "There were some takeaways along the way."
-    },
-    {
-     "en": "Moving forward, we flag problems sooner.",
-     "ko": "앞으로는 문제를 더 일찍 알립니다."
-    }
-   ]
-  },
-  {
-   "id": "ep-trip",
-   "topic": "여행(국내·해외)",
-   "kind": "opic",
-   "question": {
-    "en": "Tell me about a trip you took recently. Where did you go, and what did you do?",
-    "ko": "최근에 다녀온 여행에 대해 말해 주세요. 어디에 가서 무엇을 했나요?"
-   },
-   "note": "전체 검토(12-17): 외운 문장 그대로 쓰기·설정 맞추기",
-   "lines": [
-    {
-     "en": "This summer, I got a week off to go on a trip.",
-     "ko": "이번 여름에 일주일 휴가를 받아서 여행을 갔어요."
-    },
-    {
-     "en": "We drove to Washington, D.C. with the kids.",
-     "ko": "아이들과 함께 워싱턴 DC까지 차로 갔어요."
-    },
-    {
-     "en": "It took me hours to take in the sights at the National Mall.",
-     "ko": "내셔널 몰을 구경하는 데 몇 시간이 걸렸어요."
-    },
-    {
-     "en": "I took my kids on a long walk."
-    },
-    {
-     "en": "It was a really long day.",
-     "ko": "정말 긴 하루였어요."
-    },
-    {
-     "en": "We deserved a little treat.",
-     "ko": "우리는 잠깐 즐길 자격이 있었죠."
-    },
-    {
-     "en": "We came across a cute café."
-    },
-    {
-     "en": "That turned out to be our favorite spot.",
-     "ko": "그곳이 제일 좋아하는 곳이 됐습니다."
-    },
-    {
-     "en": "There were some fun times along the way."
-    },
-    {
-     "en": "I can't get over how fast time flies."
-    },
-    {
-     "en": "I want to take a week off next month."
-    },
-    {
-     "en": "I'd like to go somewhere farther, maybe the Grand Canyon.",
-     "ko": "그랜드캐니언 같은 더 먼 곳에 가 보고 싶어요."
-    }
-   ]
-  },
-  {
-   "id": "ep-rp-dinner",
-   "topic": "문제 설명하고 대안 제시",
-   "kind": "roleplay",
-   "question": {
-    "en": "You made dinner plans with a friend tonight, but something came up at work. Call your friend, explain the situation, and suggest two or three alternatives.",
-    "ko": "오늘 밤 친구와 저녁 약속이 있는데 회사에 일이 생겼습니다. 친구에게 전화해서 상황을 설명하고 대안을 두세 개 제시하세요."
-   },
-   "note": "전체 검토(12-17): 외운 문장 그대로 쓰기·설정 맞추기",
-   "lines": [
-    {
-     "en": "Hey, it's me.",
-     "ko": "나야."
-    },
-    {
-     "en": "A problem came up last minute."
-    },
-    {
-     "en": "Sorry my meeting is running over."
-    },
-    {
-     "en": "And I have too much on my plate.",
-     "ko": "그리고 할 일이 너무 많아."
-    },
-    {
-     "en": "Sorry, but can I take a rain check?"
-    },
-    {
-     "en": "Let me check my calendar."
-    },
-    {
-     "en": "Let's get together later this week."
-    },
-    {
-     "en": "Or we could have brunch on Saturday.",
-     "ko": "아니면 토요일에 브런치를 해도 되고."
-    },
-    {
-     "en": "What if we meet halfway?"
-    },
-    {
-     "en": "I could come to your place tomorrow.",
-     "ko": "내일 내가 너희 집으로 갈 수도 있어."
-    },
-    {
-     "en": "Are you down for some chicken and beer after work?"
-    },
-    {
-     "en": "I want to make it up to you after my mistake.",
-     "ko": "내 실수에 대해 꼭 보답하고 싶어."
-    },
-    {
-     "en": "Just ping me when you're free."
-    }
-   ]
-  },
-  {
-   "id": "ep-rp-interview",
-   "topic": "질문 3~4개 하기",
-   "kind": "roleplay",
-   "question": {
-    "en": "You are at the end of a job interview. Ask the interviewer three or four questions about the company and the position.",
-    "ko": "면접이 끝나 갑니다. 면접관에게 회사와 직무에 대해 질문 서너 개를 하세요."
-   },
-   "note": "전체 검토(12-17): 외운 문장 그대로 쓰기·설정 맞추기",
-   "lines": [
-    {
-     "en": "Thank you for your time today.",
-     "ko": "오늘 시간 내 주셔서 감사합니다."
-    },
-    {
-     "en": "I have a few questions, if that's okay.",
-     "ko": "괜찮으시다면 몇 가지 여쭤보고 싶어요."
-    },
-    {
-     "en": "When can I expect to hear back about next steps?"
-    },
-    {
-     "en": "What is the company's policy on paid time off?"
-    },
-    {
-     "en": "I have two kids, so this is also important to me.",
-     "ko": "아이가 둘이라 이것도 저한테 중요해요."
-    },
-    {
-     "en": "What is the company's policy on parental leave?"
-    },
-    {
-     "en": "How does the company promote an inclusive company culture?"
-    },
-    {
-     "en": "When can I expect to start training?"
-    },
-    {
-     "en": "I have three years of experience under my belt."
-    },
-    {
-     "en": "My mentoring experience makes me a valuable asset to your team."
-    },
-    {
-     "en": "I look forward to hearing back from you."
-    }
-   ]
-  },
-  {
-   "id": "ep-life-neighbor",
-   "topic": "이웃과 인사",
-   "kind": "life",
-   "situation": "집 앞에서 처음 보는 이웃과 인사한다.",
-   "note": "전체 검토(12-17): 외운 문장 그대로 쓰기·설정 맞추기",
-   "lines": [
-    {
-     "speaker": "other",
-     "en": "Hi, are you new here?",
-     "ko": "안녕하세요, 새로 오셨어요?"
-    },
-    {
-     "en": "Yes, we moved in this May.",
-     "ko": "네, 올해 5월에 이사 왔어요."
-    },
-    {
-     "en": "I'm slowly getting the hang of it."
-    },
-    {
-     "speaker": "other",
-     "en": "Where are you from?",
-     "ko": "어디서 오셨어요?"
-    },
-    {
-     "en": "I'm from Korea. I work at the shipyard in South Philly.",
-     "ko": "한국에서 왔어요. 사우스 필리에 있는 조선소에서 일해요."
-    },
-    {
-     "speaker": "other",
-     "en": "Oh, nice! Do you have kids?",
-     "ko": "오, 좋네요! 아이 있으세요?"
-    },
-    {
-     "en": "Taking care of my children makes up most of my weekend.",
-     "ko": "주말은 대부분 아이들 돌보는 데 써요."
-    },
-    {
-     "speaker": "other",
-     "en": "Ha, I know the feeling. There's a nice park nearby.",
-     "ko": "하하, 무슨 말인지 알아요. 근처에 좋은 공원이 있어요."
-    },
-    {
-     "en": "Thanks for the heads up."
-    },
-    {
-     "en": "Let's catch up at some point!"
-    },
-    {
-     "en": "Hope you have a relaxing weekend with your family."
-    }
-   ]
-  },
-  {
-   "id": "ep-strengths",
-   "topic": "나의 강점과 약점",
-   "kind": "opic",
-   "question": {
-    "en": "What are your strengths and weaknesses at work? Give me some examples.",
-    "ko": "직장에서 당신의 강점과 약점은 무엇인가요? 예를 들어 말해 주세요."
-   },
-   "note": "흐름 다시 짬 (12-17)",
-   "lines": [
-    {
-     "en": "I've been with Hanwha Ocean for about three years.",
-     "tag": "묘사"
-    },
-    {
-     "en": "I have lots of experience under my belt."
-    },
-    {
-     "en": "One of my greatest strengths is building solid relationships with my clients.",
-     "tag": "강점"
-    },
-    {
-     "en": "That really helps when we negotiate contracts.",
-     "ko": "그게 계약을 협상할 때 정말 도움이 돼요."
-    },
-    {
-     "en": "I check my emails as soon as they come in.",
-     "ko": "저는 메일이 오는 즉시 확인해요."
-    },
-    {
-     "en": "One of my greatest strengths is building solid relationships with my coworkers."
-    },
-    {
-     "en": "One of my challenges is shying away from delegation.",
-     "tag": "약점"
-    },
-    {
-     "en": "I often end up doing everything on my own.",
-     "ko": "결국 모든 걸 혼자 떠안을 때가 많아요."
-    },
-    {
-     "en": "I've been working overtime for the new project."
-    },
-    {
-     "en": "I'm slowly getting the hang of managing the team."
-    },
-    {
-     "en": "One of my challenges is shying away from public speaking."
-    },
-    {
-     "en": "I get nervous when I present in English.",
-     "ko": "영어로 발표할 때 긴장돼요."
-    },
-    {
-     "en": "I'm working on my confidence these days.",
-     "tag": "지금"
-    },
-    {
-     "en": "That's all from my end."
-    }
-   ],
-   "alsoAsk": [
-    {
-     "en": "What are you good at? Tell me about your skills.",
-     "ko": "무엇을 잘하나요? 본인의 능력을 말해 주세요."
-    },
-    {
-     "en": "What is something you want to improve at work?",
-     "ko": "직장에서 고치고 싶은 점은 무엇인가요?"
-    },
-    {
-     "en": "Tell me about a time you worked well with a client.",
-     "ko": "고객과 잘 협력했던 경험을 말해 주세요."
-    },
-    {
-     "en": "How do you get along with your coworkers?",
-     "ko": "동료들과 어떻게 지내나요?"
-    },
-    {
-     "en": "What makes you a good employee?",
-     "ko": "무엇이 당신을 좋은 직원으로 만드나요?"
-    }
-   ]
-  },
-  {
-   "id": "ep-u-intro",
-   "topic": "자기소개",
-   "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
-   "lines": [
-    {
-     "en": "Hi, my name is Jinwoo Oh.",
-     "tag": "묘사",
-     "ko": "안녕하세요, 제 이름은 오진우예요."
-    },
-    {
-     "en": "I've been with Hanwha Ocean for about three years."
-    },
-    {
-     "en": "I mainly manage overseas contracts."
-    },
-    {
-     "en": "I recently took on a new project."
-    },
-    {
-     "en": "Currently, we plan to expand our yard."
-    },
-    {
-     "en": "I moved to Philadelphia in May with my family.",
-     "ko": "5월에 가족과 함께 필라델피아로 왔어요."
-    },
-    {
-     "en": "I have a lot on my plate.",
-     "tag": "습관"
-    },
-    {
-     "en": "Reviewing contracts makes up most of my day.",
-     "ko": "계약서 검토가 제 하루의 대부분을 차지해요."
-    },
-    {
-     "en": "I check my emails as soon as they come in.",
-     "ko": "저는 메일이 오는 즉시 확인해요."
-    },
-    {
-     "en": "One of my greatest strengths is building solid relationships with my clients."
-    },
-    {
-     "en": "Taking care of my children makes up most of my weekend.",
-     "ko": "아이들을 돌보는 게 주말의 대부분을 차지해요."
-    },
-    {
-     "en": "I started working out a year ago."
-    },
-    {
-     "en": "I used to be a night owl, but now I'm an early bird.",
-     "tag": "지금"
-    },
-    {
-     "en": "I'm working on my English these days."
-    },
-    {
-     "en": "I'm slowly getting the hang of it."
-    },
-    {
-     "en": "That's all from my end."
-    }
-   ],
-   "question": {
-    "en": "Please introduce yourself. Tell me about your work, your family, and your daily life.",
-    "ko": "자기소개를 해 주세요. 하는 일, 가족, 일상에 대해 말해 주세요."
-   },
-   "alsoAsk": [
-    {
-     "en": "Tell me about your job. What do you do?",
-     "ko": "하는 일에 대해 말해 주세요."
-    },
-    {
-     "en": "Tell me about your family.",
-     "ko": "가족에 대해 말해 주세요."
-    },
-    {
-     "en": "How has your life changed since you moved to the US?",
-     "ko": "미국에 온 뒤로 생활이 어떻게 달라졌나요?"
-    },
-    {
-     "en": "What do you usually do in your free time?",
-     "ko": "여가 시간에 보통 무엇을 하나요?"
-    },
-    {
-     "en": "What are you working on these days?",
-     "ko": "요즘 무엇에 힘쓰고 있나요?"
+     "en": "The ride home is my only quiet time of the day.",
+     "ko": "퇴근길이 하루 중 유일하게 조용한 시간이에요."
     }
    ]
   },
@@ -994,7 +512,7 @@
    "id": "ep-u-home",
    "topic": "사는 곳",
    "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
+   "note": "새 문장으로 보강 (12-21)",
    "lines": [
     {
      "en": "I live in a house in Bala Cynwyd, a quiet town right outside Philadelphia.",
@@ -1003,6 +521,10 @@
     },
     {
      "en": "I prefer renting over owning a house."
+    },
+    {
+     "en": "I spend a lot of my money on rent, though.",
+     "ko": "그래도 월세에 돈을 많이 써요."
     },
     {
      "en": "The city is closer to the shipyard.",
@@ -1077,281 +599,10 @@
    ]
   },
   {
-   "id": "ep-u-meeting",
-   "topic": "회의",
-   "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
-   "lines": [
-    {
-     "en": "I have meetings almost every day.",
-     "tag": "묘사",
-     "ko": "저는 거의 매일 회의가 있어요."
-    },
-    {
-     "en": "Most of them are with our contractors.",
-     "ko": "대부분은 계약업체들과 하는 회의예요."
-    },
-    {
-     "en": "Before a meeting, I send out the agenda.",
-     "tag": "습관",
-     "ko": "회의 전에는 안건을 미리 보내요."
-    },
-    {
-     "en": "Could you review the doc ahead of time?"
-    },
-    {
-     "en": "Since everyone is here, let's get started."
-    },
-    {
-     "en": "I'd like to start off with a quick overview of our numbers."
-    },
-    {
-     "en": "Last month, we had a tough meeting about the schedule.",
-     "tag": "경험",
-     "ko": "지난달에 일정 문제로 힘든 회의가 있었어요."
-    },
-    {
-     "en": "We're not quite aligned on the new deal yet."
-    },
-    {
-     "en": "Don't you think the deadline is too tight?"
-    },
-    {
-     "en": "That's a valid concern, but I'm certain it can be completed on time."
-    },
-    {
-     "en": "We are getting a bit sidetracked here."
-    },
-    {
-     "en": "Let's focus on the issues at hand."
-    },
-    {
-     "en": "So we've agreed to meet in the middle."
-    },
-    {
-     "en": "Before we wrap up, what are the next steps?",
-     "tag": "지금"
-    },
-    {
-     "en": "We'll follow up with a written summary by Friday."
-    },
-    {
-     "en": "I'm slowly getting the hang of it."
-    }
-   ],
-   "question": {
-    "en": "Tell me about the meetings you have at work.",
-    "ko": "직장에서 하는 회의에 대해 말해 주세요."
-   },
-   "alsoAsk": [
-    {
-     "en": "How do you usually prepare for a meeting?",
-     "ko": "회의를 보통 어떻게 준비하나요?"
-    },
-    {
-     "en": "Tell me about a memorable meeting you had recently.",
-     "ko": "최근 기억에 남는 회의를 말해 주세요."
-    },
-    {
-     "en": "Have you ever had a problem during a meeting? How did you handle it?",
-     "ko": "회의 중에 문제가 있었던 적이 있나요? 어떻게 처리했나요?"
-    },
-    {
-     "en": "How are meetings in the US different from meetings in Korea?",
-     "ko": "미국 회의는 한국 회의와 어떻게 다른가요?"
-    },
-    {
-     "en": "How have your meetings changed over the years?",
-     "ko": "회의 방식이 그동안 어떻게 바뀌었나요?"
-    }
-   ]
-  },
-  {
-   "id": "ep-u-project",
-   "topic": "프로젝트 경험",
-   "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
-   "lines": [
-    {
-     "en": "I recently took on a big assignment.",
-     "tag": "묘사"
-    },
-    {
-     "en": "Currently, we plan to expand our yard."
-    },
-    {
-     "en": "I need to stay on top of the project schedule.",
-     "tag": "습관"
-    },
-    {
-     "en": "We ran into some issues with the vendor.",
-     "tag": "경험"
-    },
-    {
-     "en": "Their equipment deliveries kept coming in late.",
-     "ko": "장비 납품이 계속 늦게 들어왔어요."
-    },
-    {
-     "en": "The project is at risk."
-    },
-    {
-     "en": "I looked into the issue to identify the root cause.",
-     "ko": "근본 원인을 찾기 위해 문제를 살펴봤습니다."
-    },
-    {
-     "en": "It turned out the vendor simply had too much on their plate.",
-     "ko": "알고 보니 그 업체가 맡은 일이 너무 많았던 거예요."
-    },
-    {
-     "en": "What if we meet halfway?"
-    },
-    {
-     "en": "I ran the plan by my boss."
-    },
-    {
-     "en": "So we've agreed to split the shipment."
-    },
-    {
-     "en": "Otherwise, we can't deliver on time."
-    },
-    {
-     "en": "Now we're back on track.",
-     "tag": "지금",
-     "ko": "이제 다시 정상 궤도에 올랐어요."
-    },
-    {
-     "en": "We made a ton of progress."
-    },
-    {
-     "en": "There were some takeaways along the way."
-    },
-    {
-     "en": "Moving forward, we flag problems sooner.",
-     "ko": "앞으로는 문제를 더 빨리 알려요."
-    }
-   ],
-   "question": {
-    "en": "Tell me about a project you have worked on.",
-    "ko": "참여했던 프로젝트에 대해 말해 주세요."
-   },
-   "alsoAsk": [
-    {
-     "en": "Tell me about a problem you had at work and how you solved it.",
-     "ko": "직장에서 겪은 문제와 해결 방법을 말해 주세요."
-    },
-    {
-     "en": "Tell me about a project that went really well.",
-     "ko": "아주 잘 된 프로젝트에 대해 말해 주세요."
-    },
-    {
-     "en": "Have you ever had a disagreement at work? How did you resolve it?",
-     "ko": "직장에서 의견 충돌이 있었던 적이 있나요? 어떻게 해결했나요?"
-    },
-    {
-     "en": "What did you learn from your last project?",
-     "ko": "지난 프로젝트에서 무엇을 배웠나요?"
-    },
-    {
-     "en": "What project are you working on these days?",
-     "ko": "요즘 어떤 프로젝트를 하고 있나요?"
-    }
-   ]
-  },
-  {
-   "id": "ep-u-gym",
-   "topic": "운동(헬스, 골프)",
-   "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
-   "lines": [
-    {
-     "en": "I started working out a year ago.",
-     "tag": "묘사"
-    },
-    {
-     "en": "I go to the gym three times a week, before work.",
-     "ko": "일주일에 세 번, 출근 전에 헬스장에 가요."
-    },
-    {
-     "en": "I used to be a night owl, but now I'm an early bird."
-    },
-    {
-     "en": "I blocked out some time for the gym.",
-     "tag": "습관",
-     "ko": "운동할 시간을 따로 빼 뒀어요."
-    },
-    {
-     "en": "Working out is how I handle stress.",
-     "ko": "운동이 제가 스트레스를 푸는 방법이에요."
-    },
-    {
-     "en": "A few months ago, I hurt myself at the gym.",
-     "tag": "경험",
-     "ko": "몇 달 전에 헬스장에서 다쳤어요."
-    },
-    {
-     "en": "I pulled something in my back."
-    },
-    {
-     "en": "You shouldn't push yourself so hard."
-    },
-    {
-     "en": "My trainer told me that.",
-     "ko": "트레이너가 저한테 그렇게 말했어요."
-    },
-    {
-     "en": "I'm slowly on the mend."
-    },
-    {
-     "en": "I decided to take up golf.",
-     "tag": "지금"
-    },
-    {
-     "en": "I don't know much about golf, but I can get by.",
-     "ko": "골프는 잘 모르지만 그럭저럭 해요."
-    },
-    {
-     "en": "I get along with my co-workers."
-    },
-    {
-     "en": "Let's get together for golf this week.",
-     "ko": "이번 주에 같이 골프 쳐요."
-    },
-    {
-     "en": "I'm slowly getting the hang of it."
-    }
-   ],
-   "question": {
-    "en": "Tell me about the exercise you do. How often do you work out?",
-    "ko": "하는 운동에 대해 말해 주세요. 얼마나 자주 운동하나요?"
-   },
-   "alsoAsk": [
-    {
-     "en": "Why do you exercise? How does it help you?",
-     "ko": "왜 운동하나요? 어떤 도움이 되나요?"
-    },
-    {
-     "en": "Have you ever been injured while exercising?",
-     "ko": "운동하다 다친 적이 있나요?"
-    },
-    {
-     "en": "When did you start working out? How has your routine changed?",
-     "ko": "언제 운동을 시작했나요? 루틴이 어떻게 바뀌었나요?"
-    },
-    {
-     "en": "Tell me about golf. How did you start playing?",
-     "ko": "골프에 대해 말해 주세요. 어떻게 시작했나요?"
-    },
-    {
-     "en": "Tell me about a memorable experience at the gym.",
-     "ko": "헬스장에서 기억에 남는 경험을 말해 주세요."
-    }
-   ]
-  },
-  {
    "id": "ep-u-trip",
    "topic": "여행(국내·해외)",
    "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
+   "note": "새 문장으로 보강 (12-21)",
    "lines": [
     {
      "en": "Since we moved here, we've traveled a lot.",
@@ -1400,8 +651,11 @@
      "ko": "정비사가 다음 날 아침에 고쳐 줬어요."
     },
     {
-     "en": "I can't get over how fast time flies.",
+     "en": "I've been saving, so I can afford a vacation.",
      "tag": "지금"
+    },
+    {
+     "en": "I can't get over how fast time flies."
     },
     {
      "en": "I want to take a week off next month."
@@ -1435,521 +689,10 @@
    ]
   },
   {
-   "id": "ep-u-presentation",
-   "topic": "발표 경험",
-   "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
-   "lines": [
-    {
-     "en": "I give presentations about once a month.",
-     "tag": "묘사",
-     "ko": "저는 한 달에 한 번쯤 발표를 해요."
-    },
-    {
-     "en": "One of my challenges is shying away from public speaking."
-    },
-    {
-     "en": "So I prepare a lot.",
-     "tag": "습관",
-     "ko": "그래서 준비를 많이 해요."
-    },
-    {
-     "en": "I wrote up this doc for the presentation."
-    },
-    {
-     "en": "I ran the ideas by my boss."
-    },
-    {
-     "en": "Can we do a final run through of the presentation?"
-    },
-    {
-     "en": "Last month, I gave a presentation to our management team.",
-     "tag": "경험",
-     "ko": "지난달에 경영진 앞에서 발표를 했어요."
-    },
-    {
-     "en": "The goal of this presentation is to discuss project costs."
-    },
-    {
-     "en": "But I couldn't get the screen to connect.",
-     "ko": "그런데 화면이 연결되지 않았어요."
-    },
-    {
-     "en": "We're experiencing some technical difficulties."
-    },
-    {
-     "en": "Please bear with us for a brief moment."
-    },
-    {
-     "en": "Despite the tight budget, the results were better than expected."
-    },
-    {
-     "en": "To wrap up, I'd like to open the floor for any questions."
-    },
-    {
-     "en": "My boss gave it the thumbs up.",
-     "ko": "상사가 좋다고 했어요."
-    },
-    {
-     "en": "We really nailed that presentation."
-    },
-    {
-     "en": "Now I check the room early.",
-     "tag": "지금",
-     "ko": "지금은 미리 회의실을 확인해요."
-    },
-    {
-     "en": "I'm slowly getting the hang of it."
-    }
-   ],
-   "question": {
-    "en": "Tell me about the presentations you give at work.",
-    "ko": "직장에서 하는 발표에 대해 말해 주세요."
-   },
-   "alsoAsk": [
-    {
-     "en": "How do you prepare for a presentation?",
-     "ko": "발표 준비는 어떻게 하나요?"
-    },
-    {
-     "en": "Tell me about a memorable presentation you gave.",
-     "ko": "기억에 남는 발표를 말해 주세요."
-    },
-    {
-     "en": "Did you ever have a problem during a presentation?",
-     "ko": "발표 중에 문제가 생긴 적이 있나요?"
-    },
-    {
-     "en": "How have your presentation skills changed?",
-     "ko": "발표 실력이 어떻게 달라졌나요?"
-    },
-    {
-     "en": "Do you get nervous when you give a presentation?",
-     "ko": "발표할 때 긴장하나요?"
-    }
-   ]
-  },
-  {
-   "id": "ep-weather",
-   "topic": "날씨와 계절",
-   "kind": "opic",
-   "question": {
-    "en": "Tell me about the weather where you live. How does it change from season to season?",
-    "ko": "사는 곳의 날씨에 대해 말해 주세요. 계절마다 어떻게 달라지나요?"
-   },
-   "note": "흐름 다시 짬 (12-17)",
-   "lines": [
-    {
-     "en": "In Philadelphia, the leaves are beautiful in the fall.",
-     "ko": "필라델피아는 가을에 단풍이 정말 예뻐요."
-    },
-    {
-     "en": "I still can't get over this view."
-    },
-    {
-     "en": "Last weekend, I took my family on a picnic.",
-     "ko": "지난 주말에 가족을 데리고 소풍을 갔어요."
-    },
-    {
-     "en": "On rainy days, we could either stay home or go out.",
-     "ko": "비 오는 날에는 집에 있거나 밖에 나갈 수 있어요."
-    },
-    {
-     "en": "Winter is coming up.",
-     "ko": "곧 겨울이에요."
-    },
-    {
-     "en": "Commuting to work takes up a lot of time in the snow.",
-     "ko": "눈이 오면 출근하는 데 시간이 꽤 걸려요."
-    },
-    {
-     "en": "Once the storm has started, stay indoors."
-    },
-    {
-     "en": "Last week, it got really cold, and I caught a cold.",
-     "ko": "지난주에 날이 확 추워져서 감기에 걸렸어요."
-    },
-    {
-     "en": "I'm still getting over this cold."
-    },
-    {
-     "en": "Don't let the weather get you down."
-    },
-    {
-     "en": "Anyway, I'm looking forward to my first snowy Christmas here.",
-     "ko": "아무튼 여기서 처음 맞는 눈 오는 크리스마스가 기대돼요."
-    }
-   ]
-  },
-  {
-   "id": "ep-health",
-   "topic": "건강과 병원",
-   "kind": "opic",
-   "question": {
-    "en": "Tell me about a time you were sick. What did you do to get better?",
-    "ko": "아팠던 적에 대해 말해 주세요. 낫기 위해 무엇을 했나요?"
-   },
-   "note": "흐름 다시 짬 (12-17)",
-   "lines": [
-    {
-     "en": "I've been working overtime for 5 days straight."
-    },
-    {
-     "en": "I didn't get enough sleep.",
-     "ko": "잠을 충분히 못 잤거든요."
-    },
-    {
-     "en": "So I caught a bad cold.",
-     "ko": "그래서 독한 감기에 걸렸어요."
-    },
-    {
-     "en": "I have a sore throat."
-    },
-    {
-     "en": "I have a really bad cough."
-    },
-    {
-     "en": "So I went to see a doctor.",
-     "ko": "그래서 병원에 갔어요."
-    },
-    {
-     "en": "My boss told me to take the day off.",
-     "ko": "상사가 하루 쉬라고 했어요."
-    },
-    {
-     "en": "I have a lot of sleep to catch up on."
-    },
-    {
-     "en": "It took me a week to get over the cold.",
-     "ko": "감기가 낫는 데 일주일이 걸렸어요."
-    },
-    {
-     "en": "Now I try to take it slow.",
-     "ko": "지금은 무리하지 않으려고 해요."
-    },
-    {
-     "en": "How do I handle stress?",
-     "ko": "제가 스트레스를 어떻게 관리하느냐고요?"
-    },
-    {
-     "en": "I decided to take up yoga."
-    },
-    {
-     "en": "I'm slowly getting the hang of it."
-    },
-    {
-     "en": "We've got a checkup scheduled for next month."
-    }
-   ]
-  },
-  {
-   "id": "ep-bank",
-   "topic": "은행",
-   "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
-   "lines": [
-    {
-     "en": "When we moved here, we had to open a bank account.",
-     "ko": "이사 와서 은행 계좌를 새로 열어야 했어요."
-    },
-    {
-     "en": "We took some money out from an ATM."
-    },
-    {
-     "en": "I took $50 out from my bank account.",
-     "ko": "저는 은행 계좌에서 50달러를 인출했어요."
-    },
-    {
-     "en": "But there was a problem with my card.",
-     "ko": "그런데 카드에 문제가 있었어요."
-    },
-    {
-     "en": "Can I get through to customer service?"
-    },
-    {
-     "en": "The banker took us through the payment plan.",
-     "ko": "은행 직원이 우리에게 납부 계획을 설명해 줬어요."
-    },
-    {
-     "en": "Could you give me a quick rundown of the situation?"
-    },
-    {
-     "en": "Could you walk me through the new app?",
-     "ko": "새 앱을 차근차근 설명해 주실 수 있나요?"
-    },
-    {
-     "en": "I don't know much about banking, but I can get by.",
-     "ko": "저는 은행 일은 잘 모르지만, 그럭저럭 해요."
-    },
-    {
-     "en": "Everything will work out."
-    }
-   ],
-   "question": {
-    "en": "Tell me about the bank you use. What did you do the last time you went there?",
-    "ko": "당신이 이용하는 은행에 대해 말해 주세요. 지난번에 은행에 가서 무엇을 했나요?"
-   }
-  },
-  {
-   "id": "ep-shopping",
-   "topic": "쇼핑",
-   "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
-   "lines": [
-    {
-     "en": "Last month, my wife and I went on a shopping spree.",
-     "ko": "지난달에 아내와 저는 폭풍 쇼핑을 하러 갔어요."
-    },
-    {
-     "en": "It was Black Friday, and we bought a big TV.",
-     "ko": "블랙프라이데이였고, 큰 TV를 샀어요."
-    },
-    {
-     "en": "I was taken in by the flashy ad."
-    },
-    {
-     "en": "When we got home, the screen had a crack.",
-     "ko": "집에 와 보니 화면에 금이 가 있었어요."
-    },
-    {
-     "en": "We're going to take it up with the store manager."
-    },
-    {
-     "en": "Is there any chance I can get a refund?"
-    },
-    {
-     "en": "The manager took us through the return policy.",
-     "ko": "매니저가 우리에게 반품 정책을 설명해 줬어요."
-    },
-    {
-     "en": "I understand your policy, but is there anything else you can do?"
-    },
-    {
-     "en": "That would be great. I really appreciate it."
-    },
-    {
-     "en": "In the end, he gave us a new TV.",
-     "ko": "결국 매니저가 새 TV로 바꿔 줬어요."
-    }
-   ],
-   "question": {
-    "en": "Tell me about a memorable shopping experience. What did you buy, and what happened?",
-    "ko": "기억에 남는 쇼핑 경험에 대해 말해 주세요. 무엇을 샀고, 무슨 일이 있었나요?"
-   }
-  },
-  {
-   "id": "ep-fashion",
-   "topic": "패션",
-   "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
-   "lines": [
-    {
-     "en": "At work, I usually wear a safety vest and boots.",
-     "ko": "회사에서는 보통 안전 조끼와 부츠를 신어요."
-    },
-    {
-     "en": "I want to take my boots off.",
-     "ko": "저는 부츠를 벗고 싶어요."
-    },
-    {
-     "en": "In Korea, I wore a suit every day.",
-     "ko": "한국에서는 매일 정장을 입었어요."
-    },
-    {
-     "en": "Winters here are really cold.",
-     "ko": "여기 겨울은 정말 추워요."
-    },
-    {
-     "en": "Last month, my wife and I went on a shopping spree.",
-     "ko": "지난달에 아내와 저는 폭풍 쇼핑을 하러 갔어요."
-    },
-    {
-     "en": "The best thing about a luxury brand is the design."
-    },
-    {
-     "en": "I have to try on a different size."
-    },
-    {
-     "en": "I'll think about it."
-    },
-    {
-     "en": "I need to get rid of my old clothes."
-    },
-    {
-     "en": "I think I take after my dad.",
-     "ko": "저는 아빠를 닮은 것 같아요."
-    },
-    {
-     "en": "He comes across as very confident."
-    },
-    {
-     "en": "I'm working on my confidence these days."
-    }
-   ],
-   "question": {
-    "en": "What kind of clothes do you usually wear? Has your style changed over the years?",
-    "ko": "보통 어떤 옷을 입나요? 몇 년 사이에 스타일이 바뀌었나요?"
-   }
-  },
-  {
-   "id": "ep-festival",
-   "topic": "지역 축제",
-   "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
-   "lines": [
-    {
-     "en": "In October, there was a fall festival near our house.",
-     "ko": "10월에 집 근처에서 가을 축제가 열렸어요."
-    },
-    {
-     "en": "We took our kids out for the festival.",
-     "ko": "우리는 아이들을 데리고 축제에 갔어요."
-    },
-    {
-     "en": "It took me some time to take in the sights at the festival.",
-     "ko": "축제를 구경하는 데 시간이 좀 걸렸어요."
-    },
-    {
-     "en": "The children took over the playground."
-    },
-    {
-     "en": "The students took on the teachers at basketball."
-    },
-    {
-     "en": "The crowd got behind the students.",
-     "ko": "군중이 학생들을 응원해 줬어요."
-    },
-    {
-     "en": "But the teachers won in the end.",
-     "ko": "그래도 결국 선생님들이 이겼어요."
-    },
-    {
-     "en": "Don't let it get you down."
-    },
-    {
-     "en": "It's been a hectic day."
-    },
-    {
-     "en": "Let's head out."
-    },
-    {
-     "en": "It was a great day for our family.",
-     "ko": "우리 가족에게 정말 좋은 날이었어요."
-    }
-   ],
-   "question": {
-    "en": "Tell me about a festival or event in your area. What happened when you went there?",
-    "ko": "당신 동네의 축제나 행사에 대해 말해 주세요. 그곳에 갔을 때 무슨 일이 있었나요?"
-   }
-  },
-  {
-   "id": "ep-gym-routine",
-   "topic": "운동(헬스, 골프)",
-   "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
-   "lines": [
-    {
-     "en": "I started working out a year ago."
-    },
-    {
-     "en": "I already made up my mind about joining the gym."
-    },
-    {
-     "en": "I go three times a week, before work.",
-     "ko": "일주일에 세 번, 출근 전에 가요."
-    },
-    {
-     "en": "I blocked out some time for the gym.",
-     "ko": "운동할 시간을 따로 빼 뒀어요."
-    },
-    {
-     "en": "I want to take up golf."
-    },
-    {
-     "en": "Golf is popular among my coworkers.",
-     "ko": "골프는 동료들 사이에서 인기가 많아요."
-    },
-    {
-     "en": "I took on my brother at tennis."
-    },
-    {
-     "en": "My brother took me apart in golf.",
-     "ko": "형이 골프에서 저를 완전히 이겼어요."
-    },
-    {
-     "en": "My son wants to take up skateboarding.",
-     "ko": "아들은 스케이트보드를 시작하고 싶어 해요."
-    },
-    {
-     "en": "My wife and I took to hiking on weekends.",
-     "ko": "아내와 저는 주말에 하이킹을 하기 시작했어요."
-    },
-    {
-     "en": "I'm getting the hang of it."
-    }
-   ],
-   "question": {
-    "en": "How often do you exercise? Tell me about your usual routine.",
-    "ko": "얼마나 자주 운동하나요? 평소 운동 루틴을 말해 주세요."
-   }
-  },
-  {
-   "id": "ep-home-weekend",
-   "topic": "사는 곳",
-   "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
-   "lines": [
-    {
-     "en": "Finally, the weekend is in sight."
-    },
-    {
-     "en": "On weekends, I'm usually busy at home.",
-     "ko": "주말에는 보통 집에서 바빠요."
-    },
-    {
-     "en": "I have some errands to catch up on."
-    },
-    {
-     "en": "I have to do the laundry."
-    },
-    {
-     "en": "We have to mow the lawn."
-    },
-    {
-     "en": "Let's clean up together."
-    },
-    {
-     "en": "Can you take over the cooking for me?"
-    },
-    {
-     "en": "My wife asks me that every Saturday.",
-     "ko": "아내가 토요일마다 그렇게 물어봐요."
-    },
-    {
-     "en": "I don't know much about cooking, but I can get by."
-    },
-    {
-     "en": "On Sunday, we took our parents out for a movie.",
-     "ko": "일요일에는 부모님을 모시고 영화를 보러 갔어요."
-    },
-    {
-     "en": "They're visiting us from Korea.",
-     "ko": "부모님이 한국에서 와 계세요."
-    },
-    {
-     "en": "It's been a slow day."
-    }
-   ],
-   "question": {
-    "en": "What do you usually do at home on weekends? Tell me about a typical weekend.",
-    "ko": "주말에 집에서 보통 무엇을 하나요? 평범한 주말에 대해 말해 주세요."
-   }
-  },
-  {
    "id": "ep-intro-career",
    "topic": "자기소개",
    "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
+   "note": "새 문장으로 보강 (12-21)",
    "lines": [
     {
      "en": "People often ask me what got me into shipbuilding.",
@@ -1985,6 +728,9 @@
      "en": "One of my challenges is shying away from networking events."
     },
     {
+     "en": "I've been studying English for ten years."
+    },
+    {
      "en": "I'm getting the hang of this networking thing."
     },
     {
@@ -1997,103 +743,97 @@
    }
   },
   {
-   "id": "ep-cooking",
-   "topic": "요리",
+   "id": "ep-u-intro",
+   "topic": "자기소개",
    "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
+   "note": "새 문장으로 보강 (12-21)",
    "lines": [
     {
-     "en": "I don't know much about cooking, but I can get by."
+     "en": "Hi, my name is Jinwoo Oh.",
+     "tag": "묘사",
+     "ko": "안녕하세요, 제 이름은 오진우예요."
     },
     {
-     "en": "Last Sunday, I made chicken for my family.",
-     "ko": "지난 일요일에 가족에게 닭 요리를 해 줬어요."
+     "en": "I've been with Hanwha Ocean for about three years."
     },
     {
-     "en": "The chicken came out too dry."
+     "en": "I mainly manage overseas contracts."
     },
     {
-     "en": "Try marinating it longer next time."
+     "en": "I recently took on a new project."
     },
     {
-     "en": "My wife told me that.",
-     "ko": "아내가 저한테 그렇게 말했어요."
+     "en": "Currently, we plan to expand our yard."
     },
     {
-     "en": "Try following the recipe next time."
+     "en": "I moved to Philadelphia in May with my family.",
+     "ko": "5월에 가족과 함께 필라델피아로 왔어요."
     },
     {
-     "en": "Try using an air fryer next time!"
+     "en": "I have a lot on my plate.",
+     "tag": "습관"
     },
     {
-     "en": "The next week, I made curry.",
-     "ko": "그다음 주에는 카레를 만들었어요."
+     "en": "Reviewing contracts makes up most of my day.",
+     "ko": "계약서 검토가 제 하루의 대부분을 차지해요."
     },
     {
-     "en": "The curry came out slightly spicy."
+     "en": "I check my emails as soon as they come in.",
+     "ko": "저는 메일이 오는 즉시 확인해요."
     },
     {
-     "en": "Adding more butter might do the trick."
+     "en": "One of my greatest strengths is building solid relationships with my clients."
     },
     {
-     "en": "Let's prepare dinner together."
+     "en": "Taking care of my children makes up most of my weekend.",
+     "ko": "아이들을 돌보는 게 주말의 대부분을 차지해요."
     },
     {
-     "en": "I'll cook dinner. Will you do the dishes?"
+     "en": "I started working out a year ago."
     },
     {
-     "en": "Isn't it delicious?"
+     "en": "I used to be a night owl, but now I'm an early bird.",
+     "tag": "지금"
+    },
+    {
+     "en": "I'm working on my English these days."
+    },
+    {
+     "en": "I've been studying English for ten years."
+    },
+    {
+     "en": "I'm slowly getting the hang of it."
+    },
+    {
+     "en": "That's all from my end."
     }
    ],
    "question": {
-    "en": "Do you like cooking? Tell me about a time when something you cooked did not turn out well.",
-    "ko": "요리를 좋아하나요? 만든 음식이 잘 안 됐던 경험을 말해 주세요."
-   }
-  },
-  {
-   "id": "ep-cafe",
-   "topic": "음식점과 음식",
-   "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
-   "lines": [
+    "en": "Please introduce yourself. Tell me about your work, your family, and your daily life.",
+    "ko": "자기소개를 해 주세요. 하는 일, 가족, 일상에 대해 말해 주세요."
+   },
+   "alsoAsk": [
     {
-     "en": "I go to a café near the office almost every morning.",
-     "ko": "거의 매일 아침 회사 근처 카페에 가요."
+     "en": "Tell me about your job. What do you do?",
+     "ko": "하는 일에 대해 말해 주세요."
     },
     {
-     "en": "If you want good coffee, then Starbucks is a good option."
+     "en": "Tell me about your family.",
+     "ko": "가족에 대해 말해 주세요."
     },
     {
-     "en": "Should I get an americano or a latte?"
+     "en": "How has your life changed since you moved to the US?",
+     "ko": "미국에 온 뒤로 생활이 어떻게 달라졌나요?"
     },
     {
-     "en": "I usually get an americano.",
-     "ko": "저는 보통 아메리카노를 시켜요."
+     "en": "What do you usually do in your free time?",
+     "ko": "여가 시간에 보통 무엇을 하나요?"
     },
     {
-     "en": "Which drink should I get? The cappuccino or the latte?"
-    },
-    {
-     "en": "That's what my coworker always asks.",
-     "ko": "동료가 늘 그렇게 물어봐요."
-    },
-    {
-     "en": "If you want something sweet, then a vanilla latte is a good option."
-    },
-    {
-     "en": "This café has the softest cakes."
-    },
-    {
-     "en": "I'm making a quick afternoon coffee run."
-    },
-    {
-     "en": "Do you want anything?"
+     "en": "What are you working on these days?",
+     "ko": "요즘 무엇에 힘쓰고 있나요?"
     }
-   ],
-   "question": {
-    "en": "Do you often go to cafés? Tell me about the café you go to and what you usually order.",
-    "ko": "카페에 자주 가나요? 자주 가는 카페와 보통 주문하는 것을 말해 주세요."
-   }
+   ]
   }
  ]
 }

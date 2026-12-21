@@ -158,6 +158,8 @@
 | ep-u-gym | 운동(헬스, 골프) (만능) |
 | ep-u-trip | 여행(국내·해외) (만능) |
 | ep-u-presentation | 발표 경험 (만능) |
+| ep-u-shopping | 쇼핑 (만능) |
+| ep-u-food | 음식점과 음식 (만능) |
 
 
 ## 만능 에피소드 (`alsoAsk`)

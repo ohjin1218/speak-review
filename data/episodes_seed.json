@@ -1,12 +1,12 @@
 {
  "format": "speak-episodes/1",
- "source": "오픽 답변 에피소드 (스픽 저장 문장 활용), 2026-12-17 기준 85개",
+ "source": "오픽 답변 에피소드 (스픽 저장 문장 활용), 2026-12-21 기준 87개",
  "episodes": [
   {
    "id": "ep-u-intro",
    "topic": "자기소개",
    "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
+   "note": "새 문장으로 보강 (12-21)",
    "lines": [
     {
      "en": "Hi, my name is Jinwoo Oh.",
@@ -57,6 +57,9 @@
     },
     {
      "en": "I'm working on my English these days."
+    },
+    {
+     "en": "I've been studying English for ten years."
     },
     {
      "en": "I'm slowly getting the hang of it."
@@ -155,7 +158,7 @@
    "id": "ep-u-home",
    "topic": "사는 곳",
    "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
+   "note": "새 문장으로 보강 (12-21)",
    "lines": [
     {
      "en": "I live in a house in Bala Cynwyd, a quiet town right outside Philadelphia.",
@@ -164,6 +167,10 @@
     },
     {
      "en": "I prefer renting over owning a house."
+    },
+    {
+     "en": "I spend a lot of my money on rent, though.",
+     "ko": "그래도 월세에 돈을 많이 써요."
     },
     {
      "en": "The city is closer to the shipyard.",
@@ -300,7 +307,7 @@
    "id": "ep-day",
    "topic": "직장과 하루 일과",
    "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
+   "note": "새 문장으로 보강 (12-21)",
    "lines": [
     {
      "en": "I mainly manage overseas contracts.",
@@ -325,6 +332,9 @@
     },
     {
      "en": "I'm concerned it's a bit risky."
+    },
+    {
+     "en": "I can't afford to take chances."
     },
     {
      "en": "In the afternoon, I usually meet with our contractors.",
@@ -848,7 +858,7 @@
    "id": "ep-u-trip",
    "topic": "여행(국내·해외)",
    "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
+   "note": "새 문장으로 보강 (12-21)",
    "lines": [
     {
      "en": "Since we moved here, we've traveled a lot.",
@@ -897,8 +907,11 @@
      "ko": "정비사가 다음 날 아침에 고쳐 줬어요."
     },
     {
-     "en": "I can't get over how fast time flies.",
+     "en": "I've been saving, so I can afford a vacation.",
      "tag": "지금"
+    },
+    {
+     "en": "I can't get over how fast time flies."
     },
     {
      "en": "I want to take a week off next month."
@@ -1546,7 +1559,7 @@
     "en": "How do you usually get to work? Tell me about your commute.",
     "ko": "보통 어떻게 출근하나요? 출퇴근에 대해 말해 주세요."
    },
-   "note": "새로 만듦",
+   "note": "새 문장으로 보강 (12-21)",
    "lines": [
     {
      "en": "I drive to work every day.",
@@ -1555,6 +1568,9 @@
     {
      "en": "The shipyard is about forty minutes from my place.",
      "ko": "조선소는 집에서 40분 정도 걸려요."
+    },
+    {
+     "en": "I spend too much money on gas."
     },
     {
      "en": "Commuting to work takes up a lot of time in the morning."
@@ -1644,6 +1660,87 @@
     },
     {
      "en": "It's a game-changer."
+    }
+   ]
+  },
+  {
+   "id": "ep-u-food",
+   "topic": "음식점과 음식",
+   "kind": "opic",
+   "note": "만능 에피소드 새로 (12-21)",
+   "lines": [
+    {
+     "en": "There's a Korean restaurant near the shipyard that my team loves.",
+     "tag": "묘사",
+     "ko": "조선소 근처에 저희 팀이 좋아하는 한국 식당이 있어요."
+    },
+    {
+     "en": "I don't spend that much on eating out."
+    },
+    {
+     "en": "At home, I don't know much about cooking, but I can get by.",
+     "tag": "습관",
+     "ko": "집에서는요, 제가 요리는 잘 모르지만 그럭저럭 해요."
+    },
+    {
+     "en": "I sometimes treat myself to a fancy dinner."
+    },
+    {
+     "en": "Last Friday, I took my team out for some Korean food.",
+     "tag": "경험",
+     "ko": "지난 금요일에 팀원들을 데리고 한국 음식을 먹으러 갔어요."
+    },
+    {
+     "en": "It's been a really long week.",
+     "ko": "정말 긴 한 주였어요."
+    },
+    {
+     "en": "We deserve a little treat."
+    },
+    {
+     "en": "We ordered fried chicken, bulgogi, and some beer.",
+     "ko": "치킨, 불고기, 맥주를 시켰어요."
+    },
+    {
+     "en": "My American coworkers loved the chicken.",
+     "ko": "미국인 동료들이 치킨을 정말 좋아했어요."
+    },
+    {
+     "en": "The next morning, Eric treated me to some coffee.",
+     "ko": "다음 날 아침에 Eric이 저한테 커피를 사 줬어요."
+    },
+    {
+     "en": "I spend too much money on coffee.",
+     "tag": "지금"
+    },
+    {
+     "en": "Let me know if you're ever in the area."
+    }
+   ],
+   "question": {
+    "en": "Tell me about the food you like. Where do you eat, and what do you usually have?",
+    "ko": "좋아하는 음식에 대해 말해 주세요. 어디서 먹고, 주로 무엇을 먹나요?"
+   },
+   "alsoAsk": [
+    {
+     "en": "Tell me about a restaurant you like to go to.",
+     "ko": "자주 가는 음식점에 대해 말해 주세요."
+    },
+    {
+     "en": "What do you usually eat at home?",
+     "ko": "집에서는 주로 무엇을 먹나요?"
+    },
+    {
+     "en": "Tell me about a memorable meal.",
+     "ko": "기억에 남는 식사를 말해 주세요."
+    },
+    {
+     "en": "How is food in the US different from food in Korea?",
+     "ko": "미국 음식은 한국 음식과 어떻게 다른가요?"
+    },
+    {
+     "en": "Do you like to cook?",
+     "ko": "요리하는 걸 좋아하나요?"
     }
    ]
   },
@@ -1929,7 +2026,7 @@
    "topic": "동료와 스몰토크",
    "kind": "life",
    "situation": "월요일 아침, 사무실 휴게실에서 동료 Mike를 만났다.",
-   "note": "새로 만듦",
+   "note": "새 문장으로 보강 (12-21)",
    "lines": [
     {
      "speaker": "other",
@@ -1944,12 +2041,35 @@
      "en": "I took my kids on a long walk."
     },
     {
-     "en": "Did you do anything fun over the long weekend?"
+     "en": "Yeah, what's new with you?"
     },
     {
      "speaker": "other",
-     "en": "Not really. I just stayed home and watched football.",
-     "ko": "별로요. 그냥 집에서 미식축구 봤어요."
+     "en": "Not much. Just busy with the budget. How about you?",
+     "ko": "별일 없어요. 예산 때문에 바빠요. 진우 씨는요?"
+    },
+    {
+     "en": "We've been hustling lately."
+    },
+    {
+     "en": "I've been preparing for a business trip.",
+     "ko": "저는 출장 준비를 하고 있어요."
+    },
+    {
+     "speaker": "other",
+     "en": "Oh, back to Korea?",
+     "ko": "아, 한국에 가요?"
+    },
+    {
+     "en": "Have you ever been to Seoul?"
+    },
+    {
+     "speaker": "other",
+     "en": "No, but I'd love to go someday.",
+     "ko": "아뇨, 언젠가 꼭 가 보고 싶어요."
+    },
+    {
+     "en": "You should go at least once!"
     },
     {
      "en": "I'm making a quick morning coffee run. Do you want anything?"
@@ -1957,15 +2077,7 @@
     {
      "speaker": "other",
      "en": "Oh, a latte would be great. Thanks!",
-     "ko": "아, 라테면 좋겠어요. 고마워요!"
-    },
-    {
-     "en": "How was that conference you told me about?"
-    },
-    {
-     "speaker": "other",
-     "en": "It was good. I learned a lot.",
-     "ko": "좋았어요. 많이 배웠어요."
+     "ko": "아, 라테 좋죠. 고마워요!"
     },
     {
      "en": "Let's catch up over lunch."
@@ -2583,6 +2695,92 @@
    }
   },
   {
+   "id": "ep-u-shopping",
+   "topic": "쇼핑",
+   "kind": "opic",
+   "note": "만능 에피소드 새로 (12-21)",
+   "lines": [
+    {
+     "en": "I spend a lot of my money on rent.",
+     "tag": "묘사"
+    },
+    {
+     "en": "I spend too much money on groceries."
+    },
+    {
+     "en": "I spend too much money on gas."
+    },
+    {
+     "en": "But I don't spend that much on clothes.",
+     "ko": "그래도 옷에는 그렇게 많이 쓰진 않아요."
+    },
+    {
+     "en": "We've been saving for a vacation.",
+     "tag": "습관"
+    },
+    {
+     "en": "I can't afford to waste money.",
+     "ko": "저는 돈을 낭비할 여유가 없어요."
+    },
+    {
+     "en": "Still, I sometimes treat myself to a fancy dinner.",
+     "ko": "그래도 가끔은 저 자신에게 근사한 저녁을 선물해요."
+    },
+    {
+     "en": "Last Black Friday, we bought a big TV.",
+     "tag": "경험",
+     "ko": "지난 블랙 프라이데이에 큰 TV를 샀어요."
+    },
+    {
+     "en": "I was taken in by the flashy ad."
+    },
+    {
+     "en": "When we got home, the screen had a crack.",
+     "ko": "집에 와 보니 화면에 금이 가 있었어요."
+    },
+    {
+     "en": "Is there any chance I can get a refund?"
+    },
+    {
+     "en": "In the end, the store gave us a new TV.",
+     "ko": "결국 가게에서 새 TV로 바꿔 줬어요."
+    },
+    {
+     "en": "I've been saving, so I can afford a vacation.",
+     "tag": "지금"
+    },
+    {
+     "en": "I want to take a week off next month."
+    }
+   ],
+   "question": {
+    "en": "Tell me about your shopping and spending habits. What do you usually spend money on?",
+    "ko": "쇼핑과 소비 습관에 대해 말해 주세요. 주로 어디에 돈을 쓰나요?"
+   },
+   "alsoAsk": [
+    {
+     "en": "Where do you usually go shopping?",
+     "ko": "주로 어디서 쇼핑하나요?"
+    },
+    {
+     "en": "Tell me about a memorable shopping experience.",
+     "ko": "기억에 남는 쇼핑 경험을 말해 주세요."
+    },
+    {
+     "en": "Have you ever had a problem with something you bought?",
+     "ko": "산 물건에 문제가 있었던 적이 있나요?"
+    },
+    {
+     "en": "How do you save money?",
+     "ko": "돈은 어떻게 아끼나요?"
+    },
+    {
+     "en": "How have your shopping habits changed?",
+     "ko": "쇼핑 습관이 어떻게 바뀌었나요?"
+    }
+   ]
+  },
+  {
    "id": "ep-shopping",
    "topic": "쇼핑",
    "kind": "opic",
@@ -3159,7 +3357,7 @@
    "id": "ep-day-routine",
    "topic": "직장과 하루 일과",
    "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
+   "note": "새 문장으로 보강 (12-21)",
    "lines": [
     {
      "en": "When I get to work, I check my emails first.",
@@ -3171,6 +3369,9 @@
     },
     {
      "en": "What's on the schedule for this week?"
+    },
+    {
+     "en": "I can't afford to waste time."
     },
     {
      "en": "Let's focus on the most urgent priorities."
@@ -3666,7 +3867,7 @@
    "id": "ep-intro-career",
    "topic": "자기소개",
    "kind": "opic",
-   "note": "흐름 다시 짬 (12-17)",
+   "note": "새 문장으로 보강 (12-21)",
    "lines": [
     {
      "en": "People often ask me what got me into shipbuilding.",
@@ -3700,6 +3901,9 @@
     },
     {
      "en": "One of my challenges is shying away from networking events."
+    },
+    {
+     "en": "I've been studying English for ten years."
     },
     {
      "en": "I'm getting the hang of this networking thing."
@@ -4894,7 +5098,7 @@
    "id": "ep-rp-catchup",
    "topic": "질문 3~4개 하기",
    "kind": "roleplay",
-   "note": "새로 만듦 (12-15 새 문장: 일상생활·감정 반응·여행 일정)",
+   "note": "새 문장으로 보강 (12-21)",
    "lines": [
     {
      "en": "No way! It's been years!",
@@ -4907,10 +5111,7 @@
      "en": "Do you still work in tech?"
     },
     {
-     "en": "Just checking in to see how everything's going."
-    },
-    {
-     "en": "I heard you got hired last year!"
+     "en": "How long have you been working in tech?"
     },
     {
      "en": "I heard you're married now!"
@@ -4919,19 +5120,25 @@
      "en": "I'm so thrilled for you!"
     },
     {
+     "en": "Yeah, what's new with you?"
+    },
+    {
      "en": "As for me, I moved to Philadelphia in May.",
      "ko": "나는 5월에 필라델피아로 이사했어."
     },
     {
-     "en": "I switched jobs three years ago.",
-     "ko": "나는 3년 전에 직장을 옮겼어."
+     "en": "I've been working in shipbuilding for three years.",
+     "ko": "저는 3년 동안 조선 분야에서 일해 왔어요."
     },
     {
      "en": "Before that, I was in grad school."
     },
     {
+     "en": "We've been hustling lately."
+    },
+    {
      "en": "Let me know if you're ever in Philadelphia.",
-     "ko": "혹시 필라델피아에 올 일 있으면 나한테 알려 줘."
+     "ko": "혹시 필라델피아에 올 일 있으면 저한테 알려 줘요."
     },
     {
      "en": "I'd love to stay in touch. Here's my number."
