@@ -33,19 +33,27 @@ test('같은 문장은 원문, 몇 단어 다르면 교체, 많이 다르면 연
 function ep(lines, extra) {
   return E.normalizeEpisode(Object.assign({ topic: '자기소개', question: { en: 'Tell me about yourself.', ko: '' }, lines }, extra));
 }
-const pad = n => Array.from({ length: n }, () => ({ en: "I have a lot on my plate and I'm slowly getting the hang of it now.", type: '연결' }));
+const pad = n => Array.from({ length: n }, () => ({ en: 'The weather was great last weekend, and we stayed outside all day.', type: '연결' }));
 
 test('교체 단어가 3개를 넘으면 실패', () => {
   const r = E.validate(ep([{ en: 'Brenda asked me to tell you to come in late next Friday morning.', type: '교체', src: SENT[0].en }]), idx);
   assert.ok(r.errors.some(e => e.line === 1 && /바뀐 단어/.test(e.msg)));
 });
 
-test('연결 비율 30% 넘으면 실패, 원문 유형은 저장 문장의 한국어를 쓴다', () => {
-  const lines = [{ en: 'I have a lot on my plate.', type: '원문', src: 'I have a lot on my plate.' }].concat(pad(1));
+test('저장 문장을 통째로 품은 문장은 교체로 인정', () => {
+  const r = E.findBest('It was a busy month at work, and I have a lot on my plate.', idx);
+  assert.equal(r.type, '교체');
+  assert.equal(r.src.en, 'I have a lot on my plate.');
+  assert.equal(E.findBest('When I was working in Seoul that year, I had a lot on my plate.', idx).src.en, 'I have a lot on my plate.');
+  assert.equal(E.findBest('I have a lot of plates in my small kitchen at home.', idx), null);
+});
+
+test('연결 비율 60% 넘으면 실패, 원문 유형은 저장 문장의 한국어를 쓴다', () => {
+  const lines = [{ en: 'I have a lot on my plate.', type: '원문', src: 'I have a lot on my plate.' }].concat(pad(2));
   const r = E.validate(ep(lines, { kind: 'set' }), idx);
   assert.equal(r.ep.lines[0].ko, '할 일이 많아요.');
   const r2 = E.validate(ep(lines), idx);
-  assert.ok(r2.errors.some(e => /연결 문장이 50%/.test(e.msg)));
+  assert.ok(r2.errors.some(e => /연결 문장이 67%/.test(e.msg)));
 });
 
 test('연결이라고 해도 저장 문장과 같으면 원문으로 바로잡는다', () => {

@@ -99,7 +99,30 @@
       if (!swapOk(d, x.w.length, rules)) continue;
       if (!best || d.changed < best.d.changed || (d.changed === best.d.changed && d.same > best.d.same)) best = { src: x, d };
     }
-    return best ? { type: '교체', src: best.src, d: best.d } : null;
+    if (best) return { type: '교체', src: best.src, d: best.d };
+    // 저장 문장을 통째로 품은 문장 ("My trainer said, 'You shouldn't push yourself so hard.'")
+    let emb = null, loose = 0;
+    for (const x of idx.list) if (embeds(x.w, b, rules) && (!emb || x.w.length > emb.w.length)) emb = x;
+    if (!emb) for (const x of idx.list) { // 시제·주어 정도만 바꿔서 품은 문장 (we were running a week behind schedule)
+      let common = 0; x.set.forEach(w => { if (bs.has(w)) common++; });
+      if (common < x.set.size * 0.7) continue;
+      const c = embedsLoose(x.w, b, rules);
+      if (c && (!emb || c.same - c.changed > loose)) { emb = x; loose = c.same - c.changed; }
+    }
+    return emb ? { type: '교체', src: emb, d: diff(emb.w, b) } : null;
+  }
+  function embedsLoose(a, b, rules) {
+    if (a.length < rules.embedMin + 1 || b.length - a.length > rules.embedExtra) return null;
+    let best = null;
+    for (let n = a.length - 1; n <= a.length + 1; n++) for (let i = 0; i + n <= b.length; i++) {
+      const d = diff(a, b.slice(i, i + n));
+      if (d.changed <= rules.embedSwap && d.same >= Math.ceil(a.length * 0.7) && (!best || d.same - d.changed > best.same - best.changed)) best = d;
+    }
+    return best;
+  }
+  function embeds(a, b, rules) {
+    if (a.length < rules.embedMin || b.length <= a.length || b.length - a.length > rules.embedExtra) return false;
+    return (' ' + b.join(' ') + ' ').includes(' ' + a.join(' ') + ' ');
   }
 
   // ── 받은 글 읽기 (episodes.json) ──
@@ -151,7 +174,7 @@
       if (exact) res = { type: '원문', src: exact };
       else if (declared) {
         const d = diff(declared.w, words(l.en));
-        if (swapOk(d, declared.w.length, rules)) res = { type: '교체', src: declared, d };
+        if (swapOk(d, declared.w.length, rules) || embeds(declared.w, words(l.en), rules) || embedsLoose(declared.w, words(l.en), rules)) res = { type: '교체', src: declared, d };
         else if (want === '교체' || want === '원문') {
           const alt = findBest(l.en, idx, rules);
           if (alt) res = alt;
@@ -301,9 +324,13 @@
 
   // ── 카드로 외우기 ── 내 문장 하나가 카드 한 장. 단계가 오를수록 힌트가 줄어든다
   //  1단계: 한국어 뜻 + 첫 단어   2단계: 한국어 뜻만   3단계: 칸 이름·앞 문장만 보고 이어 말하기
-  const SECTION_ASK = { '묘사': '어떤 곳·어떤 일인지 그려 주세요', '습관': '평소에는 어떻게 하나요?',
-    '경험': '무슨 일이 있었죠?', '지금': '지금은 어떤가요? 어떻게 마무리하나요?',
-    '강점': '잘하는 점은 무엇인가요?', '약점': '부족한 점은? 어떻게 고치고 있나요?' };
+  const SECTION_ASK = {
+    '한마디': '질문에 한마디로 먼저 답해 주세요', '배경': '언제, 어떤 상황이었나요?', '설명': '조금 더 자세히 말해 주세요',
+    '순서': '어떤 순서로 하나요?', '사건': '그런데 무슨 일이 생겼죠?', '해결': '그래서 어떻게 했나요?', '비교': '다른 것과 비교하면요?',
+    '예전': '예전에는 어땠나요?', '마무리': '그래서 결국 어떤가요?',
+    '용건': '왜 연락했는지 먼저 말해 주세요', '질문': '궁금한 것을 물어보세요', '대안': '다른 방법을 제안해 보세요',
+    '묘사': '어떤 곳·어떤 일인지 그려 주세요', '습관': '평소에는 어떻게 하나요?', '경험': '무슨 일이 있었죠?',
+    '지금': '지금은 어떤가요? 어떻게 마무리하나요?', '강점': '잘하는 점은 무엇인가요?', '약점': '부족한 점은? 어떻게 고치고 있나요?' };
   function learnCards(ep, level) {
     level = Math.min(3, Math.max(1, level || 1));
     const cards = [];
