@@ -93,10 +93,14 @@ textarea[readonly] { opacity: .75; }
 .btn.on { background: var(--soft); border-color: var(--accent); color: var(--accent); }
 .link { border: 0; background: none; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 4px 0; font-size: 13px; }
 
-/* 틀 바꾸기 표현 · 정답 아래 한 줄 */
-.drill { font-size: 14px; color: var(--muted); display: flex; align-items: baseline; gap: 8px; }
-.drill b { color: var(--accent); font-size: 16px; }
-.drill .n { margin-left: auto; font-size: 12px; }
+/* 틀 바꾸기 · 정답 아래 한 줄 */
+.links { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; }
+.link.go { color: var(--accent); font-weight: 600; font-size: 14px; }
+.tfhead { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+.tfhead b { color: var(--accent); }
+.tforig { font-size: 15px; line-height: 1.5; color: var(--muted); background: var(--bg); border-radius: 10px; padding: 9px 12px; word-break: keep-all; }
+.ko .cue { color: var(--accent); }
+.ko small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); }
 .why { font-size: 14.5px; line-height: 1.5; color: var(--muted); border-left: 3px solid var(--accent); padding: 1px 0 1px 10px; word-break: keep-all; overflow-wrap: anywhere; }
 .why b { color: var(--accent); margin-right: 8px; font-size: 12.5px; }
 
