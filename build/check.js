@@ -42,8 +42,8 @@
   const name = a => cap(a.filter(w => w !== ',' && !ADV.has(w)).join(' ')).replace(/\bi\b/g, 'I');
 
   function one(text) {
-    const t = words(text), bad = []; let neg = 0;
-    const put = (rule, at, msg, fix) => { if (!bad.some(b => b.rule === rule && b.at === at)) bad.push({ rule, at, msg, fix }); };
+    const t = words(text), bad = []; let neg = 0, kind = 'neg';
+    const put = (rule, at, msg, fix) => { if (!bad.some(b => b.rule === rule && b.at === at)) bad.push({ kind, rule, at, msg, fix }); };
     const quest = /\?\s*$/.test(text) || /^(do|does|did|is|are|am|can|will|would|could|should|have|has|don|let|please)$/.test(t[0]);
     const skip = k => { while (ADV.has(t[k])) k++; return k; };
     const start = i => { for (let k = i - 1; k >= 0; k--) { if (CUT.has(t[k])) return k + 1; if (t[k] === ',' && k < i - 1) return k + 1; if (t[k] === 'and' && t.slice(0, k).some(w => VERB.has(w) || S2V.has(w) || /^(am|are|is~?|not)$/.test(w))) return k + 1; } return 0; };
@@ -76,6 +76,7 @@
       }
     }
     /* 아니라고 하지 않은 부분: 누가 바로 뒤의 동사만 본다 */
+    kind = 'pos';
     if (!quest) for (let i = 0; i < t.length; i++) {
       if (!/^(i|you|we|they|he|she|it)$/.test(t[i])) continue;
       const before = t[i - 1] || '';
@@ -85,7 +86,7 @@
       const k = skip(i + 1), v = t[k] || '', one3 = /^(he|she|it)$/.test(t[i]);
       if (one3 && VERB.has(v)) put(3, cap(t[i]) + ' ' + v, '‘' + cap(t[i]) + '’는 하나라서 동사에 s 가 붙어요.', cap(t[i]) + ' ' + pair(v));
       if (!one3 && S2V.has(v)) put(3, cap(t[i]) + ' ' + v, '‘' + cap(t[i]) + '’ 뒤에서는 동사에 s 를 붙이지 않아요.', cap(t[i]) + ' ' + S2V.get(v));
-      if (/^(am|are)$/.test(v)) { const x = t[skip(k + 1)] || ''; if (/^(agree|work|live|need|like|want|know|have|go|understand|think|study|eat|make|believe|enjoy)$/.test(x)) put(1, cap(t[i]) + ' ' + v + ' ' + x, '‘' + x + '’가 이미 동사예요. am·are·is 를 같이 쓰지 않아요.', cap(t[i]) + ' ' + x); }
+      if (/^(am|are)$/.test(v)) { const x = t[skip(k + 1)] || ''; if (/^(agree|work|live|need|like|want|know|have|go|understand|think|study|eat|make|believe|enjoy)$/.test(x)) put(2, cap(t[i]) + ' ' + v + ' ' + x, '‘' + x + '’가 이미 동사예요. am·are·is 를 같이 쓰지 않아요.', cap(t[i]) + ' ' + x); }
       if (ADJ.has(v) && !VERB.has(v)) put(1, cap(t[i]) + ' ' + v, '상태를 말하는 문장인데 am·are·is 가 빠졌어요.', cap(t[i]) + (t[i] === 'i' ? '’m ' : one3 ? ' is ' : ' are ') + v);
     }
     return { neg, bad };
@@ -97,7 +98,13 @@
     const put = (rule, at, msg, fix) => bad.push({ rule, at, msg, fix });
     while (/^(so|and|but|hey|oh|well|sorry|hi|hello)$/.test(t[0])) t = t.slice(1);
     let wh = '';
-    if (WH.test(t[0])) { wh = t[0]; let k = t.slice(1, 5).findIndex(w => /^(do|does|am|are|is~?)$/.test(w)); if (k >= 0 && !t.slice(1, k + 1).some(w => PRO.test(w) || VERB.has(w))) t = t.slice(k + 1); else if (PRO.test(t[1] || '')) t = t.slice(1); else return { ask: end, bad }; }
+    if (WH.test(t[0])) { wh = t[0]; let k = t.slice(1, 5).findIndex(w => /^(do|does|am|are|is~?)$/.test(w)); if (k >= 0 && !(wh === 'who' && VERB.has(t[k + 2])) && !t.slice(1, k + 1).some(w => PRO.test(w) || VERB.has(w))) t = t.slice(k + 1); else if (PRO.test(t[1] || '')) t = t.slice(1); else {
+        // who 가 '누가' 자리에 앉은 질문
+        if (wh === 'who' && end) { const v = t[1] || '', x = t[2] || '';
+          if (/^(do|does)$/.test(v) && VERB.has(x)) put(3, 'who ' + v + ' ' + x, 'who 자체가 ‘누가’예요. 이럴 때는 do 를 부르지 않아요.', 'Who ' + pair(x) + ' …?');
+          else if (VERB.has(v)) put(3, 'who ' + v, 'who 는 하나로 쳐요. 동사에 s 를 붙여요.', 'Who ' + pair(v) + ' …?'); }
+        return { ask: end, wh: end, bad };
+      } }
     const h = (t[0] || '').replace('~', ''), W = wh ? cap(wh) + ' ' : '', C = x => wh ? x : cap(x);
     if (/^(do|does)$/.test(h) && t[1] !== 'not') {
       let j = 1; if (PRO.test(t[1] || '')) j = 2; else { while (j < t.length && !(j > 2 && (VERB.has(t[j]) || S2V.has(t[j]))) && !/^(am|are|is~?)$/.test(t[j]) && j < 7) j++; if (j >= t.length || j >= 7) return { ask: true, bad }; }
@@ -133,9 +140,10 @@
   }
   function check(text) {
     const list = String(text || '').split(/(?<=[.!?])\s+|\n+/).map(s => s.trim()).filter(s => /[a-z]/i.test(s));
-    const r = { n: list.length, neg: 0, ask: 0, bad: [] };
-    list.forEach(s => { const o = one(s); r.neg += o.neg; const q = question(s); if (q.ask) r.ask++;
-      o.bad.forEach(b => r.bad.push(Object.assign({ kind: 'say' }, b))); q.bad.forEach(b => r.bad.push(Object.assign({ kind: 'ask' }, b))); });
+    const r = { n: list.length, neg: 0, ask: 0, wh: 0, pos: 0, bad: [] };
+    list.forEach(s => { const o = one(s); r.neg += o.neg; const q = question(s), wh = q.wh || q.ask && /^(so |and |but |hey |oh )?(what|where|when|why|who|how)\b/i.test(s);
+      if (wh) r.wh++; else if (q.ask) r.ask++; if (!q.ask && !o.neg && words(s).length > 1) r.pos++;
+      o.bad.forEach(b => r.bad.push(b)); q.bad.forEach(b => r.bad.push(Object.assign({ kind: wh ? 'wh' : 'ask' }, b, wh && b.rule === 3 && !/^who/.test(b.at) ? { rule: 2 } : {}))); });
     return r;
   }
   if (typeof module !== 'undefined' && module.exports) module.exports = { check };

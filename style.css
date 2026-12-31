@@ -330,7 +330,7 @@ body.driving { overflow: hidden; }
 .wsteps button.on { border-color: var(--accent); color: var(--accent); font-weight: 700; } .wsteps button:disabled { color: var(--muted); opacity: .6; cursor: default; }
 .wcard { display: grid; gap: 8px; background: var(--bg); border-radius: 12px; padding: 14px; }
 .wcard span { display: flex; align-items: baseline; gap: 12px; } .wcard i { font-style: normal; font-size: 13px; color: var(--muted); width: 42px; flex: none; } .wcard b { font-size: 20px; word-break: keep-all; }
-.wcard .who b { color: var(--who); } .wcard .do b { color: var(--what); } .wcard .ask b { color: var(--accent); } .wcard .neg b { color: var(--bad); } .wcard .pos b { color: var(--do); }
+.wcard .who b { color: var(--who); } .wcard .do b { color: var(--what); } .wcard .ask b, .wcard .wh b { color: var(--accent); } .wcard .neg b { color: var(--bad); } .wcard .pos b { color: var(--do); }
 .wex { font-size: 18px; line-height: 1.45; } .wex b { color: var(--accent); }
 .wbad { display: flex; flex-direction: column; gap: 2px; font-size: 14.5px; color: var(--muted); } .wbad b { font-size: 16px; font-weight: 500; color: var(--bad); }
 .wask { margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.55; word-break: keep-all; } .wask li { padding: 5px 0; } .wask li::marker { color: var(--accent); font-weight: 700; }
@@ -340,3 +340,4 @@ body.driving { overflow: hidden; }
 .wtime { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; } .wtime i { display: block; height: 100%; background: var(--accent); animation: wtime linear forwards; transform-origin: left; } @keyframes wtime { to { transform: scaleX(0); } }
 .whist { padding: 0 4px; font-size: 15px; line-height: 1.7; } .whist i { font-style: normal; font-size: 12.5px; color: var(--accent); margin-left: 8px; } .bcard > .btn.big { flex: none; }
 .wmine { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .wmine .en { font-size: 17px; } .wmine .link { align-self: auto; flex: none; }
+.ugroup { padding: 12px 14px 8px; font-size: 13px; font-weight: 700; color: var(--muted); background: var(--bg); border-top: 1px solid var(--line); } .ugroup:first-child { border-top: 0; }

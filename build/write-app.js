@@ -2,7 +2,7 @@
    기록은 meta 'write' 에 단원마다: { neg: { open 열린 단계, page, mine:[{en,d}], step 복습 단계, due } } */
 (function (root) {
   'use strict';
-  const { LESSONS, NEXT, draw, grade } = root.WriteLesson, check = root.WriteCheck;
+  const { LESSONS, NEXT, GROUPS, draw, grade } = root.WriteLesson, check = root.WriteCheck;
   let L = LESSONS[0];   // 지금 하는 단원
   const STAGE = ['규칙', '확인', '만들기', '바로 말하기', '내 말'];
   const GAP = [1, 3, 7, 14, 30], NEED = 3, MAKE = 10, TALK = 10, SEC = 6;
@@ -19,21 +19,22 @@
   const btn = (id, t, main) => `<button class="btn ${main ? 'primary ' : ''}big" id="${id}">${t}</button>`;
   const why = (t, h) => `<div class="why"><b>${h || '왜?'}</b>${esc(t)}</div>`;
   const sayRow = en => `<div class="actions"><div class="en grow">${esc(en)}</div><button class="btn" id="wSpk" aria-label="듣기">🔊</button></div>`;
-  const HOW = { neg: '아니라고', pos: '그렇다고', ask: '물어보기' };
+  const HOW = { neg: '아니라고', pos: '그렇다고', ask: '물어보기', wh: '콕 집어 묻기' };
   const card = it => `<div class="wcard"><span class="who"><i>누가</i><b>${esc(it.who)}</b></span><span class="do"><i>내용</i><b>${esc(it.what)}</b></span><span class="${it.mode}"><i>어떻게</i><b>${HOW[it.mode]}</b></span></div>`;
-  // 앞 단원 규칙을 어겼으면 '1과 규칙 2' 처럼 부른다
-  const label = (rule, mode) => (L.from[mode] !== LESSONS.indexOf(L) + 1 ? L.from[mode] + '과 ' : '') + '규칙 ' + rule;
+  // 앞 단원 규칙을 어겼으면 '2과 규칙 2' 처럼 부른다
+  const label = (rule, mode) => (mode !== L.mode ? LESSONS.findIndex(l => l.mode === mode) + 1 + '과 ' : '') + '규칙 ' + rule;
   const words = it => cur.words ? `<div class="bp bsub">${esc(it.whoEn)} · ${esc(it.whatEn)}</div>` : '<button class="link" id="wWords">영어 낱말 보기</button>';
   const rulesBox = l => `<div class="wrules">${(l || L).rules.map((r, i) => `<div><b>${i + 1}</b><span>${esc(r[0])}<i>${esc(r[1])}</i></span></div>`).join('')}</div>`;
 
+  const group = i => GROUPS[i] ? `<div class="ugroup">${GROUPS[i]}</div>` : '';
   const due = l => { const r = db[l.id]; return !!(r && r.due && r.due <= day()); };
   function home() {
     stop(); cur = null;
     const st = l => { const r = db[l.id]; return !r ? '시작' : r.open > 4 ? (due(l) ? '오늘 복습' : '끝냄') : STAGE[r.open] + ' 단계'; };
-    el.innerHTML = `<div class="bdhead"><h2>작문</h2><p>문법 규칙을 익혀서, 아는 단어로 바로 문장을 만드는 곳</p></div>
+    el.innerHTML = `<div class="bdhead"><h2>작문</h2><p>규칙을 익혀서 아는 단어로 바로 문장 만들기</p></div>
       ${LESSONS.map((l, i) => due(l) ? `<div class="card bcard"><div class="bp"><b>${esc(l.title)}</b> 규칙이 아직 바로 나오는지 볼 때예요.</div><button class="btn primary big" data-rev="${i}">복습하기</button></div>` : '').join('')}
-      <div class="units">${LESSONS.map((l, i) => `<button class="unit" data-l="${i}"><span class="no">${i + 1}</span><span class="ut"><b>${esc(l.title)}</b><i>${esc(l.goal)}</i></span><span class="us">${st(l)}</span></button>`).join('')}
-      ${NEXT.map(([t, g], i) => `<button class="unit" disabled><span class="no">${LESSONS.length + i + 1}</span><span class="ut"><b>${esc(t)}</b><i>${esc(g)}</i></span><span class="us">준비 중</span></button>`).join('')}</div>
+      <div class="units">${LESSONS.map((l, i) => `${group(i)}<button class="unit" data-l="${i}"><span class="no">${i + 1}</span><span class="ut"><b>${esc(l.title)}</b><i>${esc(l.goal)}</i></span><span class="us">${st(l)}</span></button>`).join('')}
+      ${NEXT.map(([t, g], i) => `${group(LESSONS.length + i)}<button class="unit" disabled><span class="no">${LESSONS.length + i + 1}</span><span class="ut"><b>${esc(t)}</b><i>${esc(g)}</i></span><span class="us">준비 중</span></button>`).join('')}</div>
       ${LESSONS.some(l => db[l.id] && db[l.id].mine.length) ? btn('wNote', '내 규칙 노트') : ''}`;
     el.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { L = LESSONS[+b.dataset.l]; enter(Math.min(rec().open, 4)); });
     el.querySelectorAll('[data-rev]').forEach(b => b.onclick = () => { L = LESSONS[+b.dataset.rev]; enter(3); cur.review = true; cur.goal = 6; render(); });
@@ -65,7 +66,7 @@
     if (cur.stage === 1) { const left = [1, 2, 3].filter(r => cur.run[r - 1] < NEED); cur.it = draw(left[Math.floor(Math.random() * left.length)] || 1, L.mode, cur.used); cur.opts = shuffle([cur.it.en, ...shuffle(cur.it.wrong.filter(w => !w.soft)).slice(0, 2).map(w => w.en)]); return; }
     // 막혔던 문장은 두 문장 뒤에 다시. 세 번에 한 번은 앞에서 배운 말(그렇다고·아니라고)이 섞여서 진짜로 골라야 한다.
     if (cur.again.length && (cur.again[0].at <= cur.hist.length || cur.n + cur.again.length >= cur.goal)) { cur.it = cur.again.shift().it; return; }
-    const i = cur.hist.length; cur.it = draw(shuffle([1, 2, 3, 3])[0], i % 3 !== 2 ? L.mode : shuffle(L.old)[0], cur.used);
+    const i = cur.hist.length; cur.it = draw(shuffle([1, 2, 3, 3])[0], i % 3 !== 2 || !L.old.length ? L.mode : shuffle(L.old)[0], cur.used);
   }
   function done(ok, it) {
     cur.hist.unshift([ok, it.en]);
@@ -117,7 +118,7 @@
       return `<div class="stat">${m.length + 1} / ${need} 문장</div><h3 class="bh">${cur.review ? '이 규칙으로 하고 싶은 말을 하나 하세요' : esc(L.own[m.length])}</h3>
         <p class="bp bsub">정해진 답은 없어요. 머릿속으로 먼저 말해 보고 쓰세요. 아는 단어만 써도 돼요.</p>
         <textarea id="wIn" rows="3" lang="en" autocapitalize="sentences" autocomplete="off" spellcheck="false" placeholder="영어로 내 얘기">${esc(cur.st.text || '')}</textarea>
-        ${g ? g.map(b => why(b.msg + (cur.st.open && b.fix ? ' → ' + b.fix : ''), b.rule ? label(b.rule, b.kind === 'ask' ? 'ask' : 'neg') : '잠깐')).join('') : ''}
+        ${g ? g.map(b => why(b.msg + (cur.st.open && b.fix ? ' → ' + b.fix : ''), b.rule ? label(b.rule, b.kind) : '잠깐')).join('') : ''}
         <div class="actions">${g && g.some(b => b.fix) && !cur.st.open ? btn('wOpenA', '고친 모양 보기') : ''}${btn('wChk', g ? '다시 확인' : '확인하고 넣기', 1)}</div>`; },
   ];
   const typed = () => { cur.st.text = $('#wIn').value.trim(); return cur.st.text; };
