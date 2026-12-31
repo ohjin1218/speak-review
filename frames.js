@@ -129,6 +129,7 @@
         rest = [FROM.pp[a]].concat(w.slice(1)).join(' '); form = 'base'; break;
       }
       if (/^(need|want|hope|have|aim) to /.test(rest)) { from = from || (a === 'need' || a === 'have' ? 'must' : ''); rest = w.slice(2).join(' '); continue; }
+      if (/^think of \w+ing\b/.test(rest) && FROM.ing[w[2]]) { rest = [FROM.ing[w[2]]].concat(w.slice(3)).join(' '); continue; }   // 할까 생각 중 → 그 동작
       if (/^be able to /.test(rest)) { rest = w.slice(3).join(' '); continue; }
       break;
     }
@@ -157,11 +158,14 @@
     might: 'might = ~할 수도 있다 (확실하지 않을 때)',
     thinkNot: "I don't think + 할 거다 = ~지 않을 것 같다 (not은 think 쪽에)",
     hopeDo: 'I hope + 문장 = ~하면 좋겠다',
+    ask: 'Do ~ have to = 꼭 ~해야 해요? 물을 때는 앞에 Do / Does',
+    free: "don't have to = ~ 안 해도 된다 (하지 말라는 뜻이 아님)",
+    was: 'was / were going to = ~하려고 했다 (결국 못 했거나 바뀜)',
+    wont: "be not going to = ~ 안 할 거다. 내 뜻을 분명히 말할 때",
     hopeNot: "I hope ~ don't = ~ 안 하면 좋겠다",
   };
   /** 지금 문장을 바꾼 목록: [{ cue, en, tell, who }] */
-  function make(en) {
-    const p = parse(en); if (!p) return [];
+  function forms(p) {
     const low = String(p.s).toLowerCase(), pro = PRO[low];
     const S = pro ? pro[0] : /^((The|My|Our|Your|His|Her|Their|A|An) |(Business|Sales|Coffee|Work)$)/.test(p.s) ? p.s.charAt(0).toLowerCase() + p.s.slice(1) : p.s;
     const pl = !pro && PLURAL.test(p.s) && !/(news|starbucks)$/i.test(p.s);
@@ -175,10 +179,20 @@
       hope: ['~할 수 있으면 좋겠어요', `I hope ${S} can ${p.vp}.`],
       might: ['~할 수도 있어요', `${cap(S)} might ${p.vp}.`],
       thinkNot: ['~지 않을 것 같아요', `I don't think ${be} going to ${any(p.vp)}.`],
+      ask: ['꼭 ~해야 해요? (묻기)', `${have === 'has' ? 'Does' : 'Do'} ${S} have to ${p.vp}?`],
+      free: ['~ 안 해도 돼요', `${cap(S)} ${have === 'has' ? "doesn't" : "don't"} have to ${any(p.vp)}.`],
+      was: ['~하려고 했어요', `${cap(S)} ${low === 'i' || have === 'has' ? 'was' : 'were'} going to ${p.vp}.`],
+      wont: ['~ 안 할 거예요', `${low === 'i' ? "I'm not" : S === low && pro ? cap(be) + ' not' : cap(be) + ' not'} going to ${any(p.vp)}.`],
       hopeDo: ['~하면 좋겠어요', `I hope ${S} ${have === 'has' ? s3(p.v) + p.vp.slice(p.v.length) : p.vp}.`],
       hopeNot: ['~ 안 하면 좋겠어요', p.v === 'be' ? `I hope ${low === 'i' ? "I'm not" : S + (have === 'has' ? " isn't" : " aren't")}${any(p.vp.slice(2))}.`
         : `I hope ${S} ${have === 'has' ? "doesn't" : "don't"} ${any(p.vp)}.`],
     };
+    return { F, pro };
+  }
+  const asBe = (p, c) => p.v === 'be' ? c.replace('~할', '~일').replace('~지 않을', '~이 아닐').replace('~ 안 하면', '~이 아니면') : c;
+  function make(en) {
+    const p = parse(en); if (!p) return [];
+    const { F, pro } = forms(p);
     let keys = { ugly: ['think', 'might', 'hopeNot'], lucky: ['think', 'might', 'hopeDo'], state: ['think', 'might', 'thinkNot'], act: ['must', 'think', 'cant', 'should', 'hope'] }[p.kind];
     if (NOT_YET.test(p.vp)) keys = keys.filter(k => k !== 'should');
     if (p.from === 'must') keys = keys.filter(k => k !== 'must');
@@ -187,9 +201,72 @@
     const who = /^(imp|lets|why|can|q|will)$/.test(p.from) && pro ? cap(pro[0]) : '';
     const same = x => x.toLowerCase().replace(/[^a-z0-9]/g, '');
     keys = keys.filter(k => same(F[k][1]) !== same(en));
-    return keys.slice(0, 4).map(k => ({ cue: p.v === 'be' ? F[k][0].replace('~할', '~일').replace('~지 않을', '~이 아닐').replace('~ 안 하면', '~이 아니면') : F[k][0], en: F[k][1], tell: TELL[k], who }));
+    return keys.slice(0, 4).map(k => ({ key: k, cue: asBe(p, F[k][0]), en: F[k][1], tell: TELL[k], who }));
   }
-  const API = { parse, make };
+
+  // ── 늘리기: 틀을 바꾼 문장 뒤와 앞에 말을 하나씩 붙인다 ──
+  const HAS = { i: 'have', you: 'have', we: 'have', they: 'have', he: 'has', she: 'has' };
+  const TAIL = {
+    think: s => [['시간 되면', ` if ${PRO[s][0]} ${HAS[s]} time`, 'if + 문장 = ~하면. 조건은 뒤에 붙이면 돼요'], ['근데 확실하진 않아요', `, but I'm not sure`, ', but ~ = 근데 ~. 단정하기 부담스러울 때']],
+    cant: s => [['너무 바빠서', ` because ${PRO[s][1]} too busy`, 'because + 문장 = ~해서, ~라서. 이유는 뒤에']],
+    should: () => [['근데 안 했어요', s => `, but ${s} didn't`, "didn't 하나면 앞의 동작을 다시 안 말해도 돼요"]],
+    must: () => [['가능한 한 빨리', ` as soon as possible`, 'as soon as possible = 가능한 한 빨리. 말로는 as soon as you can 도 써요']],
+    was: () => [['근데 마음이 바뀌었어요', s => `, but ${s} changed ${MY[s.toLowerCase()]} mind${/^(we|they)$/.test(s) ? 's' : ''}`, 'change my mind = 마음이 바뀌다']],
+    might: () => [['그러니까 미리 준비해요', `, so let's be prepared`, ', so ~ = 그래서 ~, 그러니까 ~']],
+  };
+  const MY = { i: 'my', you: 'your', we: 'our', they: 'their', he: 'his', she: 'her' };
+  const HEAD = { cant: ['아쉽지만', 'Unfortunately, ', '문장 맨 앞에 한 마디 얹기 = 말투가 부드러워져요'], should: ['솔직히', 'Honestly, ', '문장 맨 앞에 한 마디 얹기 = 말할 시간도 벌어요'] };
+  const LONG = /\b(if|when|because|before|after|once|while|so|until|but|unless|busy|time|hours?|today)\b/i;
+  // 시간이 없어서 못 하거나 마음이 바뀌는 일이 아닌 것
+  const NOEFFORT = /^(turn off|take (my|his|her|your) \w+ off|call it|interrupt|avoid|stay|work (in|here|overtime|tirelessly)|cancel|postpone|lose|catch (that|what|your)|get (what|your|the \w+ to|over|today|this|engaged|married|down|behind|rid|along|by|the hang|off)|take (in|it|this|on|after)|switch|leave|join|move|start|make (up|it|out|quite|something)|spend|run|come|let|think|call me|ping|keep|see|live|be|have|break|rest|build)\b/i;
+  const dot = x => x.replace(/[.?]$/, '');
+  const lowerI = x => /^I\b/.test(x) ? x : x.charAt(0).toLowerCase() + x.slice(1);
+  function tailsOf(p, key) {
+    const s = String(p.s).toLowerCase();
+    if (!PRO[s] || !TAIL[key] || LONG.test(p.vp) || p.vp.split(' ').length > 8) return [];
+    if (p.kind === 'ugly' ? key !== 'might' : p.kind !== 'act' || key === 'might') return [];
+    if (key === 'must' && (NOEFFORT.test(p.vp) || /\b(every|twice|once|at|by|this \w+|tomorrow|soon|later|next|to use|\w+day|together|again|early|overtime|not|slow|easy)\b/i.test(p.vp))) return [];
+    if (NOEFFORT.test(p.vp) && /^(think|cant|was)$/.test(key)) return key === 'think' ? TAIL.think(s).slice(1).map(([ko, tail, tell]) => ({ ko, tail, tell })) : [];
+    if (s === 'you' && /^(think|cant|was)$/.test(key) || key === 'might' && s !== 'we') return [];
+    return TAIL[key](s).map(([ko, t, tell]) => ({ ko, tail: typeof t === 'function' ? t(PRO[s][0]) : t, tell }));
+  }
+  /** 늘리기 목록: [{ prev, cue, en, tell, name }] — prev 에 cue 를 붙이면 en */
+  function grow(en) {
+    const p = parse(en); if (!p) return [];
+    const { F } = forms(p), out = [];
+    for (const key of ['must', 'think', 'cant', 'should', 'might']) {
+      if (key === 'should' && NOT_YET.test(p.vp)) continue;
+      if (key === 'cant' && /\b(some|too)\b/.test(p.vp)) continue;
+      const ts = tailsOf(p, key); if (!ts.length) continue;
+      if (key === 'must' && String(p.s).toLowerCase() !== 'you') continue;
+      let cur = F[key][1];
+      for (const t of ts) { const nx = dot(cur) + t.tail + '.'; out.push({ prev: cur, cue: t.ko, en: nx, tell: t.tell }); cur = nx; }
+      if (HEAD[key]) { const h = HEAD[key]; out.push({ prev: cur, cue: h[0], front: true, en: h[1] + lowerI(cur), tell: h[2] }); }
+    }
+    return out.slice(0, 5);
+  }
+
+  // ── 즉석 말하기: 한 문장을 틀·주어·덧붙임을 섞어 매번 다르게 낸다 ──
+  const ANYPRO = /\b(i|me|my|myself|mine|you|your|yourself|we|us|our|ourselves|he|him|his|she|her|they|them|their|each other|together)\b/i;
+  const WHO = { i: 'I (나)', you: 'You (상대방)', we: 'We (우리)', they: 'They (그 사람들)', he: 'He (그)', she: 'She (그녀)' };
+  function drill(en, rnd) {
+    rnd = rnd || Math.random;
+    const p0 = parse(en); if (!p0) return null;
+    const pick = a => a[Math.floor(rnd() * a.length)];
+    let p = p0; const s0 = String(p0.s).toLowerCase();
+    const free = PRO[s0] && p0.kind === 'act' && !ANYPRO.test(p0.vp);
+    if (free && rnd() < .5) p = Object.assign({}, p0, { s: pick(['i', 'we', 'they', 'he', 'she'].filter(x => x !== s0)) });
+    let keys = { ugly: ['think', 'might', 'hopeNot'], lucky: ['think', 'might', 'hopeDo'], state: ['think', 'might', 'thinkNot'], act: ['must', 'think', 'cant', 'should', 'hope', 'ask', 'free', 'was', 'wont'] }[p.kind];
+    if (String(p.s).toLowerCase() === 'you') keys = keys.filter(k => !/^(was|wont)$/.test(k));
+    if (NOT_YET.test(p.vp)) keys = keys.filter(k => k !== 'should' && k !== 'was');
+    if (/\b(some|too)\b/.test(p.vp)) keys = keys.filter(k => k !== 'cant');
+    const { F } = forms(p), same = x => x.toLowerCase().replace(/[^a-z0-9]/g, '');
+    keys = keys.filter(k => same(F[k][1]) !== same(en)); if (!keys.length) return null;
+    const k = pick(keys), ts = tailsOf(p, k), t = ts.length && rnd() < .5 ? pick(ts) : null;
+    return { key: k, cue: asBe(p, F[k][0]), plus: t ? t.ko : '', who: PRO[String(p.s).toLowerCase()] && (p !== p0 || /^(imp|lets|why|can|q|will)$/.test(p0.from)) ? WHO[String(p.s).toLowerCase()] : '',
+      en: t ? dot(F[k][1]) + t.tail + '.' : F[k][1], tell: TELL[k] };
+  }
+  const API = { parse, make, grow, drill };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else root.Frames = API;
 })(typeof window !== 'undefined' ? window : globalThis);

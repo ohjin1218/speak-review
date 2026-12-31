@@ -31,7 +31,34 @@ test('틀 바꾸기: 저장 문장 전체에서 깨진 영어가 없다', () => 
   });
   assert.ok(n > 900, String(n));
 });
-test('원리: off·out·over·up 구동사는 빠짐없이 나오고, 업무 회화에는 안 나온다', () => {
-  assert.deepEqual(SEED.filter(s => s.deck === '구동사' && /\b(off|out|over|up)\b/i.test(s.en) && !/made away/.test(s.en) && !P.of(s)).map(s => s.en), []);
-  assert.equal(P.of({ deck: '업무 회화', en: 'I want to take a week off.' }), '');
+test('원리: 구동사는 빠짐없이 나온다', () => {
+  assert.deepEqual(SEED.filter(s => s.deck === '구동사' && !P.of(s)).map(s => s.en), []);
+  assert.match(P.of({ deck: '업무 회화', en: "I'll loop you in later." }), /^in = /);
+  assert.equal(P.of({ deck: '업무 회화', en: "What's your take on it?" }), '');
+});
+
+test('늘리기: 앞 답에 말을 하나씩 붙인다', () => {
+  const g = F.grow('I have to do the laundry.');
+  assert.ok(g.length >= 4);
+  g.forEach(x => assert.ok(x.en.length > x.prev.length && x.cue && x.tell));
+  assert.ok(g.some(x => x.en === "I should've done the laundry, but I didn't."));
+  assert.ok(F.grow('You should avoid alcohol.').every(x => !/time|busy/.test(x.en)));
+});
+test('즉석 말하기: 저장 문장 전체를 여러 번 내도 깨진 영어가 없고, 매번 달라진다', () => {
+  const kinds = new Set();
+  for (let k = 0; k < 6; k++) SEED.forEach(s => {
+    const d = F.drill(s.en); if (!d) return;
+    kinds.add(d.key);
+    assert.ok(!/undefined|n't be |be been|\bi (is|are|has)\b|I is|to to |  |\.\,|\b(he|she) (have|don't|were)\b|\b(they|we) (has|was|doesn't)\b/i.test(d.en.replace(/^Does (he|she)/, '').replace(/\band I\b/, 'and')), d.en);
+    assert.ok(/^[A-Z].*[.?]$/.test(d.en) && d.cue && d.tell, d.en);
+  });
+  assert.ok(kinds.size >= 12, [...kinds].join());
+});
+test('비슷한 말·같은 원리: 자료가 빠짐없고 원리 낱말마다 이어진다', () => {
+  const M = require('../more.js');
+  M.PAIRS.forEach(p => { assert.ok(SEED.some(s => p.re.test(s.en)), p.a[1]); [...p.a, ...p.b, p.tell].forEach(x => assert.ok(x)); });
+  const cores = new Set(SEED.map(P.core).filter(Boolean));
+  cores.forEach(c => assert.ok(M.family(c).length, c));
+  const saved = new Set(SEED.map(s => s.en.toLowerCase()));
+  Object.values(M.FAMILY).flat().forEach(f => assert.ok(!saved.has(f[2].toLowerCase()), f[2]));
 });

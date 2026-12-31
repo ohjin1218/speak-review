@@ -1,4 +1,4 @@
-/* 구동사 '원리 한 줄' — 정답을 본 뒤 아래에 작게 보여 준다. (시험판: off · out · over · up)
+/* 구동사 '원리 한 줄' — 정답을 본 뒤 아래에 작게 보여 준다. 
    외우기 쉽게 잡은 그림이지 어원 설명이 아니다. 위에서부터 먼저 맞는 규칙을 쓴다.
    뜻이 여러 개인 표현은 뜻마다 규칙을 따로 둔다. 새 문장이 안 맞으면 아무것도 안 보인다. */
 (function (root) {
@@ -52,14 +52,121 @@
     [/\bbreak up\b/i, 'break up = 조각나다 → 사이가 갈라지다 = 헤어지다'],
     [/\bpicked\b.*\bup from\b.*\blibrary\b|\bpicked up the students\b/i, 'up = 위로 → 차에 올려 태우다 = 데려오다'],
     [/\bpicked up\b/i, 'up = 위로 → 집어 올리다 = 줍다'],
+    // ── down = 아래로 · 바닥까지 ──
+    [/\bget down to\b/i, 'down = 아래로 → 일 앞에 내려앉다 = 본격적으로 시작하다. to 뒤에는 명사나 -ing'],
+    [/\b(get|getting) (you|me) down\b/i, 'down = 아래로 → 기분을 끌어내리다 = 우울하게 하다'],
+    [/\b(get|got) .*\bdown\b|\btake down (everyone|the (address|email))/i, 'down = 아래로 → 말을 종이 위로 내려놓다 = 받아 적다'],
+    [/\btook down\b/i, 'down = 아래로 → 서 있는 것을 끌어내리다 = 허물다'],
+    [/\bbreak (it )?down\b/i, 'break down = 잘게 부수다 → 덩어리를 조각내다 = 나눠서 설명하다'],
+    [/\b(car|laptop)\b.*\bbroke down\b/i, 'down = 아래로 → 기계가 주저앉다 = 고장 나다'],
+    [/\bbroke down\b/i, 'down = 아래로 → 마음이 주저앉다 = 울음을 터뜨리다, 무너지다'],
+    [/\blet down\b/i, 'down = 아래로 → 기대를 떨어뜨리다 = 실망시키다'],
+    // ── through = 통과 ──
+    [/\bget through to\b|\bcouldn't get through\b/i, 'through = 통과 → 전화가 저쪽까지 뚫고 가다 = 연결되다'],
+    [/\b(get|got) through\b.*\b(list|emails)\b/i, 'through = 통과 → 쌓인 일을 끝까지 뚫고 나가다 = 다 처리하다'],
+    [/\bget through\b/i, 'through = 통과 → 힘든 시간을 뚫고 나가다 = 버티다, 이겨 내다'],
+    [/\b(take|took) .*\bthrough\b/i, 'through = 통과 → 처음부터 끝까지 데리고 지나가다 = 차근차근 설명하다'],
+    // ── by · behind · at · along ──
+    [/\bget by\b/i, 'by = 옆을 지나 → 걸리지 않고 지나가다 = 그럭저럭 해 나가다'],
+    [/\bgetting behind\b/i, 'behind = 뒤에 → 남보다, 날짜보다 뒤에 있다 = 밀리다, 뒤처지다'],
+    [/\b(get|got) behind\b/i, 'behind = 뒤에 → 뒤에 서서 받쳐 주다 = 지지하다'],
+    [/\bgetting at\b/i, 'at = 콕 집은 점 → 그 점에 다가가다 = ~를 말하려는 것이다'],
+    [/\bget along\b/i, 'along = 나란히 → 옆에서 같이 가다 = 사이좋게 지내다'],
+    // ── in = 안으로 ──
+    [/\btaken in\b/i, 'in = 안으로 → 꾐 안으로 끌려 들어가다 = 속다'],
+    [/\btake in the sights\b/i, 'in = 안으로 → 풍경을 눈 안에 담다 = 구경하다'],
+    [/\btake in\b/i, 'in = 안으로 → 머릿속에 들이다 = 이해하다, 받아들이다'],
+    [/\btook me in\b/i, 'in = 안으로 → 사람을 집 안에 들이다 = 머물게 해 주다'],
+    // ── away · after · across · apart · back · into ──
+    [/\bmake away with\b/i, 'away = 멀리 → 멀리 치워 버리다 = 없애다, 처치하다. 흔히 쓰는 말은 get rid of'],
+    [/\bmade away with\b/i, 'away = 멀리 → 손에 쥔 채(with) 멀리 가다 = 훔쳐 달아나다'],
+    [/\bmade away\b/i, 'away = 멀리 → 멀리 가 버리다 = 도망가다. 흔히 쓰는 말은 got away'],
+    [/\btakes? after\b/i, 'after = 뒤따라 → 앞사람의 모습을 뒤따라 가지다 = 닮다'],
+    [/\b(come|comes|came) across as\b/i, 'across = 가로질러 → 내 모습이 상대에게 건너가다 = ~한 인상을 주다'],
+    [/\b(come|came) across\b/i, 'across = 가로질러 → 지나가다 길이 겹치다 = 우연히 발견하다'],
+    [/\b(take|took) .*\bapart\b.*\bmicrowave|\bmicrowave apart\b/i, 'apart = 따로따로 → 조각조각 떼어 놓다 = 분해하다'],
+    [/\b(take|took) .*\bapart\b/i, 'apart = 따로따로 → 상대를 조각내 버리다 = 완전히 이기다'],
+    [/\b(get|got) back to (packing|planning|class)\b/i, 'back = 되돌아 → 하던 것으로 돌아가다 = 다시 하다'],
+    [/\bget back to\b/i, 'back = 되돌아 → 답을 들고 그 사람에게 돌아가다 = 나중에 답을 주다'],
+    [/\bran into\b/i, 'into = 안으로 → 가다가 쿵 부딪히다 = 우연히 마주치다'],
+    // ── on = 붙음 · to = 닿는 곳 ──
+    [/\bworking on\b/i, 'on = 붙음 → 그 일에 달라붙어 있다 = ~를 하는 중이다, 나아지게 애쓰다'],
+    [/\btook on (a|my) (new look|scary look|worried tone)\b/i, 'on = 붙음 → 새 모습이 겉에 붙다 = (모습·분위기를) 띠다'],
+    [/\btook on (my brother|the teachers)\b/i, 'on = 붙음 → 상대에게 달라붙다 = 겨루다'],
+    [/\btook on\b/i, 'on = 붙음 → 사람을 우리 쪽에 붙이다 = 채용하다'],
+    [/\btake on\b/i, 'on = 붙음 → 짐을 내 몸에 얹다 = 떠맡다'],
+    [/\btook to\b.*(\w+ing)\b/i, 'to = 닿는 곳 → 그쪽으로 마음과 몸이 가다 = ~하는 버릇이 들다'],
+    [/\btook to\b/i, 'to = 닿는 곳 → 마음이 그 사람에게 가 닿다 = 좋아하게 되다'],
+    // ── 한 덩어리로 외울 것 ──
+    [/\bmake too much of\b/i, 'make A of B = B로 A를 만들다 → 별일 아닌 것으로 큰일을 만들다 = 너무 신경 쓰다'],
+    [/\bmake of\b/i, 'make A of B = B로 A를 만들다 → 그걸 보고 어떤 생각을 만드나 = 어떻게 생각하다'],
+    [/\bmake something of\b/i, 'make A of B = B로 A를 만들다 → 내 인생으로 뭔가를 만들다 = 성공하다'],
+    [/\bget rid of\b/i, 'rid = 없어진 상태 → 없어진 상태로 만들다 = 버리다, 없애다'],
+  ];
+  // 업무 회화에 자주 나오는 덩어리 표현 (직접 추가한 문장에도 쓴다)
+  const WORK = [
+    [/\bcatch(ing)? up on\b|\bcaught up on\b/i, 'up = 끝까지 채움 → 밀린 만큼 따라잡다 = 밀린 것을 하다. on 뒤에 밀린 것'],
+    [/\bcatch up\b/i, 'up = 끝까지 채움 → 못 본 사이를 따라잡다 = 밀린 얘기를 나누다'],
+    [/\bup to speed\b/i, 'up to = ~까지 위로 → 남들 속도까지 끌어올리다 = 최신 상황을 알려 주다'],
+    [/\bfollow(ed|ing)? up\b/i, 'up = 끝까지 → 끝까지 뒤따라가다 = 그 뒤 상황을 챙기다'],
+    [/\bwrap(ping)? up\b/i, 'up = 끝까지 → 끝까지 싸서 덮다 = 마무리하다'],
+    [/\bcom(e|ing) up with\b/i, 'up = 위로 → 머릿속에서 길어 올리다 = (생각을) 떠올리다'],
+    [/\b(came|come) up\b/i, 'up = 위로 → 갑자기 수면 위로 올라오다 = 일이 생기다'],
+    [/\bsync(ing)? up\b/i, 'up = 끝까지 → 서로 끝까지 맞추다 = 진행 상황을 맞춰 보다'],
+    [/\b(write|wrote) up\b/i, 'up = 끝까지 → 끝까지 써서 완성하다 = 문서로 작성하다'],
+    [/\bpick(ing)? up my\b|\bpick(ing)? up some\b/i, 'up = 위로 → 집어 들고 오다 = 찾아오다, 사 오다'],
+    [/\bstay(ed|ing)? up\b/i, 'up = 위로 → 눕지 않고 서 있다 = 안 자고 깨어 있다'],
+    [/\bclean up\b/i, 'up = 끝까지 → 끝까지 깨끗이 하다 = 싹 치우다'],
+    [/\b(use|used|using) up\b/i, 'up = 끝까지 → 바닥날 때까지 쓰다 = 다 써 버리다'],
+    [/\b(run|ran|running) into\b/i, 'into = 안으로 → 가다가 쿵 부딪히다 = 문제를 만나다'],
+    [/\blook into\b/i, 'into = 안으로 → 속까지 들여다보다 = 자세히 알아보다'],
+    [/\bbreak into\b/i, 'into = 안으로 → 벽을 깨고 안으로 들어가다 = 새 분야에 진출하다'],
+    [/\bgot (you )?into\b/i, 'into = 안으로 → 그 세계 안으로 들어가다 = 시작하게 되다, 빠져들다'],
+    [/\bmove in with\b/i, 'in = 안으로 → 짐을 안으로 들이다 = 들어가 같이 살다'],
+    [/\bsqueeze .*\bin\b/i, 'in = 안으로 → 빈틈 안으로 짜서 넣다 = 겨우 시간을 내다'],
+    [/\bfill .*\bin on\b/i, 'in = 안으로 → 빈칸을 채워 넣다 = 모르는 부분을 알려 주다'],
+    [/\bpencil in\b/i, 'in = 안으로 → 연필로 적어 넣다 = 일단 잠정으로 잡아 두다'],
+    [/\bjump(ed)? in\b/i, 'in = 안으로 → 대화 안으로 뛰어들다 = 끼어들다'],
+    [/\bchecking in\b/i, 'in = 안으로 → 안을 한번 들여다보다 = 잘되는지 확인하다'],
+    [/\bloop(ed)? .*\bin\b/i, 'in = 안으로 → 고리 안에 넣다 = 소식을 같이 받게 하다'],
+    [/\bwalk .*\bthrough\b/i, 'through = 통과 → 처음부터 끝까지 같이 걸어가다 = 차근차근 설명하다'],
+    [/\breach(ed)? out\b/i, 'out = 밖으로 → 손을 밖으로 뻗다 = 먼저 연락하다'],
+    [/\bhelp(ed)? .*\bout\b/i, 'out = 밖으로 → 곤란한 데서 꺼내 주다 = 도와주다'],
+    [/\b(run|running|ran) out of\b/i, 'out = 밖으로 → 다 빠져나가다 = 떨어지다, 바닥나다'],
+    [/\biron out\b/i, 'out = 밖으로 → 다리미로 주름을 빼내다 = 의견 차이를 풀다'],
+    [/\bblocked out\b/i, 'out = 밖으로 → 달력에서 따로 떼어 막아 두다 = 시간을 비워 두다'],
+    [/\blaid off\b/i, 'off = 떨어짐 → 회사에서 떨어져 나오다 = 정리해고되다'],
+    [/\boff (your|my|his|her) plate\b/i, 'off = 떨어짐 → 내 접시에서 덜어 내다 = 일을 덜어 주다'],
+    [/\btake .*\boff\b|\btime off\b/i, 'off = 떨어짐 → 그 시간을 일에서 떼어 내다 = 쉬다'],
+    [/\bdrop(ped)? off\b/i, 'off = 떨어짐 → 가는 길에 떼어 놓다 = 내려 주다, 맡기다'],
+    [/\bjump off\b/i, 'off = 떨어짐 → 통화에서 떨어져 나오다 = 먼저 나가다'],
+    [/\brun(ning)? over\b/i, 'over = 넘어서 → 정한 시간을 넘어가다 = 길어지다'],
+    [/\bget(ting)? over\b/i, 'over = 넘어서 → 아픈 것을 넘어가다 = 낫다'],
+    [/\b(go|look|went) over\b/i, 'over = 넘어서 → 위에서부터 죽 훑어 넘기다 = 검토하다'],
+    [/\bhand over\b/i, 'over = 넘어서 → 손에서 저쪽으로 넘기다 = 인계하다'],
+    [/\bpush .*\bback\b/i, 'back = 뒤로 → 날짜를 뒤로 밀다 = 미루다'],
+    [/\b(get|got) back to (you|me|him|her)\b/i, 'back = 되돌아 → 답을 들고 그 사람에게 돌아가다 = 나중에 답을 주다'],
+    [/\bcut down\b/i, 'down = 아래로 → 잘라서 낮추다 = 줄이다'],
+    [/\bcom(e|ing) down with\b/i, 'down = 아래로 → 병을 안고 드러눕다 = (감기 등에) 걸리다'],
+    [/\bmove on to\b/i, 'on = 계속 → 멈추지 않고 다음으로 가다 = 넘어가다'],
+    [/(?<!your )\bt(ake|ook) on\b/i, 'on = 붙음 → 짐을 내 몸에 얹다 = 맡다'],
+    [/\b(put|puts) .*\bon hold\b/i, 'on = 붙음 → 대기 상태에 붙여 두다 = 보류하다'],
+    [/(?<!your )\bwork(ing)? on\b/i, 'on = 붙음 → 그 일에 달라붙어 있다 = ~를 하는 중이다'],
+    [/\bswing by\b/i, 'by = 옆을 지나 → 지나는 길에 휙 가다 = 잠깐 들르다'],
+    [/\bbehind schedule\b/i, 'behind = 뒤에 → 일정보다 뒤에 있다 = 늦어지다'],
   ];
   function of(rec) {
-    if (!rec || rec.deck !== '구동사') return '';
+    if (!rec) return '';
     const en = String(rec.en).replace(/[’‘]/g, "'");
-    const hit = RULES.find(r => r[0].test(en));
+    const hit = (rec.deck === '구동사' ? RULES : WORK).find(r => r[0].test(en));
     return hit ? hit[1] : '';
   }
-  const API = { RULES, of };
+  // 원리의 중심 낱말 (off · out · up …). '같은 원리 다른 말'에서 쓴다
+  function core(rec) {
+    const m = of(rec).split(' = ')[0].match(/\b(off|out|over|up|down|through|by|behind|at|along|into|in|away|after|across|apart|back|on)\b/);
+    return m ? m[1] : '';
+  }
+  const API = { RULES, WORK, of, core };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else root.Principles = API;
 })(typeof window !== 'undefined' ? window : globalThis);

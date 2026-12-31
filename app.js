@@ -65,7 +65,7 @@
       r = { ids: b.ids, pos: 0, res: {}, base: b.base, total: b.total };
     }
     rounds[key] = r; saveRounds();
-    card = null;
+    card = null; drill = null;
     return r;
   }
   function curRound() {
@@ -123,7 +123,9 @@
     let chips = '';
     if (settings.tab === 'review') {
       chips = Logic.FILTERS.map(f => `<button data-filter="${f.key}" aria-pressed="${f.key === settings.filter}">${f.label}<span class="n">${all().filter(f.test).length}</span></button>`).join('');
-    } else if (settings.tab !== 'today') {
+    } else if (settings.tab === 'today') {
+      chips = `<button data-drill="1" aria-pressed="${!!drill}">즉석 말하기</button>`;
+    } else {
       const deck = settings.tab, cur = curSub();
       const list = ['전체'].concat(subsOf(deck));
       chips = list.map(s => `<button data-sub="${esc(s)}" aria-pressed="${s === cur}">${esc(s)}<span class="n">${s === '전체' ? counts[deck] : all().filter(r => r.deck === deck && r.sub === s).length}</span></button>`).join('');
@@ -133,6 +135,7 @@
     $('#shuffle').checked = settings.shuffle;
     $('#shuffle').parentElement.hidden = settings.tab === 'today';
     $('#roundLen').value = String(settings.len);
+    $('#roundLen').hidden = false;
 
     const r = curRound();
     const n = r.ids.length;
@@ -144,7 +147,9 @@
     // 처음부터: 오늘 탭이 아니고, 이 범위에서 한 문장이라도 지나갔을 때만 보인다
     $('#restart').hidden = settings.tab === 'today' || !n || (r.base + pos === 0);
 
-    if (!n) renderEmpty();
+    if (drill && drill.place !== drillPlace()) drill = null;
+    if (drill) renderDrill();
+    else if (!n) renderEmpty();
     else if (pos >= n) renderDone(r);
     else if (settings.mode === 'speak') renderSpeak(recs.get(r.ids[pos]));
     else renderType(recs.get(r.ids[pos]));
@@ -163,13 +168,17 @@
     const done = Object.keys(r.res).length;
     const right = Object.values(r.res).filter(Boolean).length;
     const nextN = settings.tab === 'today' ? (settings.len || 20) : settings.len;
+    const list = r.ids.map(id => recs.get(id)).filter(Boolean);
+    const offer = !r.drilled && list.some(x => Frames.make(x.en).length);
     $('#card').className = 'card done';
     $('#card').innerHTML = `
       <div class="stat">한 바퀴 끝</div>
       <div class="score">${right}<small> / ${done} 맞힘</small></div>
-      <button class="btn primary big" id="nextRound" style="flex:0 0 auto;min-width:200px">${nextN ? `다음 ${nextN}개` : '다시 시작'} <kbd>Enter</kbd></button>`;
+      ${offer ? '<button class="btn primary big" id="goDrill" style="flex:0 0 auto;min-width:200px">방금 문장으로 즉석 말하기 <kbd>Enter</kbd></button>' : ''}
+      <button class="btn ${offer ? '' : 'primary '}big" id="nextRound" style="flex:0 0 auto;min-width:200px">${nextN ? `다음 ${nextN}개` : '다시 시작'}${offer ? '' : ' <kbd>Enter</kbd>'}</button>`;
+    if (offer) $('#goDrill').onclick = () => startDrill(list, 'done');
     $('#nextRound').onclick = () => { newRound(); render(); };
-    $('#nextRound').focus();
+    $('#card .primary').focus();
   }
 
   // 지금 문장을 다시 볼 것에서 빼기/넣기 (채점 결과보다 나중에 적용)
@@ -193,45 +202,136 @@
     return t ? `<div class="why"><b>원리</b>${esc(t)}</div>` : '';
   }
 
-  // ── 틀 바꾸기: 지금 문장의 앞 틀만 바꿔 말해 본다. 카드 안에서만 하고 기록은 남기지 않는다 ──
-  function frameLink(rec) {
-    return Frames.make(rec.en).length ? '<button class="link go" id="tfGo">이 문장 틀 바꾸기</button>' : '';
+  // ── 말 만들기: 지금 문장을 재료로 새 말을 만들어 본다. 카드 안에서만 하고 기록은 남기지 않는다 ──
+  // 한 걸음 = { orig: [위에 작게 보일 줄], ask: 물음(html), sub: 도움말, en: 답, lab·tell: 풀이 }
+  const cueHtml = c => `<span class="cue">‘${esc(c)}’</span>`;
+  const famStep = f => ({ orig: [], ask: esc(f.ko), sub: `쓸 말: ${f.use}`, en: f.en, lab: '원리', tell: f.tell });
+  function workOf(rec) {
+    const out = [];
+    const fr = Frames.make(rec.en).map(f => ({ orig: [rec.ko, rec.en], ask: cueHtml(f.cue) + '로 바꾸면?', sub: f.who ? `주어는 ${f.who}` : '', en: f.en, lab: '틀', tell: f.tell }));
+    if (fr.length) out.push({ key: '틀 바꾸기', list: fr });
+    const gr = Frames.grow(rec.en).map(g => ({ orig: [g.prev], ask: `${g.front ? '앞에' : '뒤에'} ${cueHtml(g.cue)} 붙이면?`, sub: '', en: g.en, lab: '늘리기', tell: g.tell }));
+    if (gr.length) out.push({ key: '늘리기', list: gr });
+    const cp = More.compare(rec.en).map(p => ({ orig: p.other || [], ask: esc(p.ko), sub: p.other ? '위 문장과 뭐가 달라질까요?' : '', en: p.en, lab: '차이', tell: p.tell }));
+    if (cp.length) out.push({ key: '비슷한 말', list: cp });
+    const core = Principles.core(rec);
+    const fa = core ? More.family(core).map(famStep) : [];
+    if (fa.length) out.push({ key: `${core} 다른 말`, list: fa });
+    return out;
   }
-  function wireFrameLink(rec) {
-    const b = $('#tfGo'); if (!b) return;
-    b.onclick = () => { card.tf = { list: Frames.make(rec.en), i: 0, shown: false }; render(); };
+  function workLink(rec) {
+    return workOf(rec).length ? '<button class="link go" id="wkGo">이 문장으로 말 만들기</button>' : '';
   }
-  function renderFrames(rec) {
-    const t = card.tf, f = t.list[t.i], last = t.i === t.list.length - 1;
+  function wireWorkLink(rec) {
+    const b = $('#wkGo'); if (!b) return;
+    b.onclick = () => { card.wk = { tabs: workOf(rec), t: 0, i: 0, shown: false }; render(); };
+  }
+  function stepHtml(s, shown) {
+    return `
+      ${s.orig.length ? `<div class="tforig">${s.orig.map(x => `<div>${esc(x)}</div>`).join('')}</div>` : ''}
+      <div class="ko">${s.ask}${s.sub ? `<small>${esc(s.sub)}</small>` : ''}</div>
+      ${shown ? `
+      <div class="actions"><div class="en grow">${esc(s.en)}</div><button class="btn" id="spk" aria-label="듣기">🔊</button></div>
+      ${s.tell ? `<div class="why"><b>${s.lab}</b>${esc(s.tell)}</div>` : ''}` : ''}`;
+  }
+  function renderWork() {
+    const w = card.wk, list = w.tabs[w.t].list, s = list[w.i], last = w.i === list.length - 1;
     const el = $('#card');
     el.className = 'card';
     el.innerHTML = `
-      <div class="tfhead"><b>틀 바꾸기</b><span class="n">${t.i + 1} / ${t.list.length}</span></div>
-      <div class="tforig"><div>${esc(rec.ko)}</div><div>${esc(rec.en)}</div></div>
-      <div class="ko"><span class="cue">‘${esc(f.cue)}’</span>로 바꾸면?${f.who ? `<small>주어는 ${esc(f.who)}</small>` : ''}</div>
-      ${t.shown ? `
-      <div class="actions"><div class="en grow">${esc(f.en)}</div><button class="btn" id="spk" aria-label="듣기">🔊</button></div>
-      <div class="why"><b>틀</b>${esc(f.tell)}</div>` : ''}
+      <div class="wktabs">${w.tabs.map((t, i) => `<button data-wk="${i}" aria-pressed="${i === w.t}">${esc(t.key)}</button>`).join('')}</div>
+      ${stepHtml(s, w.shown)}
       <div class="actions">
-        <button class="btn primary big" id="tfNext">${!t.shown ? '영어 보기' : last ? '원래 문장으로' : '다음 틀'} <kbd>Enter</kbd></button>
+        <button class="btn primary big" id="wkNext">${!w.shown ? '영어 보기' : !last ? '다음' : w.t + 1 < w.tabs.length ? `다음: ${esc(w.tabs[w.t + 1].key)}` : '원래 문장으로'} <kbd>Enter</kbd></button>
       </div>
-      ${t.shown && last ? '' : '<div><button class="link" id="tfBack">원래 문장으로 돌아가기</button></div>'}`;
-    if (t.shown) wireSpeaker($('#spk'), f.en);
-    $('#tfNext').onclick = frameNext;
-    const bk = $('#tfBack'); if (bk) bk.onclick = () => { card.tf = null; render(); };
-    $('#tfNext').focus({ preventScroll: true });
+      <div class="wkfoot"><button class="link" id="wkBack">원래 문장으로 돌아가기</button><span class="n">${w.i + 1} / ${list.length}</span></div>`;
+    if (w.shown) wireSpeaker($('#spk'), s.en);
+    document.querySelectorAll('[data-wk]').forEach(b => b.onclick = () => { w.t = +b.dataset.wk; w.i = 0; w.shown = false; render(); });
+    $('#wkNext').onclick = workNext;
+    $('#wkBack').onclick = () => { card.wk = null; render(); };
+    $('#wkNext').focus({ preventScroll: true });
   }
-  function frameNext() {
-    const t = card.tf;
-    if (!t.shown) { t.shown = true; render(); speak(t.list[t.i].en); return; }
-    if (t.i + 1 < t.list.length) { t.i++; t.shown = false; } else card.tf = null;
+  function workNext() {
+    const w = card.wk, list = w.tabs[w.t].list;
+    if (!w.shown) { w.shown = true; render(); speak(list[w.i].en); return; }
+    w.shown = false;
+    if (w.i + 1 < list.length) w.i++;
+    else if (w.t + 1 < w.tabs.length) { w.t++; w.i = 0; }
+    else card.wk = null;
     render();
+  }
+
+  // ── 즉석 말하기: 연습한 문장을 틀·주어·덧붙임을 무작위로 섞어 낸다. 할 때마다 문제가 다르다 ──
+  const DRILL_N = 8;
+  let drill = null;
+  const mix = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+  const drillPlace = () => settings.mode + '|' + roundKey();
+  function drillSteps(list) {
+    const fam = [], seen = new Set(), out = [];
+    // 저장한 적 없는 말도 두 개쯤 섞는다: 원리를 알면 만들 수 있는 것
+    mix([...new Set(list.map(r => Principles.core(r)).filter(Boolean))]).slice(0, 2).forEach(c => { const f = mix(More.family(c))[0]; if (f) fam.push(famStep(f)); });
+    for (const r of mix(list)) {
+      if (out.length + fam.length >= DRILL_N) break;
+      const d = Frames.drill(r.en); if (!d || seen.has(d.en)) continue;
+      seen.add(d.en);
+      out.push({ orig: [r.ko], ask: cueHtml(d.cue) + '로 말하면?' + (d.plus ? `<br>뒤에 ${cueHtml(d.plus)}까지` : ''), sub: d.who ? `주어는 ${d.who}` : '', en: d.en, lab: '틀', tell: d.tell });
+    }
+    return mix(out.concat(fam));
+  }
+  function startDrill(list, from) {
+    const steps = drillSteps(list); if (!steps.length) return;
+    drill = { steps, n: steps.length, i: 0, shown: false, ok: 0, list, from, place: drillPlace() };
+    render();
+  }
+  function renderDrill() {
+    const d = drill, el = $('#card'), end = d.i >= d.steps.length;
+    $('#barFill').style.width = (d.i / d.steps.length * 100) + '%';
+    $('#progText').textContent = end ? '즉석 말하기' : `즉석 말하기 ${d.i + 1} / ${d.steps.length}`;
+    $('#restart').hidden = true; $('#shuffle').parentElement.hidden = true; $('#roundLen').hidden = true;
+    if (end) {
+      el.className = 'card done';
+      el.innerHTML = `
+        <div class="stat">즉석 말하기 끝</div>
+        <div class="score">${d.ok}<small> / ${d.n} 바로 말함</small></div>
+        <button class="btn primary big" id="drMore" style="flex:0 0 auto;min-width:200px">다른 문제로 한 번 더 <kbd>Enter</kbd></button>
+        <button class="btn big" id="drEnd" style="flex:0 0 auto;min-width:200px">그만하기</button>`;
+      $('#drMore').onclick = () => startDrill(d.list, d.from);
+      $('#drEnd').onclick = endDrill;
+      $('#drMore').focus();
+      return;
+    }
+    const s = d.steps[d.i];
+    el.className = 'card';
+    el.innerHTML = `
+      ${s.again ? '<div class="stat">아까 막힌 문제</div>' : ''}
+      ${stepHtml(s, d.shown)}
+      <div class="actions">${d.shown
+        ? '<button class="btn big" id="drNo">막혔어요 <kbd>1</kbd></button><button class="btn primary big" id="drYes">말했어요 <kbd>2</kbd></button>'
+        : '<button class="btn primary big" id="drShow">영어 보기 <kbd>Enter</kbd></button>'}</div>
+      <div><button class="link" id="drEnd">그만하기</button></div>`;
+    $('#drEnd').onclick = endDrill;
+    if (d.shown) {
+      wireSpeaker($('#spk'), s.en);
+      $('#drNo').onclick = () => drillResult(false); $('#drYes').onclick = () => drillResult(true);
+      $('#drYes').focus({ preventScroll: true });
+    } else { $('#drShow').onclick = drillShow; $('#drShow').focus({ preventScroll: true }); }
+  }
+  function drillShow() { drill.shown = true; render(); speak(drill.steps[drill.i].en); }
+  function drillResult(ok) {
+    const s = drill.steps[drill.i];
+    if (ok && !s.again) drill.ok++;
+    if (!ok && !s.again) drill.steps.push(Object.assign({}, s, { again: true }));   // 막힌 것은 끝에 한 번 더
+    drill.i++; drill.shown = false; render();
+  }
+  function endDrill() {
+    if (drill.from === 'done') { const r = curRound(); r.drilled = true; saveRounds(); }
+    drill = null; render();
   }
 
   // ── 말하기 모드 ──
   function renderSpeak(rec) {
     if (!card || card.id !== rec.id || card.mode !== 'speak') card = { id: rec.id, mode: 'speak', shown: false, pre: rec };
-    if (card.tf) return renderFrames(rec);
+    if (card.wk) return renderWork();
     const el = $('#card');
     el.className = 'card';
     if (!card.shown) {
@@ -254,8 +354,8 @@
         <button class="btn big" id="stuck">막혔어요 <kbd>1</kbd></button>
         <button class="btn primary big" id="said">말했어요 <kbd>2</kbd></button>
       </div>
-      <div class="links">${frameLink(rec)}${reviewToggleHtml(rec)}</div>`;
-    wireFrameLink(rec);
+      <div class="links">${workLink(rec)}${reviewToggleHtml(rec)}</div>`;
+    wireWorkLink(rec);
     wireSpeaker($('#spk'), rec.en);
     $('#stuck').onclick = () => speakResult(false);
     $('#said').onclick = () => speakResult(true);
@@ -277,7 +377,7 @@
   // ── 타이핑 모드 ──
   function renderType(rec) {
     if (!card || card.id !== rec.id || card.mode !== 'type') card = { id: rec.id, mode: 'type', pre: rec, hint: 0, input: '', result: null };
-    if (card.tf) return renderFrames(rec);
+    if (card.wk) return renderWork();
     const el = $('#card');
     el.className = 'card';
     const spell = (card.pre.spell || []);
@@ -356,7 +456,7 @@
         <button class="btn${sel('skip')}" data-out="skip">넣지 않기</button>
         ${card.gaveUp || !card.input.trim() ? '' : `<button class="btn${sel('alt')}" data-out="alt">이것도 정답</button>`}
       </div>` : ''}
-      <div class="links">${frameLink(rec)}${reviewToggleHtml(rec)}</div>
+      <div class="links">${workLink(rec)}${reviewToggleHtml(rec)}</div>
       <div class="actions">
         <span class="grow"></span>
         <button class="btn" id="spk" aria-label="듣기">🔊</button>
@@ -366,7 +466,7 @@
   function wireResult(rec) {
     wireSpeaker($('#spk'), rec.en);
     $('#next').onclick = advance;
-    wireFrameLink(rec);
+    wireWorkLink(rec);
     wireReviewToggle();
     document.querySelectorAll('[data-out]').forEach(b => b.onclick = () => setOutcome(b.dataset.out));
   }
@@ -435,6 +535,13 @@
   document.addEventListener('keydown', e => {
     if (!$('#manage').hidden || settings.mode === 'ep') return;
     if (e.isComposing || e.keyCode === 229) return;          // 한글 조합 중 Enter 무시
+    if (drill) {
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
+      const onBtn = e.target && e.target.tagName === 'BUTTON';
+      if (e.key === 'Enter' && !onBtn) { e.preventDefault(); const p = $('#card .primary'); if (p) p.click(); }
+      if (drill.i < drill.steps.length && drill.shown && (e.key === '1' || e.key === '2')) { e.preventDefault(); drillResult(e.key === '2'); }
+      return;
+    }
     const r = curRound();
     const finished = r.pos >= r.ids.length;
     if ((e.ctrlKey || e.metaKey) && (e.key === 'h' || e.key === 'H')) {
@@ -443,17 +550,17 @@
     }
     if (e.key === 'Enter' && !e.shiftKey) {
       const t = e.target;
-      if (t && t.tagName === 'BUTTON' && t.id !== 'next' && t.id !== 'nextRound' && t.id !== 'show' && t.id !== 'said') return; // 버튼은 그 버튼 동작
+      if (t && t.tagName === 'BUTTON' && t.id !== 'next' && t.id !== 'show' && t.id !== 'said') return; // 버튼은 그 버튼 동작
       if (t && (t.tagName === 'SELECT' || (t.tagName === 'INPUT' && t.type !== 'checkbox'))) return;
-      if (finished) { e.preventDefault(); newRound(); render(); return; }
-      if (card && card.tf) { if (!t || t.tagName !== 'BUTTON') { e.preventDefault(); frameNext(); } return; }
+      if (finished) { if (!t || t.tagName !== 'BUTTON') { e.preventDefault(); $('#card .primary').click(); } return; }
+      if (card && card.wk) { if (!t || t.tagName !== 'BUTTON') { e.preventDefault(); workNext(); } return; }
       if (settings.mode === 'type') {
         e.preventDefault();
         if (card && card.result) advance(); else check();
       } else if (card && !card.shown) { e.preventDefault(); reveal(); }
       return;
     }
-    if (settings.mode === 'speak' && card && card.shown && !card.tf && !e.ctrlKey && !e.altKey && !e.metaKey) {
+    if (settings.mode === 'speak' && card && card.shown && !card.wk && !e.ctrlKey && !e.altKey && !e.metaKey) {
       if (e.key === '1') { e.preventDefault(); speakResult(false); }
       if (e.key === '2') { e.preventDefault(); speakResult(true); }
     }
@@ -471,6 +578,13 @@
   $('#chips').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.filter) settings.filter = b.dataset.filter;
+    if (b.dataset.drill) {
+      if (drill) { endDrill(); return; }
+      // 한 번이라도 해 본 문장으로 낸다. 아직 없으면 오늘 문장으로
+      const seen = all().filter(x => x.right || x.wrong);
+      startDrill(seen.length >= 20 ? seen : curRound().ids.map(id => recs.get(id)).filter(Boolean), 'today');
+      return;
+    }
     if (b.dataset.sub) settings.sub[settings.tab] = b.dataset.sub;
     card = null; saveSettings(); render();
   });
