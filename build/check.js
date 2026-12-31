@@ -4,7 +4,7 @@
 (function (root) {
   'use strict';
   const set = s => new Set(s.split(' '));
-  const VERB = set('agree answer arrive ask believe borrow bring build buy call care change check choose clean come cook cost cry dance decide depend drink drive eat enjoy exercise expect explain fall feel finish fix follow forget get give go happen hate have help hope introduce join keep know laugh learn leave lend like listen live lose love make manage matter mean meet miss need open pay play prefer prepare produce provide read receive remember rent reply run say see seem sell send share show sing sit sleep smoke speak spend stay study swim take talk teach tell think travel trust try understand use visit wait walk want wash watch wear work worry write');
+  const VERB = set('start stop look agree answer arrive ask believe borrow bring build buy call care change check choose clean come cook cost cry dance decide depend drink drive eat enjoy exercise expect explain fall feel finish fix follow forget get give go happen hate have help hope introduce join keep know laugh learn leave lend like listen live lose love make manage matter mean meet miss need open pay play prefer prepare produce provide read receive remember rent reply run say see seem sell send share show sing sit sleep smoke speak spend stay study swim take talk teach tell think travel trust try understand use visit wait walk want wash watch wear work worry write');
   const ADJ = set('afraid alone angry available bad bored boring busy careful cheap clear cold comfortable confident correct dangerous difficult easy excited expensive famous fast fine free friendly full funny good happy hard healthy hot hungry important interested interesting late lazy lonely lucky married new nervous nice noisy old perfect popular quiet ready rich sad safe serious shy sick sleepy slow small smart sorry strong sure tall thirsty tired tough upset useful warm weak wrong young');
   const ADV = set('always usually often sometimes really actually just also still even normally generally currently probably ever never only necessarily particularly quite very too so much');
   const CUT = set('because but so when if that although while then which who where why what how since unless until before after than');
@@ -90,10 +90,52 @@
     }
     return { neg, bad };
   }
+  /* 묻는 문장: 맨 앞에 무엇이 섰는지 본다 */
+  const DET = /^(my|our|your|his|her|their|the|this|these|those|that|a|an)$/, PRO = /^(i|you|we|they|he|she|it)$/, WH = /^(what|where|when|why|who|how)$/;
+  function question(text) {
+    let t = words(text).filter(w => w !== ','), bad = [], end = /\?\s*$/.test(text), tag = /,[^,]*\?\s*$/.test(text);
+    const put = (rule, at, msg, fix) => bad.push({ rule, at, msg, fix });
+    while (/^(so|and|but|hey|oh|well|sorry|hi|hello)$/.test(t[0])) t = t.slice(1);
+    let wh = '';
+    if (WH.test(t[0])) { wh = t[0]; let k = t.slice(1, 5).findIndex(w => /^(do|does|am|are|is~?)$/.test(w)); if (k >= 0 && !t.slice(1, k + 1).some(w => PRO.test(w) || VERB.has(w))) t = t.slice(k + 1); else if (PRO.test(t[1] || '')) t = t.slice(1); else return { ask: end, bad }; }
+    const h = (t[0] || '').replace('~', ''), W = wh ? cap(wh) + ' ' : '', C = x => wh ? x : cap(x);
+    if (/^(do|does)$/.test(h) && t[1] !== 'not') {
+      let j = 1; if (PRO.test(t[1] || '')) j = 2; else { while (j < t.length && !(j > 2 && (VERB.has(t[j]) || S2V.has(t[j]))) && !/^(am|are|is~?)$/.test(t[j]) && j < 7) j++; if (j >= t.length || j >= 7) return { ask: true, bad }; }
+      const sub = t.slice(1, j), q = num(sub), who = sub.join(' ').replace(/\bi\b/g, 'I'), v = t[(() => { let k = j; while (ADV.has(t[k])) k++; return k; })()] || '';
+      if (!q) return { ask: true, bad };
+      if (h === 'do' && q === 'sg') put(3, 'do ' + who, '‘' + who + '’는 나·너가 아닌 하나예요. Do 가 Does 로 바뀌어요.', W + C('does') + ' ' + who + ' …?');
+      if (h === 'does' && q !== 'sg') put(3, 'does ' + who, 'Does 는 나·너가 아닌 하나일 때만 써요. 여기서는 Do 예요.', W + C('do') + ' ' + who + ' …?');
+      const D = q === 'sg' ? 'does' : 'do', be = q === 'i' ? 'am' : q === 'sg' ? 'is' : 'are';
+      if (S2V.has(v)) put(3, who + ' ' + v, 's 는 Does 가 가져가요. 동사는 원래 모양이어야 해요.', W + C(D) + ' ' + who + ' ' + S2V.get(v) + ' …?');
+      else if (/^(am|are|is~?)$/.test(v)) put(1, h + ' … ' + v, 'am·are·is 는 스스로 앞으로 가요. do 를 또 부르지 않아요.', W + C(be) + ' ' + who + ' …?');
+      else if (PRO.test(t[1]) && ADJ.has(v) && !VERB.has(v)) put(1, who + ' ' + v, '‘' + v + '’는 행동이 아니라 상태예요. do 대신 ' + be + ' 를 앞에 세워요.', W + C(be) + ' ' + who + ' ' + v + '?');
+      return { ask: true, bad };
+    }
+    if (/^(am|are|is)$/.test(h)) {
+      const p = PRO.test(t[1] || ''); let j = 2; if (!p) { if (!DET.test(t[1] || '')) return { ask: true, bad }; j = 3; if (/^(new|old|other|first|next|whole)$/.test(t[2])) j = 4; }
+      const sub = t.slice(1, j), q = num(sub), want = q === 'i' ? 'am' : q === 'pl' ? 'are' : q === 'sg' ? 'is' : '', who = sub.join(' ').replace(/\bi\b/g, 'I'), v = t[j] || '';
+      if (want && want !== h && (p || ADJ.has(v) || PREP.has(v) || /ing$/.test(v) || VERB.has(v) && !NOUNY.has(v))) put(1, h + ' ' + who, '‘' + who + '’와 짝이 되는 말은 ' + want + ' 예요.', W + C(want) + ' ' + who + ' …?');
+      const act = VERB.has(v) && !NOUNY.has(v) && !ADJ.has(v) || (p && t[1] !== 'it' && /^(work|need|help|care|try|play|drive|cook|study|smoke|drink|exercise)$/.test(v)) || (v === 'like' && !wh && p && t[1] !== 'it' && t[j + 1] && !/^(me|you|him|her|us|them|this|that)$/.test(t[j + 1]));
+      if (act && q) put(2, h + ' ' + who + ' ' + v, '‘' + v + '’는 행동을 말하는 동사예요. ' + h + ' 대신 do 를 앞에 세워요.', W + C(q === 'sg' ? 'does' : 'do') + ' ' + who + ' ' + v + ' …?');
+      return { ask: true, bad };
+    }
+    if (!end) return { ask: false, bad };
+    if (tag) return { ask: true, bad };
+    if (PRO.test(h)) {
+      let k = 1; while (ADV.has(t[k])) k++;
+      const v = t[k] || '', one3 = /^(he|she|it)$/.test(h), who = h === 'i' ? 'I' : h;
+      if (/^(am|are|is~?)$/.test(v)) put(1, who + ' ' + v.replace('~', ''), '묻는 말이니까 ' + v.replace('~', '') + ' 를 앞으로 옮겨 보세요.', W + C(v.replace('~', '')) + ' ' + who + ' …?');
+      else if (VERB.has(v) || S2V.has(v)) put(one3 ? 3 : 2, who + ' ' + v, '묻는 말이니까 앞에 ' + (one3 ? 'Does' : 'Do') + ' 를 불러와 보세요.', W + C(one3 ? 'does' : 'do') + ' ' + who + ' ' + (S2V.get(v) || v) + ' …?');
+    } else if (!wh && !/^ha(ve|s)$/.test(h) && (VERB.has(h) || S2V.has(h)) && /^(you|we|they|he|she|i)$/.test(t[1] || '')) {
+      const one3 = /^(he|she)$/.test(t[1]); put(2, h + ' ' + t[1], '일반 동사는 스스로 앞으로 못 가요. do 를 불러와 앞에 세워요.', cap(one3 ? 'does' : 'do') + ' ' + t[1] + ' ' + (S2V.get(h) || h) + ' …?');
+    }
+    return { ask: true, bad };
+  }
   function check(text) {
     const list = String(text || '').split(/(?<=[.!?])\s+|\n+/).map(s => s.trim()).filter(s => /[a-z]/i.test(s));
-    const r = { n: list.length, neg: 0, bad: [] };
-    list.forEach(s => { const o = one(s); r.neg += o.neg; o.bad.forEach(b => r.bad.push(b)); });
+    const r = { n: list.length, neg: 0, ask: 0, bad: [] };
+    list.forEach(s => { const o = one(s); r.neg += o.neg; const q = question(s); if (q.ask) r.ask++;
+      o.bad.forEach(b => r.bad.push(Object.assign({ kind: 'say' }, b))); q.bad.forEach(b => r.bad.push(Object.assign({ kind: 'ask' }, b))); });
     return r;
   }
   if (typeof module !== 'undefined' && module.exports) module.exports = { check };

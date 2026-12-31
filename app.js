@@ -146,8 +146,9 @@
     let pt = n ? `${Math.min(pos + 1, n)} / ${n}` : '';
     if (n && r.total && settings.tab !== 'today' && settings.len && settings.len < r.total) pt += ` · 전체 ${Math.min(r.base + pos + (pos < n ? 1 : 0), r.total)} / ${r.total}`;
     $('#progText').textContent = pt;
-    // 처음부터: 오늘 탭이 아니고, 이 범위에서 한 문장이라도 지나갔을 때만 보인다
-    $('#restart').hidden = settings.tab === 'today' || !n || (r.base + pos === 0);
+    // 초기화: 어느 탭·세부 분류에서나 보이고, 아직 한 문장도 안 지나갔으면 흐리게
+    $('#restart').hidden = !n;
+    $('#restart').disabled = (settings.tab === 'today' ? 0 : r.base) + pos === 0;
 
     if (drill && drill.place !== drillPlace()) drill = null;
     if (drill) renderDrill();
@@ -593,10 +594,13 @@
   // 지금 탭·분류의 진행만 처음으로 (맞힘·틀림 기록은 그대로)
   $('#restart').addEventListener('click', () => {
     const key = roundKey();
-    const label = settings.tab === 'review' ? '다시 볼 것' : `${settings.tab} · ${curSub()}`;
+    const today = key === 'today';
+    const label = today ? '오늘' : settings.tab === 'review' ? '다시 볼 것' : `${settings.tab} · ${curSub()}`;
     if (!confirm(`'${label}' 진행을 처음부터 다시 할까요?
 맞힌·틀린 기록은 그대로 남아요.`)) return;
-    delete rounds[key]; delete queues[key];
+    if (today) Object.assign(rounds[key], { pos: 0, res: {}, drilled: false });   // 오늘은 같은 문장으로 다시
+    else { delete rounds[key]; delete queues[key]; }
+    drill = null;
     saveRounds(); saveQueues();
     card = null; render();
   });

@@ -11,19 +11,32 @@ test('작문 검사: 저장 문장 1,882개를 틀렸다고 하지 않는다', (
 const W = require('../build/lesson.js');
 test('작문 1과: 모든 조합의 정답은 통과하고, 틀린 보기는 이유와 함께 걸린다', () => {
   let n = 0;
-  W.ALL.forEach(p => [true, false].forEach(neg => {
-    const it = W.item(p, neg); n++;
+  [...W.ALL.flatMap(p => [[p, 'neg'], [p, 'pos']]), ...W.ASK.map(p => [p, 'ask'])].forEach(([p, mode]) => {
+    const it = W.item(p, mode); n++;
     assert.deepEqual(check(it.en).bad, [], it.en);
     assert.equal(W.grade(it, it.en, check).k, 'ok', it.en);
-    assert.equal(W.grade(it, it.en.replace('.', ' these days'), check).k, 'ok', it.en);
+    assert.equal(W.grade(it, it.en.replace(/[.?]$/, m => ' these days' + m), check).k, 'ok', it.en);
     assert.ok(it.wrong.length >= 2 && new Set(it.wrong.map(w => W.norm(w.en)).concat(W.norm(it.en))).size === it.wrong.length + 1, it.en);
     it.wrong.forEach(w => { const g = W.grade(it, w.en, check); assert.equal(g.k, 'rule', w.en); assert.equal(g.msg, w.msg, w.en); });
-    assert.equal(W.grade(it, W.item(p, !neg).en, check).k, 'rule', it.en);
-  }));
-  assert.ok(n > 400);
+    ['neg', 'pos', 'ask'].filter(m => m !== mode).forEach(m => assert.equal(W.grade(it, W.item(p, m).en, check).k, 'rule', it.en + ' / ' + m));
+    assert.ok(it.wrong.filter(w => !w.soft).length >= 2, it.en);
+  });
+  assert.ok(n > 600);
 });
 test('작문 1과: 모양이 제대로 바뀐다', () => {
-  const f = (w, v, neg) => W.item(W.ALL.find(p => p[0][1] === w && p[1][1] === v), neg).en;
+  const f = (w, v, neg) => W.item(W.ALL.find(p => p[0][1] === w && p[1][1] === v), neg ? 'neg' : 'pos').en;
   assert.equal(f('he', 'have a car', false), 'He has a car.'); assert.equal(f('she', 'study English', false), 'She studies English.');
   assert.equal(f('he', 'watch TV', false), 'He watches TV.'); assert.equal(f('I', 'busy', true), 'I’m not busy.'); assert.equal(f('they', 'at home', true), 'They aren’t at home.');
+});
+const QGOOD = `Are you busy?|Do you like coffee?|Does he work here?|Is your boss at home?|Do your co-workers drink coffee?|Does this project need more time?|Where do you live?|What does he want?|Are you ready to go?|Is it like this?|Are you working today?|Do you usually cook?|Does your wife work?|Do your calls take long?|You're busy, right?|How are you?|Who lives here?|Is he a teacher?|Are the stores open?|So do you have time?|Can you help me?|Do you have a car because you live far away?|Is there a problem?|How much does it cost?|What time does the meeting start?|Does the new manager know the rules?|Are you interested in golf?|Do you think he is busy?|What are you like at work?|Is she your boss?|Are they married?|Does it matter?`.split('|');
+const QBAD = [['Do you busy?', 1], ['Are you like coffee?', 2], ['Does he works here?', 3], ['Do he work here?', 3], ['Does you like it?', 3], ['Do you are busy?', 1], ['Is you ready?', 1], ['Drink you coffee?', 2], ['Where you live?', 2], ['Are you work here?', 2], ['Do my boss know?', 3], ['Does the meeting starts at nine?', 3], ['You are busy?', 1], ['What does he wants?', 3], ['Is he know the answer?', 2], ['Do your boss like golf?', 3], ['Is your co-workers busy?', 1]];
+test('작문 2과: 맞는 질문은 건드리지 않고, 어긴 곳은 찾는다', () => {
+  QGOOD.forEach(s => { const r = check(s); assert.deepEqual(r.bad, [], s); assert.equal(r.ask, 1, s); });
+  QBAD.forEach(([s, r]) => assert.ok(check(s).bad.some(b => b.kind === 'ask' && b.rule === r), s + JSON.stringify(check(s))));
+  assert.equal(check('I don’t like coffee.').ask, 0);
+});
+test('작문 2과: 질문 모양', () => {
+  const f = (w, v) => W.item(W.ASK.find(p => p[0][1] === w && p[1][1] === v), 'ask').en;
+  assert.equal(f('you', 'busy'), 'Are you busy?'); assert.equal(f('he', 'have a car'), 'Does he have a car?'); assert.equal(f('the stores', 'open early'), 'Do the stores open early?');
+  assert.ok(!W.ASK.some(p => p[0][1] === 'I' || p[0][1] === 'we'));
 });
