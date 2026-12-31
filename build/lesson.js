@@ -114,15 +114,18 @@
     return out;
   }
   const ASKS = new Set(['ask', 'wh']);
-  const norm = s => String(s).toLowerCase().replace(/[‘’`´]/g, "'").replace(/\b(do|does|is|are)n'?t\b/g, '$1 not').replace(/\bi'?m\b/g, 'i am').replace(/'re\b/g, ' are').replace(/'s\b/g, ' is').replace(/co-?workers/g, 'coworkers').replace(/colleagues/g, 'coworkers').replace(/neighbours/g, 'neighbors').replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const norm = s => String(s).toLowerCase().replace(/[‘’`´]/g, "'").replace(/é/g, 'e').replace(/\bcan'?t\b|\bcannot\b/g, 'can not').replace(/\bwon't\b/g, 'will not')
+    .replace(/\b(do|does|did|is|are|was|were|has|have|had|could|would|should|must)n'?t\b/g, '$1 not').replace(/\bi'?m\b/g, 'i am').replace(/'re\b/g, ' are').replace(/'ll\b/g, ' will').replace(/'ve\b/g, ' have').replace(/'d\b/g, ' would').replace(/'s\b/g, ' is')
+    .replace(/\bcancelled\b/g, 'canceled').replace(/\b(3rd)\b/g, 'third').replace(/\b(2|3|9)\b/g, d => ({ 2: 'two', 3: 'three', 9: 'nine' }[d])).replace(/\bgonna\b/g, 'going to').replace(/co-?workers/g, 'coworkers').replace(/colleagues/g, 'coworkers').replace(/neighbours/g, 'neighbors').replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
   /* 쓴 문장 채점 → ok(뒤에 더 붙여도 맞음) / rule(어긴 규칙) / word(규칙은 맞고 낱말이 다름) */
   function grade(it, text, check) {
+    if (it.rows) return gradeRows(it, text, check);
     const a = norm(text), b = norm(it.en);
     if (a === b) return { k: 'ok' };
     const hit = it.wrong.slice().sort((x, y) => y.en.length - x.en.length).find(w => { const c = norm(w.en); return a === c || a.startsWith(c + ' '); });
     if (hit) return { k: 'rule', rule: hit.rule, msg: hit.msg };
     const r = check(text);
-    if (r.bad.length) return { k: 'rule', rule: r.bad[0].rule, msg: r.bad[0].msg };
+    if (r.bad.length) return { k: 'rule', rule: r.bad[0].rule, msg: r.bad[0].msg, mode: r.bad[0].kind };
     if (a.startsWith(b + ' ')) return { k: 'ok', more: true };
     if (it.mode === 'neg' && !r.neg) return { k: 'rule', rule: it.rule, msg: '아니라고 말하는 문장인데 not 이 안 보여요.' };
     if (!ASKS.has(it.mode) && /\?\s*$/.test(text)) return { k: 'rule', rule: it.rule, msg: '이번에는 묻는 말이 아니에요. ‘누가’부터 시작하세요.' };
@@ -130,9 +133,27 @@
     if (it.mode === 'wh') { const q = norm(it.en).split(' ')[0]; if (a.split(' ')[0] !== q) return { k: 'rule', rule: it.rule, msg: '묻는 말 ' + q + ' 를 맨 앞에 두세요.' }; }
     return { k: 'word' };
   }
+  function gradeRows(it, text, check) {
+    const l = lessonOf(it.mode), a = norm(l.pre ? l.pre(text) : text), hit = (en, c = norm(en)) => a === c ? 2 : a.startsWith(c + ' ') ? 1 : 0;
+    const good = [it.en, ...it.alts].map(en => [hit(en), norm(en).length]).filter(x => x[0]).sort((x, y) => y[1] - x[1])[0];
+    if (good && good[0] === 2) return { k: 'ok' };
+    const bad = it.wrong.map(w => [hit(w.en), norm(w.en).length, w]).filter(x => x[0]).sort((x, y) => y[1] - x[1])[0];
+    if (bad && (!good || bad[1] > good[1])) return { k: 'rule', rule: bad[2].rule, msg: bad[2].msg, mode: it.mode };
+    const own = slips(it.mode, text), r = own.length ? own : check(text).bad;
+    if (r.length) return { k: 'rule', rule: r[0].rule, msg: r[0].msg, mode: r[0].kind };
+    if (good) return { k: 'ok', more: true };
+    if (!usesRule(l, text)) return { k: 'rule', rule: it.rule, msg: l.unused, mode: it.mode };
+    return { k: 'word' };
+  }
   const rnd = n => Math.floor(Math.random() * n);
   /* 규칙 번호를 골라 새 조합을 뽑는다. used 에 있는 조합은 피한다. */
   function draw(rule, mode, used) {
+    if (lessonOf(mode).items) {
+      const all = bank(mode).filter(it => it.rule === rule), key = it => mode + '|' + it.en, tags = it => it.rows.map(r => 'last|' + r[1]).filter((x, i) => i < 2);
+      const f = [it => !used.has(key(it)) && !tags(it).some(t => used.has(t)), it => !used.has(key(it)), () => true].map(q => all.filter(q)).find(x => x.length), it = f[rnd(f.length)];
+      [...used].filter(x => x.startsWith('last|')).forEach(x => used.delete(x)); used.add(key(it)); tags(it).forEach(t => used.add(t));
+      return it;
+    }
     const fit = pool(mode).filter(x => ruleOf(x, mode) === rule);
     const fresh = fit.filter(([w, v]) => !used.has(w[1] + '|' + v[0]) && !used.has('last|' + w[1]) && !used.has('last|' + v[0]));
     const p = (fresh.length ? fresh : fit)[rnd((fresh.length ? fresh : fit).length)];
@@ -213,11 +234,24 @@
   };
   const LESSONS = [BASE, NEG, QUE, WHQ];
   const GROUPS = { 0: '뼈대', 6: '때', 9: '말투와 잇기', 12: '넓히기', 16: '깊게' };   // 몇 번째 과부터 새 묶음인지
-  const NEXT = [['있다 · 없다', 'there is · there are'], ['어디서 · 누구랑 · 언제', 'at · in · on · with'],
-    ['지금 하는 중', 'am · are · is + -ing'], ['지난 일', '했다 · 안 했다 · 했어?'], ['앞으로 할 일', 'will · going to'],
-    ['할 수 있다 · 해 줄래요', 'can · could'], ['해야 한다 · 하는 게 좋다', 'have to · should'], ['이유 · 조건', 'because · so · when · if'],
-    ['a · the · 여러 개', 'a car · the car · cars'], ['비교하기', 'bigger · more · the best'], ['동사 두 개 잇기', 'want to · enjoy -ing'], ['누구에게 · 남이 하게 하기', 'give me · want you to · let'],
-    ['지금까지 이어진 일', 'have + 한 일'], ['당한 일', 'was told · is made'], ['뒤에서 꾸미기', '내가 어제 산 노트북'], ['문장 안에 문장', 'I don’t know why …']];
-  const api = { LESSONS, NEXT, GROUPS, ALL, ASK, WH, item, grade, draw, norm };
+  const BANK = {};   // 5과부터는 과마다 문장 묶음을 통째로 만들어 둔다: mode → [문제]
+  const lessonOf = mode => LESSONS.find(l => l.mode === mode);
+  const bank = mode => BANK[mode] || (BANK[mode] = lessonOf(mode).items().map(it => Object.assign(it, { mode })));
+  function addLessons(list) { list.forEach(l => { l.old = LESSONS.slice(-5).map(x => x.mode).reverse(); LESSONS.push(l); }); }
+  /* 묶음이 끝날 때마다 섞어 말하기. ORDER 는 화면에 나오는 순서 */
+  const ORDER = [];
+  function sealLessons() {
+    const starts = Object.keys(GROUPS).map(Number);
+    starts.forEach((a, k) => { const ls = LESSONS.slice(a, starts[k + 1] || LESSONS.length); ls.forEach(l => ORDER.push(l));
+      ORDER.push({ id: 'mix' + k, mode: 'mix', mix: true, old: [], title: '섞어 말하기: ' + GROUPS[a], goal: (a + 1) + '~' + (a + ls.length) + '과를 한꺼번에', of: ls }); });
+  }
+  /* 과마다 정해 둔 흔한 실수. 확실한 것만 잡는다. */
+  function slips(mode, text) {
+    const l = lessonOf(mode); if (!l || !l.errs) return [];
+    const ts = (l.pre ? l.pre(text) : text).split(/(?<=[.!?])\s+|\n+/).map(norm);
+    return l.errs.filter(([re, , , not]) => ts.some(t => re.test(t) && !(not && not.test(t)))).map(([, rule, msg]) => ({ kind: mode, rule, msg }));
+  }
+  const usesRule = (l, text, r) => typeof l.used === 'string' ? !!r[l.used] : l.used.test(norm(l.pre ? l.pre(text) : text));
+  const api = { LESSONS, ORDER, GROUPS, ALL, ASK, WH, item, grade, draw, norm, s3, cap, bank, addLessons, sealLessons, slips, usesRule };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.WriteLesson = api;
 })(typeof window !== 'undefined' ? window : globalThis);

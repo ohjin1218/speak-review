@@ -327,9 +327,9 @@ body.driving { overflow: hidden; }
 .opt:disabled { opacity: .45; } .opt.good:disabled, .opt.wrong:disabled { opacity: 1; }
 .opt:disabled { opacity: .45; } .opt.good:disabled, .opt.wrong:disabled { opacity: 1; }
 .wsteps { display: flex; gap: 4px; } .wsteps button { flex: 1 1 auto; border: 0; border-bottom: 3px solid var(--line); background: none; padding: 6px 2px; font-size: 14px; white-space: nowrap; color: var(--fg); cursor: pointer; }
-.wsteps button.on { border-color: var(--accent); color: var(--accent); font-weight: 700; } .wsteps button:disabled { color: var(--muted); opacity: .6; cursor: default; }
+.wsteps button.on { border-color: var(--accent); color: var(--accent); font-weight: 700; } .wsteps button.did:not(.on) { border-color: var(--ok); }
 .wcard { display: grid; gap: 8px; background: var(--bg); border-radius: 12px; padding: 14px; }
-.wcard span { display: flex; align-items: baseline; gap: 12px; } .wcard i { font-style: normal; font-size: 13px; color: var(--muted); width: 42px; flex: none; } .wcard b { font-size: 20px; word-break: keep-all; }
+.wcard span { display: flex; align-items: baseline; gap: 12px; } .wcard i { font-style: normal; font-size: 13px; color: var(--muted); width: 62px; flex: none; word-break: keep-all; } .wcard b { font-size: 20px; word-break: keep-all; }
 .wcard .who b { color: var(--who); } .wcard .do b { color: var(--what); } .wcard .ask b, .wcard .wh b { color: var(--accent); } .wcard .neg b { color: var(--bad); } .wcard .pos b { color: var(--do); }
 .wex { font-size: 18px; line-height: 1.45; } .wex b { color: var(--accent); }
 .wbad { display: flex; flex-direction: column; gap: 2px; font-size: 14.5px; color: var(--muted); } .wbad b { font-size: 16px; font-weight: 500; color: var(--bad); }
@@ -341,3 +341,8 @@ body.driving { overflow: hidden; }
 .whist { padding: 0 4px; font-size: 15px; line-height: 1.7; } .whist i { font-style: normal; font-size: 12.5px; color: var(--accent); margin-left: 8px; } .bcard > .btn.big { flex: none; }
 .wmine { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .wmine .en { font-size: 17px; } .wmine .link { align-self: auto; flex: none; }
 .ugroup { padding: 12px 14px 8px; font-size: 13px; font-weight: 700; color: var(--muted); background: var(--bg); border-top: 1px solid var(--line); } .ugroup:first-child { border-top: 0; }
+.unit.mix { background: var(--bg); }
+.wnav, .wless { display: flex; justify-content: space-between; gap: 12px; } .wnav .link { font-size: 15px; padding: 6px 4px; } .wnav .link:disabled { opacity: .35; cursor: default; }
+.whist button { display: block; width: 100%; border: 0; background: none; padding: 3px 0; font: inherit; color: var(--fg); text-align: left; cursor: pointer; }
+.wless { border-top: 1px solid var(--line); padding-top: 12px; } .wless button { flex: 0 1 auto; max-width: 50%; border: 0; background: none; padding: 6px 4px; font: inherit; font-size: 14px; color: var(--muted); text-align: left; word-break: keep-all; cursor: pointer; } .wless button:last-child { text-align: right; }
+.wreset { align-self: center; padding: 8px 12px; font-size: 14px; }
