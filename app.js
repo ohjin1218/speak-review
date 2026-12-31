@@ -24,7 +24,14 @@
   let footConfirm = false;
 
   const all = () => [...recs.values()];
-  const saveRec = r => { recs.set(r.id, r); return Store.putSentences([r]); };
+  // '틀 바꾸기' 문장은 저장 문장과 섞지 않고 따로 둔다 (오늘·다시 볼 것·문장 수에 안 들어감)
+  const drills = new Map();
+  let drillLog = {};
+  const getRec = id => recs.get(id) || drills.get(id);
+  const saveRec = r => {
+    if (r.drill) { r.review = false; drills.set(r.id, r); drillLog[r.id] = Drills.slim(r); return Store.setMeta('drills', drillLog); }
+    recs.set(r.id, r); return Store.putSentences([r]);
+  };
   const saveSettings = () => Store.setMeta('settings', settings);
   const saveQueues = () => Store.setMeta('queues', queues);
   const saveRounds = () => Store.setMeta('rounds', rounds);
@@ -40,9 +47,11 @@
     const list = all();
     if (tab === 'today') return list;
     if (tab === 'review') { const f = Logic.FILTERS.find(x => x.key === filter) || Logic.FILTERS[0]; return list.filter(f.test); }
+    if (isDrill()) return [...drills.values()];
     return list.filter(r => r.deck === tab && (!sub || sub === '전체' || r.sub === sub));
   }
   const curSub = () => settings.sub[settings.tab] || '전체';
+  const isDrill = () => settings.tab === '구동사' && curSub() === Drills.SUB;
   function roundKey() {
     const t = settings.tab;
     if (t === 'today') return 'today';
@@ -60,7 +69,7 @@
       r = { ids, pos: 0, res: {}, base: 0, total: 0 };
     } else {
       const pool = poolFor(settings.tab, curSub(), settings.filter);
-      const b = Logic.buildRound(pool, queues[key], settings.len, settings.shuffle, null, prev ? prev.ids : []);
+      const b = Logic.buildRound(pool, queues[key], settings.len, settings.shuffle && !isDrill(), null, prev ? prev.ids : []);
       queues[key] = b.queue; saveQueues();
       r = { ids: b.ids, pos: 0, res: {}, base: b.base, total: b.total };
     }
@@ -73,7 +82,7 @@
     let r = rounds[key];
     if (!r || !r.ids.length) r = newRound();
     // 지워진 문장은 건너뛴다
-    while (r.pos < r.ids.length && !recs.has(r.ids[r.pos])) r.pos++;
+    while (r.pos < r.ids.length && !getRec(r.ids[r.pos])) r.pos++;
     return r;
   }
   function advance() {
@@ -127,11 +136,12 @@
       const deck = settings.tab, cur = curSub();
       const list = ['전체'].concat(subsOf(deck));
       chips = list.map(s => `<button data-sub="${esc(s)}" aria-pressed="${s === cur}">${esc(s)}<span class="n">${s === '전체' ? counts[deck] : all().filter(r => r.deck === deck && r.sub === s).length}</span></button>`).join('');
+      if (deck === '구동사') chips = chips.replace('</button>', () => `</button><button data-sub="${Drills.SUB}" aria-pressed="${isDrill()}">${Drills.SUB}<span class="n">${Drills.SETS.length}</span></button>`);
     }
     $('#chips').innerHTML = chips;
     // 옵션
     $('#shuffle').checked = settings.shuffle;
-    $('#shuffle').parentElement.hidden = settings.tab === 'today';
+    $('#shuffle').parentElement.hidden = settings.tab === 'today' || isDrill();
     $('#roundLen').value = String(settings.len);
 
     const r = curRound();
@@ -146,8 +156,8 @@
 
     if (!n) renderEmpty();
     else if (pos >= n) renderDone(r);
-    else if (settings.mode === 'speak') renderSpeak(recs.get(r.ids[pos]));
-    else renderType(recs.get(r.ids[pos]));
+    else if (settings.mode === 'speak') renderSpeak(getRec(r.ids[pos]));
+    else renderType(getRec(r.ids[pos]));
     renderFoot();
   }
 
@@ -174,17 +184,26 @@
 
   // 지금 문장을 다시 볼 것에서 빼기/넣기 (채점 결과보다 나중에 적용)
   function reviewToggleHtml(rec) {
+    if (rec.drill) return '';
     return `<button class="link" id="rvToggle">${rec.review ? '다시 볼 것에서 빼기' : '다시 볼 것에 넣기'}</button>`;
   }
   function wireReviewToggle() {
     const b = $('#rvToggle'); if (!b) return;
     b.onclick = e => {
       e.stopPropagation();
-      const rec = recs.get(card.id);
+      const rec = getRec(card.id);
       card.override = !rec.review;
       const next = Logic.setReview(rec, card.override);
       saveRec(next); render();
     };
+  }
+
+  // 틀 바꾸기: 위에 붙잡을 표현을 보여 준다
+  const drillHead = rec => rec.drill ? `<div class="drill"><b>${esc(rec.drill.ex)}</b> ${esc(rec.drill.mean)}<span class="n">${rec.drill.step} / ${rec.drill.of}</span></div>` : '';
+  // 정답 아래 한 줄: 틀 설명 또는 구동사 원리
+  function whyHtml(rec) {
+    const t = rec.drill ? rec.drill.frame : Principles.of(rec);
+    return t ? `<div class="why"><b>${rec.drill ? '틀' : '원리'}</b>${esc(t)}</div>` : '';
   }
 
   // ── 말하기 모드 ──
@@ -196,6 +215,7 @@
       el.innerHTML = `
         <div class="tap" id="tap">
           <div class="stat">${statLine(rec)}</div>
+          ${drillHead(rec)}
           <div class="ko">${esc(rec.ko)}</div>
         </div>
         <div class="actions"><button class="btn primary big" id="show">영어 보기</button></div>`;
@@ -205,8 +225,10 @@
     }
     el.innerHTML = `
       <div class="stat">${statLine(rec)}</div>
+      ${drillHead(rec)}
       <div class="ko">${esc(rec.ko)}</div>
       <div class="actions"><div class="en grow">${esc(rec.en)}</div><button class="btn" id="spk" aria-label="듣기">🔊</button></div>
+      ${whyHtml(rec)}
       <div class="actions">
         <button class="btn big" id="stuck">막혔어요 <kbd>1</kbd></button>
         <button class="btn primary big" id="said">말했어요 <kbd>2</kbd></button>
@@ -220,7 +242,7 @@
   }
   function reveal() {
     card.shown = true; render();
-    speak(recs.get(card.id).en);
+    speak(getRec(card.id).en);
   }
   function speakResult(ok) {
     let rec = Logic.applyOutcome(card.pre, ok ? 'right' : 'struct');
@@ -240,6 +262,7 @@
     const graded = !!card.result;
     el.innerHTML = `
       <div class="stat">${statLine(graded ? rec : card.pre)}</div>
+      ${drillHead(rec)}
       <div class="ko">${esc(rec.ko)}</div>
       ${spellBox}
       <textarea id="answer" rows="2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="영어로 입력" ${graded ? 'readonly' : ''}>${esc(card.input)}</textarea>
@@ -298,6 +321,7 @@
     return `
       <div class="verdict ${ok ? 'ok' : pass ? 'pass' : 'bad'}">${label}${pass ? ` — ${esc(minorText(g.minor))}` : ''}</div>
       ${showCmp || !ok ? cmp : `<div class="cmp"><span class="lab">정답</span><span class="line">${esc(rec.en)}</span></div>`}
+      ${whyHtml(rec)}
       ${pass ? `<div class="classify">
         <span class="lab">틀린 걸로 할래요</span>
         <button class="btn${sel('struct')}" data-out="struct">구조 실수</button>
@@ -341,14 +365,16 @@
     const ta = $('#answer');
     card.input = ta.value;
     if (!card.input.trim()) { ta.focus(); return; }
-    const rec = recs.get(card.id);
-    const g = Grade.grade(card.input, rec.en, rec.alts);
+    const rec = getRec(card.id);
+    let g = Grade.grade(card.input, rec.en, rec.alts);
+    // 틀 바꾸기에서 틀리면 다른 정답 말고 지금 연습하는 틀의 문장과 비교해 보여 준다
+    if (rec.drill && !g.correct && g.kind !== 'minor') g = Grade.grade(card.input, rec.en, []);
     card.result = g;
     setOutcome(g.correct ? 'right' : g.kind === 'minor' ? 'pass' : g.kind);
   }
   function giveUp() {
     if (!card || card.result) return;
-    const rec = recs.get(card.id);
+    const rec = getRec(card.id);
     card.input = $('#answer').value;
     card.gaveUp = true;
     card.result = { correct: false, kind: 'struct', spell: [], subs: [], userWords: [], userMarks: [], answerWords: [], answerMarks: [] };
@@ -563,7 +589,7 @@
   function stamp() { const d = new Date(); const p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}`; }
   async function exportJSON() {
     const data = { app: 'speak-review', version: 1, exported: new Date().toISOString(),
-      sentences: all(), meta: { settings, queues, rounds } };
+      sentences: all(), meta: { settings, queues, rounds, drills: drillLog } };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = `스픽복습-기록-${stamp()}.json`;
@@ -591,7 +617,7 @@
       $('#impNo').onclick = () => { pendingImport = null; m.textContent = ''; };
       $('#impYes').onclick = async () => {
         const d = pendingImport; pendingImport = null;
-        const meta = Object.assign({}, d.meta || {}, { lastBackup });
+        const meta = Object.assign({ drills: drillLog }, d.meta || {}, { lastBackup });
         await Store.replaceAll(d.sentences, meta);
         await load();
         m.className = 'msg ok'; m.textContent = '불러왔어요';
@@ -644,6 +670,8 @@
     queues = await Store.getMeta('queues', {}) || {};
     rounds = await Store.getMeta('rounds', {}) || {};
     lastBackup = await Store.getMeta('lastBackup', 0);
+    drillLog = await Store.getMeta('drills', {}) || {};
+    drills.clear(); Drills.build(drillLog, Logic.newRecord).forEach(r => drills.set(r.id, r));
     card = null;
   }
 
