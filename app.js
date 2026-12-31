@@ -111,8 +111,10 @@
     // 모드
     document.querySelectorAll('#modeSeg button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.mode === settings.mode)));
     // 에피소드 모드: 문장 복습 화면을 숨기고 에피소드 화면을 보인다
-    const epMode = settings.mode === 'ep';
-    ['#tabs', '#chips', '.progress', '#card', '#foot'].forEach(q => { $(q).hidden = epMode; });
+    const epMode = settings.mode === 'ep', buildMode = settings.mode === 'build';
+    ['#tabs', '#chips', '.progress', '#card', '#foot'].forEach(q => { $(q).hidden = epMode || buildMode; });
+    if (!buildMode) WriteApp.hide();
+    if (buildMode) { if (window.EpApp) EpApp.hide(); WriteApp.show({ speak, wireSpeaker }); return; }
     if (epMode) { if (window.EpApp) EpApp.show(); return; }
     if (window.EpApp) EpApp.hide();
     // 탭
@@ -533,7 +535,7 @@
 
   // ── 키보드 ──
   document.addEventListener('keydown', e => {
-    if (!$('#manage').hidden || settings.mode === 'ep') return;
+    if (!$('#manage').hidden || settings.mode === 'ep' || settings.mode === 'build') return;
     if (e.isComposing || e.keyCode === 229) return;          // 한글 조합 중 Enter 무시
     if (drill) {
       if (e.ctrlKey || e.altKey || e.metaKey) return;
@@ -725,7 +727,7 @@
   function stamp() { const d = new Date(); const p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}`; }
   async function exportJSON() {
     const data = { app: 'speak-review', version: 1, exported: new Date().toISOString(),
-      sentences: all(), meta: { settings, queues, rounds } };
+      sentences: all(), meta: { settings, queues, rounds, write: WriteApp.data() } };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = `스픽복습-기록-${stamp()}.json`;
@@ -805,6 +807,7 @@
     settings = Object.assign(settings, await Store.getMeta('settings', {}) || {});
     queues = await Store.getMeta('queues', {}) || {};
     rounds = await Store.getMeta('rounds', {}) || {};
+    await WriteApp.init();
     lastBackup = await Store.getMeta('lastBackup', 0);
     // 없어진 분류를 보고 있었으면 '전체'로 (시험판 '틀 바꾸기' 분류를 뺐다)
     if (settings.sub && settings.sub['구동사'] === '틀 바꾸기') settings.sub['구동사'] = '전체';
